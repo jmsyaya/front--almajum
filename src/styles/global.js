@@ -20,8 +20,8 @@ const GlobalStyle = createGlobalStyle`
   */
 
   @font-face {
-    font-family: 'pretendard';
-    src: url(${process.env.PUBLIC_URL}/assets/fonts/pretendard/Pretendard-Thin.woff2) format('woff2');
+    font-family: 'paperlogy';
+    src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-1Thin.ttf) format('truetype');
     font-weight: 100;
     font-style: normal;
     font-display: swap;
@@ -29,7 +29,7 @@ const GlobalStyle = createGlobalStyle`
   
   @font-face {
     font-family: 'pretendard';
-    src: url(${process.env.PUBLIC_URL}/assets/fonts/pretendard/Pretendard-ExtraLight.woff2) format('woff2');
+    src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-2ExtraLight.ttf) format('truetype');
     font-weight: 200;
     font-style: normal;
     font-display: swap;
@@ -37,7 +37,7 @@ const GlobalStyle = createGlobalStyle`
   
   @font-face {
     font-family: 'pretendard';
-    src: url(${process.env.PUBLIC_URL}/assets/fonts/pretendard/Pretendard-Light.woff2) format('woff2');
+    src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-3Light.ttf) format('truetype');
     font-weight: 300;
     font-style: normal;
     font-display: swap;
@@ -45,7 +45,7 @@ const GlobalStyle = createGlobalStyle`
   
   @font-face {
     font-family: 'pretendard';
-    src: url(${process.env.PUBLIC_URL}/assets/fonts/pretendard/Pretendard-Regular.woff2) format('woff2');
+    src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-4Regular.ttf) format('truetype');
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -53,7 +53,7 @@ const GlobalStyle = createGlobalStyle`
   
   @font-face {
     font-family: 'pretendard';
-    src: url(${process.env.PUBLIC_URL}/assets/fonts/pretendard/Pretendard-Medium.woff2) format('woff2');
+    src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-5Medium.ttf) format('truetype');
     font-weight: 500;
     font-style: normal;
     font-display: swap;
@@ -61,7 +61,7 @@ const GlobalStyle = createGlobalStyle`
   
   @font-face {
     font-family: 'pretendard';
-    src: url(${process.env.PUBLIC_URL}/assets/fonts/pretendard/Pretendard-SemiBold.woff2) format('woff2');
+    src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-6SemiBold.ttf) format('truetype');
     font-weight: 600;
     font-style: normal;
     font-display: swap;
@@ -69,7 +69,7 @@ const GlobalStyle = createGlobalStyle`
   
   @font-face {
     font-family: 'pretendard';
-    src: url(${process.env.PUBLIC_URL}/assets/fonts/pretendard/Pretendard-Bold.woff2) format('woff2');
+    src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-7Bold.ttf) format('truetype');
     font-weight: 700;
     font-style: normal;
     font-display: swap;
@@ -77,7 +77,7 @@ const GlobalStyle = createGlobalStyle`
   
   @font-face {
     font-family: 'pretendard';
-    src: url(${process.env.PUBLIC_URL}/assets/fonts/pretendard/Pretendard-ExtraBold.woff2) format('woff2');
+    src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-8ExtraBold.ttf) format('truetype');
     font-weight: 800;
     font-style: normal;
     font-display: swap;
@@ -85,14 +85,14 @@ const GlobalStyle = createGlobalStyle`
   
   @font-face {
     font-family: 'pretendard';
-    src: url(${process.env.PUBLIC_URL}/assets/fonts/pretendard/Pretendard-Black.woff2) format('woff2');
+    src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-9Black.ttf) format('truetype');
     font-weight: 900;
     font-style: normal;
     font-display: swap;
   }
 
   body {
-    font-family: 'pretendard';
+    font-family: 'paperlogy';
     /* font-weight: 900; */
     box-sizing: border-box;
     text-shadow: 0 0 2px rgba(0, 0, 0, 0.05);

@@ -1,11 +1,11 @@
 import React from 'react';
 
-const MainPageFooter = () => {
+const Login = () => {
    return (
       <div>
-         
+         로그인
       </div>
    );
 };
 
-export default MainPageFooter;
+export default Login;
