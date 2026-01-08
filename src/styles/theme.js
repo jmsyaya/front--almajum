@@ -20,7 +20,8 @@ theme.PALLETE = { // gray빼고 완
     }
 }
 
-theme.FONT_SIZE = { // 완
+theme.FONT_SIZE = { // 
+    main: "50px",
     h1: "27px",
     h2: "23px",
     h3: "18px",
@@ -28,6 +29,8 @@ theme.FONT_SIZE = { // 완
     h5: "15px",
     h6: "14px",
     h7: "13px",
+    p: "16px", // 세부내용 ()
+    
 }
 
 theme.FONT_WEIGHT = { // 그냥 냅두면 되나?
@@ -36,14 +39,16 @@ theme.FONT_WEIGHT = { // 그냥 냅두면 되나?
     blod: "800",
 }
 
-theme.FONT_LINE = { // 행간
+theme.FONT_LINE = { // 행간 
+    main: "63px",
     h1: "38px",
     h2: "31px",
     h3: "26px",
     h4: "23px",
-    h5: "22px",
+    h5: "22px", 
     h6: "21px",
     h7: "20px",
+    p: "24",
 }
 
 export default theme;

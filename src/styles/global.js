@@ -28,7 +28,7 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @font-face {
-    font-family: 'pretendard';
+    font-family: 'paperlogy';
     src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-2ExtraLight.ttf) format('truetype');
     font-weight: 200;
     font-style: normal;
@@ -36,7 +36,7 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @font-face {
-    font-family: 'pretendard';
+    font-family: 'paperlogy';
     src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-3Light.ttf) format('truetype');
     font-weight: 300;
     font-style: normal;
@@ -44,7 +44,7 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @font-face {
-    font-family: 'pretendard';
+    font-family: 'paperlogy';
     src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-4Regular.ttf) format('truetype');
     font-weight: 400;
     font-style: normal;
@@ -52,7 +52,7 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @font-face {
-    font-family: 'pretendard';
+    font-family: 'paperlogy';
     src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-5Medium.ttf) format('truetype');
     font-weight: 500;
     font-style: normal;
@@ -60,7 +60,7 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @font-face {
-    font-family: 'pretendard';
+    font-family: 'paperlogy';
     src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-6SemiBold.ttf) format('truetype');
     font-weight: 600;
     font-style: normal;
@@ -68,7 +68,7 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @font-face {
-    font-family: 'pretendard';
+    font-family: 'paperlogy';
     src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-7Bold.ttf) format('truetype');
     font-weight: 700;
     font-style: normal;
@@ -76,7 +76,7 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @font-face {
-    font-family: 'pretendard';
+    font-family: 'paperlogy';
     src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-8ExtraBold.ttf) format('truetype');
     font-weight: 800;
     font-style: normal;
@@ -84,7 +84,7 @@ const GlobalStyle = createGlobalStyle`
   }
   
   @font-face {
-    font-family: 'pretendard';
+    font-family: 'paperlogy';
     src: url(${process.env.PUBLIC_URL}/assets/fonts/paperlogy/Paperlogy-9Black.ttf) format('truetype');
     font-weight: 900;
     font-style: normal;
