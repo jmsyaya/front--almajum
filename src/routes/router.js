@@ -44,151 +44,112 @@ import Login from "../pages/login/Login";
 import Join from "../pages/join/Join";
 import FindID from "../pages/findid/FindID";
 import FindPassword from "../pages/findpassword/FindPassword";
+import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
 
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <Layout />, // 상단 헤더, 하단 푸터 공통 적용
+    children: [
+      {
+        path: "",
+        element: <Main />, // 검색바가 포함된 메인 레이아웃
+        children: [
+          {
+            path: "",
+            element: <MainBestList />,
+          }, // 초기 화면: 베스트 리스트
+          {
+            path: "search/pill",
+            element: <ResultPill />,
+          }, // 검색 결과: 약
+          {
+            path: "search/pill/:id",
+            element: <DetailPill />,
+          }, // 약 상세
+          {
+            path: "search/nutrition",
+            element: <ResultNutrition />,
+          }, // 검색 결과: 영양제
+          {
+            path: "search/nutrition/:id",
+            element: <DetailNutrition />,
+          }, // 영양제 상세
+          {
+            path: "search/none",
+            element: <IfNoPill />,
+          }, // 검색 결과 없음
+        ],
+      },
+      // 자가진단
+      {
+        path: "diagnosis",
+        element: <SelfDiagnosis />,
+      }, // 자가진단 메인
+      {
+        path: "diagnosis/questions",
+        element: <DiagnosisQList />,
+      }, // 질문 리스트
 
-const router = createBrowserRouter(
-  [
-    {
-      path: "/",
-      element: <MyTestLayout />,
-      children: [
-        {
-          path: "", // == index: true
-          element: <MyTestMainContainer />,
-        },
-      ],
-    },
-    {
-      path: "/docs",
-      element: <MyTestDocs />,
-      children: [
-        {
-          path: "context", // == index: true
-          element: <MyTestContextContainer />,
-        },
-        {
-          path: "url-parameter",
-          element: <MyTestParameterContainer />,
-        },
-        {
-          path: "url-parameter/:id",
-          element: <MyTestParameterRead />,
-        },
-        {
-          path: "query-string",
-          element: <MyTestQueryStringContainer />,
-        },
-        {
-          path: "query-string/read",
-          element: <MyTestQueryStringRead />,
-        },
-      ],
-    },
-    {
-      path: "*",
-      element: <MyTestNotFound />,
-    },
-  ],
-  [
-    {
-      path: "/",
-      element: <Layout />, // 상단 헤더, 하단 푸터 공통 적용
-      children: [
-        {
-          path: "/",
-          element: <Main />, // 검색바가 포함된 메인 레이아웃
-          children: [
-            {
-              path: "",
-              element: <MainBestList />,
-            }, // 초기 화면: 베스트 리스트
-            {
-              path: "search/pill",
-              element: <ResultPill />,
-            }, // 검색 결과: 약
-            {
-              path: "search/pill/:id",
-              element: <DetailPill />,
-            }, // 약 상세
-            {
-              path: "search/nutrition",
-              element: <ResultNutrition />,
-            }, // 검색 결과: 영양제
-            {
-              path: "search/nutrition/:id",
-              element: <DetailNutrition />,
-            }, // 영양제 상세
-            {
-              path: "search/none",
-              element: <IfNoPill />,
-            }, // 검색 결과 없음
-          ],
-        },
+      // 마이페이지 및 약 관리
+      {
+        path: "mypage",
+        element: <MyPageLayout />,
+        children: [
+          {
+            path: "mypage",
+            element: <MyPage />,
+          }, // 마이페이지 메인
+          {
+            path: "mypage/basket",
+            element: <Basket />, // 나의 바구니
+            children: [
+              {
+                path: "analysis",
+                element: <Analysis />,
+              }, // 성분 분석
+              {
+                path: "recommend",
+                element: <Recommend />,
+              }, // 추천 조합
+            ],
+          },
+          {
+            path: "mypage/timer",
+            element: <Timer />,
+          }, // 복용 타이머
+        ],
+      },
 
-        // 자가진단
-        {
-          path: "diagnosis",
-          element: <SelfDiagnosis />,
-        }, // 자가진단 메인
-        {
-          path: "diagnosis/questions",
-          element: <DiagnosisQList />,
-        }, // 질문 리스트
+      // 고객센터
+      {
+        path: "customer-center",
+        element: <CustomerCenter />,
+      }, // 문의내역/등록
+      {
+        path: "customer-center/faq",
+        element: <CommonQ />,
+      }, // 자주 묻는 질문
 
-        // 마이페이지 및 약 관리
-        {
-          path: "mypage",
-          element: <MyPage />,
-        }, // 마이페이지 메인
-        {
-          path: "mypage/basket",
-          element: <Basket />, // 나의 바구니
-          children: [
-            {
-              path: "analysis",
-              element: <Analysis />,
-            }, // 성분 분석
-            {
-              path: "recommend",
-              element: <Recommend />,
-            }, // 추천 조합
-          ],
-        },
-        {
-          path: "mypage/timer",
-          element: <Timer />,
-        }, // 복용 타이머
-
-        // 고객센터
-        {
-          path: "customer-center",
-          element: <CustomerCenter />,
-        }, // 문의내역/등록
-        {
-          path: "customer-center/faq",
-          element: <CommonQ />,
-        }, // 자주 묻는 질문
-
-        // 로그인 및 회원 정보
-        {
-          path: "login",
-          element: <Login />,
-        }, // 로그인
-        {
-          path: "join",
-          element: <Join />,
-        }, // 회원가입
-        {
-          path: "find-id",
-          element: <FindID />,
-        }, // 아이디 찾기
-        {
-          path: "find-password",
-          element: <FindPassword />,
-        }, // 비밀번호 찾기
-      ],
-    },
-  ]
-);
+      // 로그인 및 회원 정보
+      {
+        path: "login",
+        element: <Login />,
+      }, // 로그인
+      {
+        path: "join",
+        element: <Join />,
+      }, // 회원가입
+      {
+        path: "find-id",
+        element: <FindID />,
+      }, // 아이디 찾기
+      {
+        path: "find-password",
+        element: <FindPassword />,
+      }, // 비밀번호 찾기
+    ],
+  },
+]);
 
 export default router;
