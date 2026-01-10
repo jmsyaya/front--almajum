@@ -1,49 +1,54 @@
 // UI / UX 가이드에 따른 스타일 정의 
 const theme = {};
 
-theme.PALLETE = {
+theme.PALLETE = { // gray빼고 완
     primary: {
-        main: "#ffd159",
-        sub: "#fff4d8",
+        main: "#F4D7D5",
+        sub: "#E2E3E4",
     },
-    secondary: "#f1ebf5",
+    secondary: "#2E3A60",
     white: "#fff",
     gray: {
         100: "#F1EBF5",
         200: "#AEA8B2",
         300: "#605866",
     },
-    error: "#eb6144",
+    error: "#FF4B4B",
     background: {
-        white: "#fff",
-        gray: "#f1ebf5"
+        white: "#F8F8F8",
+        gray: "#e9e8eaff"
     }
 }
 
-theme.FONT_SIZE = {
-    h1: "55px",
-    h2: "40px",
-    h3: "30px",
-    h4: "21px",
-    h5: "18px",
-    h6: "16px",
-    h7: "12px",
+theme.FONT_SIZE = { // 
+    main: "50px",
+    h1: "27px",
+    h2: "23px",
+    h3: "18px",
+    h4: "17px",
+    h5: "15px",
+    h6: "14px",
+    h7: "13px",
+    p: "16px", // 세부내용 ()
+    
 }
 
-theme.FONT_WEIGHT = {
+theme.FONT_WEIGHT = { // 그냥 냅두면 되나?
     thin: "100",
     regular: "400",
     blod: "800",
 }
 
-theme.FONT_LINE = {
-    h1: "75px",
-    h2: "55px",
-    h3: "41px",
-    h4: "29px",
-    h5: "25px",
-    h6: "22px",
-    h7: "17px",
+theme.FONT_LINE = { // 행간 
+    main: "63px",
+    h1: "38px",
+    h2: "31px",
+    h3: "26px",
+    h4: "23px",
+    h5: "22px", 
+    h6: "21px",
+    h7: "20px",
+    p: "24",
 }
 
 export default theme;
