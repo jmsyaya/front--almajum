@@ -45,6 +45,8 @@ import Join from "../pages/join/Join";
 import FindID from "../pages/findid/FindID";
 import FindPassword from "../pages/findpassword/FindPassword";
 import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
+import LoginLayout from "../pages/login/LoginLayout";
+import EmailLogin from "../pages/login/EmailLogin";
 
 const router = createBrowserRouter([
   {
@@ -134,7 +136,17 @@ const router = createBrowserRouter([
       // 로그인 및 회원 정보
       {
         path: "login",
-        element: <Login />,
+        element: <LoginLayout />,
+        children: [
+          {
+            path: "",
+            element: <Login />,
+          },
+          {
+            path: "email",
+            element: <EmailLogin />,
+          },
+        ],
       }, // 로그인
       {
         path: "join",

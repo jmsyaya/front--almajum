@@ -1,9 +1,13 @@
 import React from 'react';
+import S from './style';
+import LoginButton from './LoginButton';
 
 const Login = () => {
    return (
-      <div>
-         로그인
+      <div style={{gap: "20px"}}>
+         <LoginButton>네이버</LoginButton>
+         <LoginButton>카카오</LoginButton>
+         <LoginButton>이메일</LoginButton>
       </div>
    );
 };
