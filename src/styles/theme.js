@@ -24,6 +24,7 @@ theme.FONT_SIZE = { //
     main: "50px",
     h1: "27px",
     h2: "23px",
+    h2Sup: "22px",
     h3: "18px",
     h4: "17px",
     h5: "15px",
@@ -35,14 +36,21 @@ theme.FONT_SIZE = { //
 
 theme.FONT_WEIGHT = { // 그냥 냅두면 되나?
     thin: "100",
+    extraLIght: "200",
+    light: "300",
     regular: "400",
-    blod: "800",
+    medium: "500",
+    semiBold: "600",
+    bold: "700",
+    extraBold: "800",
+    black: "900",
 }
 
 theme.FONT_LINE = { // 행간 
     main: "63px",
     h1: "38px",
     h2: "31px",
+    h2Sup: "32px",
     h3: "26px",
     h4: "23px",
     h5: "22px", 
