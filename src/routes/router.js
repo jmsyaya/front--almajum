@@ -1,14 +1,4 @@
 import { createBrowserRouter } from "react-router-dom";
-import MyTestNotFound from "../pages/templates/mytestnotfound/MyTestNotFound";
-import MyTestLayout from "../pages/templates/mytestlayout/MyTestLayout";
-import MyTestMainContainer from "../pages/templates/mytestmain/MyTestMainContainer";
-import MyTestContextContainer from "../pages/templates/mytestcontext/MyTestContextContainer";
-import MyTestDocs from "../pages/templates/mytestdocs/MyTestDocs";
-import MyTestParameterRead from "../pages/templates/mytesturlparameter/MyTestParameterRead";
-import MyTestParameterContainer from "../pages/templates/mytesturlparameter/MyTestParameterContainer";
-import MyTestQueryStringRead from "../pages/templates/mytestquerystring/MyTestQueryStringRead";
-import MyTestQueryStringContainer from "../pages/templates/mytestquerystring/MyTestQueryStringContainer";
-import React from "react";
 
 // 레이아웃
 import Layout from "../pages/layout/Layout";
@@ -40,13 +30,13 @@ import CustomerCenter from "../pages/customercenter/CustomerCenter";
 import CommonQ from "../pages/customercenter/commonq/CommonQ";
 
 // 인증(로그인/회원가입)
-import Login from "../pages/login/Login";
+import Login from "../pages/login/sociallogin/Login";
 import Join from "../pages/join/Join";
 import FindID from "../pages/findid/FindID";
 import FindPassword from "../pages/findpassword/FindPassword";
 import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
-import LoginLayout from "../pages/login/LoginLayout";
-import EmailLogin from "../pages/login/EmailLogin";
+import EmailLogin from "../pages/login/emaillogin/EmailLogin";
+import EmailLoginLayout from "../pages/login/emaillogin/EmailLoginLayout";
 
 const router = createBrowserRouter([
   {
@@ -136,30 +126,30 @@ const router = createBrowserRouter([
       // 로그인 및 회원 정보
       {
         path: "login",
-        element: <LoginLayout />,
+        element: <Login />,
+      }, // 로그인
+      {
+        path: "email",
+        element: <EmailLoginLayout />,
         children: [
           {
             path: "",
-            element: <Login />,
-          },
-          {
-            path: "email",
             element: <EmailLogin />,
           },
+          {
+            path: "find-id",
+            element: <FindID />,
+          }, // 아이디 찾기
+          {
+            path: "find-password",
+            element: <FindPassword />,
+          }, // 비밀번호 찾기
         ],
-      }, // 로그인
+      },
       {
         path: "join",
         element: <Join />,
       }, // 회원가입
-      {
-        path: "find-id",
-        element: <FindID />,
-      }, // 아이디 찾기
-      {
-        path: "find-password",
-        element: <FindPassword />,
-      }, // 비밀번호 찾기
     ],
   },
 ]);

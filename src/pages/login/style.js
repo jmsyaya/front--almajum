@@ -1,5 +1,9 @@
 import styled, { css } from "styled-components";
-import { flexBeetweenColumn, flexCenter, flexCenterColumn } from "../../styles/common";
+import {
+  flexBeetweenColumn,
+  flexCenter,
+  flexCenterColumn,
+} from "../../styles/common";
 
 const S = [];
 
@@ -146,11 +150,19 @@ const fontCSS = {
 };
 
 S.Button = styled.button`
-  ${({ variant }) => variantCSS[variant] || css`background-color: ${variant};`};
+  ${({ variant }) =>
+    variantCSS[variant] ||
+    css`
+      background-color: ${variant};
+    `};
   ${({ shape }) => shapeCSS[shape]};
   ${({ size }) => sizeCSS[size]};
   ${({ border }) => borderCSS[border]};
-  ${({ color }) => colorCSS[color] || css`color: ${color};`};
+  ${({ color }) =>
+    colorCSS[color] ||
+    css`
+      color: ${color};
+    `};
   ${({ font }) => fontCSS[font]};
   ${flexCenter};
 `;
@@ -158,27 +170,31 @@ S.Button = styled.button`
 S.H1 = styled.h1`
   font-size: ${({ theme }) => theme.FONT_SIZE.h1};
   line-height: ${({ theme }) => theme.FONT_LINE.h1};
-  font-weight: ${({ theme }) => theme.FONT_WEIGHT.bold};
+  font-weight: ${({ weight, theme }) =>
+    weight ? theme.FONT_WEIGHT[weight] : theme.FONT_WEIGHT.bold};
   margin-bottom: 24px;
-  color: ${({ color, theme }) => (color ? theme.PALLETE[color] : theme.PALLETE.black.main)};
-  `;
+  color: ${({ color, theme }) =>
+    color ? theme.PALLETE[color] : theme.PALLETE.black.main};
+`;
 
 S.H3 = styled.h3`
   font-size: ${({ theme }) => theme.FONT_SIZE.h3};
   line-height: ${({ theme }) => theme.FONT_LINE.h3};
   font-weight: ${({ theme }) => theme.FONT_WEIGHT.light};
-  color: ${({ color, theme }) => (color ? theme.PALLETE[color] : theme.PALLETE.gray["300"])};
+  color: ${({ color, theme }) =>
+    color ? theme.PALLETE[color] : theme.PALLETE.gray["300"]};
   text-align: center;
   margin-bottom: 52px;
-  `;
+`;
 
 S.P = styled.p`
-font-size: ${({ theme }) => theme.FONT_SIZE.p};
-line-height: ${({ theme }) => theme.FONT_LINE.p};
-font-weight: ${({ theme }) => theme.FONT_WEIGHT.light};
-color: ${({ color, theme }) => (color ? theme.PALLETE[color] : theme.PALLETE.gray["300"])};
-margin: 0;
-`
+  font-size: ${({ theme }) => theme.FONT_SIZE.p};
+  line-height: ${({ theme }) => theme.FONT_LINE.p};
+  font-weight: ${({ theme }) => theme.FONT_WEIGHT.light};
+  color: ${({ color, theme }) =>
+    color ? theme.PALLETE[color] : theme.PALLETE.gray["300"]};
+  margin: 0;
+`;
 
 S.ErrorMessage = styled.p`
   font-size: 12px;
@@ -190,23 +206,28 @@ S.Label = styled.label`
   display: block;
 `;
 
+S.InputOfLogin = styled.input`
+  width: 412px;
+  height: 50px;
+  border-radius: 10px;
+ ${({theme})=>theme.FONT_SIZE.h6};
+  ${({ border }) => borderCSS[border]}
+`;
+
 S.Div = styled.div`
   ${flexCenterColumn};
+  height: 100%;
 `;
 
 S.JoinWrapper = styled.div`
   ${flexCenter}
-  gap: 12px;           /* 문구와 버튼 사이 간격 */
-  margin-top: 32px;    /* 이메일 버튼(Outlet)으로부터 32px 띄움 */
+  gap: 12px; /* 문구와 버튼 사이 간격 */
+  margin-top: 32px; /* 이메일 버튼(Outlet)으로부터 32px 띄움 */
 `;
 
 S.LoginWrapper = styled.div`
   ${flexCenterColumn};
   gap: 20px;
-`;
-
-S.DivMainWrapper = styled.div`
-  ${flexBeetweenColumn};
 `;
 
 export default S;
