@@ -3,11 +3,12 @@ import { flexBeetweenColumn, flexCenter, flexCenterColumn } from "../../styles/c
 
 const S = [];
 
-S.div = styled.div`
+S.Div = styled.div`
   width: 500px;
   /* min-height: 100vh; */
   height: 100vh;
   margin: 0 auto;
+  background-color: #F8F8F8;
   ${flexBeetweenColumn};
 `;
 

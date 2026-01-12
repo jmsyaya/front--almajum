@@ -4,13 +4,13 @@ import S from './style';
 
 const Layout = () => {
   return (
-    <S.div>
+    <S.Div>
       <header>헤더</header>
-      <main>
+      <main >
         <Outlet />
       </main>
       <footer>푸터(마이페이지, 장바구니 등)</footer>
-    </S.div>
+    </S.Div>
   );
 };
 
