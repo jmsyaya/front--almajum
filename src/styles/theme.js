@@ -14,8 +14,8 @@ theme.PALLETE = { // gray빼고 완
         300: "#605866",
     },
     black: {
-        main: "#101010",
-        sub: "#333333"
+        main: "#101010", 
+        sub: "#333333",
 
     },
     error: "#FF4B4B",
