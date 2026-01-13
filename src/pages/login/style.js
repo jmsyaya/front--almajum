@@ -4,6 +4,7 @@ import {
   flexCenter,
   flexCenterColumn,
 } from "../../styles/common";
+import { Link } from "react-router-dom";
 
 const S = [];
 
@@ -19,6 +20,9 @@ const variantCSS = {
   `,
   gray: css`
     background-color: ${({ theme }) => theme.PALLETE.background["gray"]};
+  `,
+  gray300: css`
+    background-color: ${({ theme }) => theme.PALLETE.gray["300"]};
   `,
 };
 
@@ -82,9 +86,13 @@ const shapeCSS = {
 };
 
 const sizeCSS = {
-  login: css`
+  socialLogin: css`
     width: 340px;
     height: 80px;
+  `,
+  login: css`
+    width: 412px;
+    height: 55px;
   `,
   join: css`
     width: 80px;
@@ -187,6 +195,10 @@ S.H3 = styled.h3`
   margin-bottom: 52px;
 `;
 
+
+S.H6 = styled.h6`
+  ${fontCSS.h6}
+`;
 S.P = styled.p`
   font-size: ${({ theme }) => theme.FONT_SIZE.p};
   line-height: ${({ theme }) => theme.FONT_LINE.p};
@@ -210,8 +222,12 @@ S.InputOfLogin = styled.input`
   width: 412px;
   height: 50px;
   border-radius: 10px;
- ${({theme})=>theme.FONT_SIZE.h6};
-  ${({ border }) => borderCSS[border]}
+  ${fontCSS.h6}
+  ${({border})=> borderCSS[border]}
+  &::placeholder {
+    ${fontCSS.h6};
+    color: #BDBDBD;
+  }
 `;
 
 S.Div = styled.div`
@@ -229,5 +245,11 @@ S.LoginWrapper = styled.div`
   ${flexCenterColumn};
   gap: 20px;
 `;
+
+S.Link = styled(Link)`
+text-decoration: none;
+color: inherit;
+${fontCSS.h6}
+`
 
 export default S;

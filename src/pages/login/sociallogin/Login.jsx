@@ -12,7 +12,7 @@ const Login = () => {
          <S.H3>더 많은 서비스를 이용하기 위해<br />로그인을 해주세요</S.H3>
          <S.LoginWrapper>
          <LoginButton
-            size={"login"}
+            size={"socialLogin"}
             shape={"loginbutton"}
             variant={"#03C75A"}
             border={"gray100"}
@@ -22,7 +22,7 @@ const Login = () => {
             네이버로 1초만에 로그인
          </LoginButton>
          <LoginButton
-            size={"login"}
+            size={"socialLogin"}
             shape={"loginbutton"}
             variant={"#FFE300"}
             border={""}
@@ -32,7 +32,7 @@ const Login = () => {
             카카오로 1초만에 로그인
          </LoginButton>
          <LoginButton
-            size={"login"}
+            size={"socialLogin"}
             shape={"loginbutton"}
             variant={"secondary"}
             border={"gray100"}
