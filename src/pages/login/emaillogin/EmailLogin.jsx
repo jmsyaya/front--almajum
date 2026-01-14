@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import S from '../style';
 import { useForm } from 'react-hook-form';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
@@ -11,6 +11,13 @@ const EmailLogin = () => {
    const Login = handleSubmit((data) => {
       console.log(data)
    })
+
+   const [showPassword, setShowPassword] = useState(false);
+
+   const togglePasswordVisibility = () => {
+      setShowPassword(!showPassword);
+   };
+
    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
    const passwordRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[!@#$%^&*])[\da-zA-Z!@#$%^&*]{8,16}$/;
 
@@ -26,17 +33,19 @@ const EmailLogin = () => {
          <form onSubmit={Login}>
             <S.Label>
                <p style={{ margin: "0 0 8px 0" }}>이메일 *</p>
-               <S.InputOfLogin
-                  border={"gray100"}
-                  type="text"
-                  placeholder='   이메일 주소를 입력해주세요'
-                  {...register("memberEmail", {
-                     required: true,
-                     pattern: {
-                        value: emailRegex,
-                     },
-                  })}
-               />
+               <S.InputWrapper>
+                  <S.InputOfLogin
+                     border={"gray100"}
+                     type="text"
+                     placeholder='이메일 주소를 입력해주세요'
+                     {...register("memberEmail", {
+                        required: true,
+                        pattern: {
+                           value: emailRegex,
+                        },
+                     })}
+                  />
+               </S.InputWrapper>
                {errors && errors?.memberEmail?.type === "required" && (
                   <S.ErrorMessage>이메일을 입력해주세요</S.ErrorMessage>
                )}
@@ -44,17 +53,25 @@ const EmailLogin = () => {
                   <S.ErrorMessage>올바른 이메일 형식이 아닙니다.</S.ErrorMessage>
                )}
                <p style={{ margin: "12px 0 8px 0" }}>비밀번호 *</p>
-               <S.InputOfLogin
-                  border={"gray100"}
-                  type="password"
-                  placeholder='   영문, 숫자, 특수문자 조합 8~16자'
-                  {...register("memberPassword", {
-                     required: true,
-                     pattern: {
-                        value: passwordRegex,
-                     },
-                  })}
-               />
+               <S.InputWrapper>
+                  <S.InputOfLogin
+                     border={"gray100"}
+                     type={showPassword ? "text" : "password"}
+                     placeholder='영문, 숫자, 특수문자 조합 8~16자'
+                     {...register("memberPassword", {
+                        required: true,
+                        pattern: {
+                           value: passwordRegex,
+                        },
+                     })}
+                  />
+                  <S.VisibilityButton
+                     type="button"
+                     onClick={togglePasswordVisibility}
+                  >
+                     {showPassword ? '👁️' : '🙈'} {/* 아이콘을 상황에 맞게 변경 */}
+                  </S.VisibilityButton>
+               </S.InputWrapper>
                {errors && errors?.memberPassword?.type === 'required' && (
                   <S.ErrorMessage>비밀번호를 입력해주세요</S.ErrorMessage>
                )}
@@ -63,10 +80,10 @@ const EmailLogin = () => {
                )}
             </S.Label>
             <div className="subWrapper" style={{ display: "flex", justifyContent: "space-between", margin: "14px 0" }}>
-               <div className="saveId" style={{ display: "flex" }}>
-                  <input type="checkbox" /><S.H6 color={"black"}>아이디 저장</S.H6>
+               <div className="saveId" style={{ display: "flex", alignItems: "center" }}>
+                  <S.Checkbox type="checkbox" /><S.H6 color={"black"}>아이디 저장</S.H6>
                </div>
-               <div className="find">
+               <div className="find" style={{ marginRight: "18px" }}>
                   <S.Link to={"find-id"}>  아이디 찾기 </S.Link>
                   <span style={{ margin: "0 14px" }}>|</span>
                   <S.Link to={"find-password"}> 비밀번호 찾기 </S.Link>
@@ -84,13 +101,14 @@ const EmailLogin = () => {
                onClick={() => navigate("/")}>
                로그인
             </LoginButton>
-            
-         <S.JoinWrapper>
-            <S.P>계정이 없으신가요?</S.P>
-            <LoginButton size={"join"} shape={"big"} variant={"primary"} border={"gray100"} font={"h6"} color={"blacksub"}>
-               회원가입
-            </ LoginButton>
-         </S.JoinWrapper>
+
+            <S.JoinWrapper>
+               <S.P>계정이 없으신가요?</S.P>
+               <LoginButton size={"join"} shape={"big"} variant={"primary"} border={"gray100"} font={"h6"} color={"blacksub"}
+                  onClick={() => navigate("/join")}>
+                  회원가입
+               </ LoginButton>
+            </S.JoinWrapper>
          </form>
       </div>
    );

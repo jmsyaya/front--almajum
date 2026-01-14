@@ -200,50 +200,108 @@ S.H6 = styled.h6`
   ${fontCSS.h6}
 `;
 S.P = styled.p`
+/* height: 20px; */
   font-size: ${({ theme }) => theme.FONT_SIZE.p};
   line-height: ${({ theme }) => theme.FONT_LINE.p};
   font-weight: ${({ theme }) => theme.FONT_WEIGHT.light};
   color: ${({ color, theme }) =>
     color ? theme.PALLETE[color] : theme.PALLETE.gray["300"]};
-  margin: 0;
+  /* margin: 0; */
 `;
 
 S.ErrorMessage = styled.p`
-  font-size: 12px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 500;
   color: red;
-`;
+  margin-top: 8px;
+  padding-left: 2px;
+  `;
 
 S.Label = styled.label`
   display: block;
 `;
 
+S.InputWrapper = styled.div`
+  position: relative;
+  width: 392.45px;
+`;
+
 S.InputOfLogin = styled.input`
-  width: 412px;
+  width: 100%;
   height: 50px;
-  border-radius: 10px;
+  border-radius: 6px;
   ${fontCSS.h6}
+  padding-left: 14px;
   ${({border})=> borderCSS[border]}
+
   &::placeholder {
     ${fontCSS.h6};
     color: #BDBDBD;
   }
 `;
 
+S.VisibilityButton = styled.button`
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    color: ${({ theme }) => theme.PALLETE.black["main"]};
+  }
+`;
+
+S.Checkbox = styled.input`
+  appearance: none;          /* 브라우저 기본 체크박스 제거 */
+  width: 24px;
+  height: 20px;
+  border: 1px solid ${({ theme }) => theme.PALLETE.gray["200"]}; /* 테두리 스타일 */
+  border-radius: 4px;        /* 테두리 곡률 */
+  background-color: #fff;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+
+  &:checked::after {
+    content: '';
+    width: 6px;
+    height: 10px;
+    border: solid black;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 2px;
+  }
+
+  &:hover {
+    border-color: ${({ theme }) => theme.PALLETE.primary["main"]}; /* 마우스 올리면 테두리 색 변경 */
+  }
+`
+
 S.Div = styled.div`
   ${flexCenterColumn};
   height: 100%;
+`;
+
+S.LoginButtonWrapper = styled.div`
+  ${flexCenterColumn};
+  gap: 20px;
 `;
 
 S.JoinWrapper = styled.div`
   ${flexCenter}
   gap: 12px; /* 문구와 버튼 사이 간격 */
   margin-top: 32px; /* 이메일 버튼(Outlet)으로부터 32px 띄움 */
-`;
-
-S.LoginWrapper = styled.div`
-  ${flexCenterColumn};
-  gap: 20px;
 `;
 
 S.Link = styled(Link)`

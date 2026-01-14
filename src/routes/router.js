@@ -37,6 +37,7 @@ import FindPassword from "../pages/findpassword/FindPassword";
 import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
 import EmailLogin from "../pages/login/emaillogin/EmailLogin";
 import EmailLoginLayout from "../pages/login/emaillogin/EmailLoginLayout";
+import Withdrawal from "../pages/withdrawal/Withdrawal";
 
 const router = createBrowserRouter([
   {
@@ -94,7 +95,7 @@ const router = createBrowserRouter([
           }, // 마이페이지 메인
           {
             path: "mypage/basket",
-            element: <Basket />, // 나의 바구니
+            element: <Basket />, // 나의 바구니(약관리)
             children: [
               {
                 path: "analysis",
@@ -102,14 +103,18 @@ const router = createBrowserRouter([
               }, // 성분 분석
               {
                 path: "recommend",
-                element: <Recommend />,
+                element: <Recommend />, //성분 분석과 추천조합은 페이지가 아닌 버튼으로 구현해도될듯
               }, // 추천 조합
+              {
+                path: "mypage/timer",
+                element: <Timer />,
+              }, // 복용 타이머
             ],
           },
           {
-            path: "mypage/timer",
-            element: <Timer />,
-          }, // 복용 타이머
+            path: "withdrawal",
+            element: <Withdrawal /> 
+          },
         ],
       },
 

@@ -1,5 +1,9 @@
 import styled, { css } from "styled-components";
-import { flexBeetweenColumn, flexCenter, flexCenterColumn } from "../../styles/common";
+import {
+  flexBeetweenColumn,
+  flexCenter,
+  flexCenterColumn,
+} from "../../styles/common";
 
 const S = [];
 
@@ -146,14 +150,55 @@ const fontCSS = {
 };
 
 S.Button = styled.button`
-  ${({ variant }) => variantCSS[variant] || css`background-color: ${variant};`};
+  ${({ variant }) =>
+    variantCSS[variant] ||
+    css`
+      background-color: ${variant};
+    `};
   ${({ shape }) => shapeCSS[shape]};
   ${({ size }) => sizeCSS[size]};
   ${({ border }) => borderCSS[border]};
-  ${({ color }) => colorCSS[color] || css`color: ${color};`};
+  ${({ color }) =>
+    colorCSS[color] ||
+    css`
+      color: ${color};
+    `};
   ${({ font }) => fontCSS[font]};
   ${flexCenter};
 `;
 
+S.Withdrawal = styled.div`
+  width: 420px;
+  height: 400px;
+  ${borderCSS.gray100}
+  /* position: absolute; */
+  z-index: 10;
+  right: -115%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+S.Label = styled.label`
+  display: block;
+`;
+
+S.InputWrapper = styled.div`
+  position: relative;
+  width: 392.45px;
+`;
+
+S.InputOfLogin = styled.input`
+  width: 100%;
+  height: 50px;
+  border-radius: 6px;
+  ${fontCSS.h6}
+  padding-left: 14px;
+  ${({border})=> borderCSS[border]}
+
+  &::placeholder {
+    ${fontCSS.h6};
+    color: #BDBDBD;
+  }
+`;
 
 export default S;

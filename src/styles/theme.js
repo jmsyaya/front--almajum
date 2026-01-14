@@ -61,7 +61,7 @@ theme.FONT_LINE = { // 행간
     h5: "22px", 
     h6: "21px",
     h7: "20px",
-    p: "24",
+    p: "24px",
 }
 
 export default theme;
