@@ -10,7 +10,6 @@ const Withdrawal = () => {
    return (
       <div style={{ width: "100%", height: "100%", position: 'relative' }}>
          <S.Withdrawal>
-
             회원탈퇴
             <form onSubmit={Login}>
                <S.Label>
@@ -25,9 +24,7 @@ const Withdrawal = () => {
                         })}
                      />
                   </S.InputWrapper>
-
                </S.Label>
-
             </form>
          </S.Withdrawal>
       </div>
