@@ -171,13 +171,53 @@ S.Withdrawal = styled.div`
   width: 420px;
   height: 400px;
   ${borderCSS.gray100}
-  /* position: absolute; */
+  ${shapeCSS.large}
+  ${variantCSS.white}
   z-index: 10;
   right: -115%;
+`;
+
+S.WithdrawalButton = styled.button`
+width: 105px;
+height: 50px; 
+border-radius: 20px; 
+background-color: black; 
+${colorCSS.white}
+${fontCSS.h6}
+position:absolute;
+left: 158px;
+bottom: 24px;
+`
+S.AgreeCheckbox = styled.input`
+appearance: none;          /* 브라우저 기본 체크박스 제거 */
+  width: 17px;
+  height: 17px;
+  border: 1px solid ${({ theme }) => theme.PALLETE.gray["200"]}; /* 테두리 스타일 */
+  border-radius: 4px;        /* 테두리 곡률 */
+  background-color: #fff;
+  cursor: pointer;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-`;
+  margin-right: 5px;
+
+  &:checked::after {
+    content: '';
+    width: 6px;
+    height: 10px;
+    border: solid black;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 2px;
+  }
+
+  &:hover {
+    border-color: ${({ theme }) => theme.PALLETE.primary["main"]}; /* 마우스 올리면 테두리 색 변경 */
+  }
+`
+
 S.Label = styled.label`
   display: block;
 `;
@@ -193,7 +233,7 @@ S.InputOfLogin = styled.input`
   border-radius: 6px;
   ${fontCSS.h6}
   padding-left: 14px;
-  ${({border})=> borderCSS[border]}
+  ${({ border }) => borderCSS[border]}
 
   &::placeholder {
     ${fontCSS.h6};

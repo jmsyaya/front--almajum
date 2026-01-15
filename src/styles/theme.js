@@ -20,7 +20,8 @@ theme.PALLETE = { // gray빼고 완
     },
     error: "#FF4B4B",
     background: {
-        white: "#F8F8F8",
+        white: "#ffffff",
+        white2: "#F8F8F8",
         gray: "#e9e8eaff"
     }
 }
