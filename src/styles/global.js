@@ -6,6 +6,75 @@ import {reset} from 'styled-reset'
 const GlobalStyle = createGlobalStyle`
   /* css 스타일 리셋 */
   ${reset}
+* {
+  margin: 0;
+  padding: 0;
+  word-break: keep-all;
+}
+
+*,
+*:after,
+*:before {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+b,
+strong {
+  font-weight: inherit;
+}
+
+i,
+em,
+address {
+  font-style: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+span{
+  display: block;
+}
+
+  html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+}
+
 
   /*
     100 Thin
@@ -107,5 +176,5 @@ const GlobalStyle = createGlobalStyle`
     border: none;
   }
 
-`
+`;
 export default GlobalStyle;

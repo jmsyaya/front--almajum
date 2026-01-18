@@ -14,8 +14,8 @@ function App() {
     <>
       <QueryClientProvider client={queryClient}>
         <ThemeProvider theme={theme}>
-          <GlobalStyle />
-          <RouterProvider router={router}/>
+          <GlobalStyle /> {/* 삭제 하지 마세요. */}
+          <RouterProvider router={router} />
         </ThemeProvider>
       </QueryClientProvider>
     </>
