@@ -210,7 +210,7 @@ appearance: none;          /* 브라우저 기본 체크박스 제거 */
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
     position: absolute;
-    top: 2px;
+    top: 0;
   }
 
   &:hover {

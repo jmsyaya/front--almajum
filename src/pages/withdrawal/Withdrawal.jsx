@@ -1,10 +1,35 @@
 import React from 'react';
 import S from '../../components/totalstyles/totalStyle';
+import {
+   flexCenterRow,
+   h3Medium,
+   h7Medium,
+} from "../../styles/common";
 import { useForm } from 'react-hook-form';
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
+import styled from 'styled-components';
 
 const Withdrawal = () => {
+   const StyledH3 = styled.h3`
+   position: absolute;
+   top: 40px;
+   left: 30px;
+   gap: 16px;
+   ${flexCenterRow};
+   ${h3Medium}
+   `;
+   const StyledH7 = styled.h6`
+   ${h7Medium}
+   position: absolute;
+   top: 80px;
+   left: 50px;
+   `;
+   const warning = <svg width="20" height="22" viewBox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10.0025 0C9.5025 0 9.0025 0.207602 8.5925 0.644659L0.5925 9.3858C-0.1975 10.2381 -0.1975 11.6148 0.5925 12.4671L8.5925 21.2082C9.3725 22.0714 10.6325 22.0714 11.4125 21.2082L19.4125 12.4671C20.2025 11.6148 20.2025 10.2381 19.4125 9.3858L11.4125 0.644659C11.0025 0.207602 10.5025 0 10.0025 0ZM10.0025 2.18529L18.0025 10.9264L10.0025 19.6676L2.0025 10.9264M9.0025 5.46321V12.0191H11.0025V5.46321M9.0025 14.2044V16.3896H11.0025V14.2044H9.0025Z" fill="black" />
+   </svg>
+
+
    const navigate = useNavigate();
 
    const mutation = useMutation({
@@ -30,12 +55,20 @@ const Withdrawal = () => {
    };
 
    return (
-      <div style={{ width: "100%", height: "100%", position: 'relative' }}>
+      <div style={{ position: 'relative' }}>
          <S.Withdrawal>
-
+            <StyledH3>
+               {warning}
+               회원 탈퇴 시 주의사항
+            </StyledH3>
+            <StyledH7>회원탈퇴시 뭐시깽이</StyledH7>
             <form onSubmit={onWithdrawalSubmit}>
-               <S.Label>
-                  <S.AgreeCheckbox type = {"checkbox"}/>
+               <S.Label style={{
+                  display: "flex", justifyContent: "center", alignItems: "center", position: "absolute", left: "108px"
+                  , bottom: "82px"
+               }}>
+                  <S.AgreeCheckbox type={"checkbox"} />
+                  <span style={{ fontSize: "12px" }}>상기 내용을 확인하였으며, 동의합니다.</span>
                </S.Label>
                <S.Label>
                   <S.WithdrawalButton>회원탈퇴</S.WithdrawalButton>
