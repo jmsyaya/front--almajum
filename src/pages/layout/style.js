@@ -8,19 +8,24 @@ export const IconBox = styled.div`
 `;
 
 S.Wrapper = styled.div`
-  ${flexCenterColumn}
-  width: 100%;
-  max-width: 500px;
+  width: 500px;
   height: 100vh;
 `;
 
+
 S.Header = styled.header`
+  max-width: 430px;
+  margin: 0 auto;
   width: 100%;
-  height: 80px;
-  padding: 0 12px;
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  .container {
+    max-width: 430px;
+    width: 100%;
+    margin: 0 auto;
+  }
 `;
 S.HeaderLeft = styled.div`
   display: flex;
@@ -43,6 +48,11 @@ S.HeaderRight = styled.div`
     align-items: center;
   }
 `;
+
+S.MainContent = styled.main`
+  width: 100%;
+`;
+
 
 S.Footer = styled.footer`
   display: flex;

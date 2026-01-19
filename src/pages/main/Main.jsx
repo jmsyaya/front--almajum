@@ -1,4 +1,3 @@
-import React from "react";
 import { Outlet } from "react-router-dom";
 import S from "./style";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -7,12 +6,19 @@ import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 const Main = () => {
   return (
     <>
+      {/* 항상 보이는 메인 히어로 */}
       <S.MainHero>
-        <S.SearchBox>
+        <S.SearchBox className="container">
           <S.IconGroup>
-            <span>🤧</span>
-            <span>🤕</span>
-            <span>🤒</span>
+            <span>
+              <img src="/assets/img/search-icon01.png" alt="아이콘" />
+            </span>
+            <span>
+              <img src="/assets/img/search-icon02.png" alt="아이콘" />
+            </span>
+            <span>
+              <img src="/assets/img/search-icon03.png" alt="아이콘" />
+            </span>
           </S.IconGroup>
 
           <S.SearchInput>
@@ -38,14 +44,20 @@ const Main = () => {
           </div>
         </S.ExampleList>
 
-        <S.HelperText>
-          원하시는 증상을 선택하거나 검색해보세요
-        </S.HelperText>
+        <div className="main-text">
+          내 몸을 소중하게, <br></br>셀프 처방
+        </div>
+        <div className="self-test">
+          <div className="inner">
+            증상을 잘 모르겠다면 종합자가진단을 해보세요
+            <span>자가진단 해보기</span>
+          </div>
+        </div>
       </S.MainHero>
+
+      <Outlet />
     </>
   );
 };
 
 export default Main;
-
-

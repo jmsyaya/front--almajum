@@ -1,10 +1,7 @@
 import React from 'react';
 import {
-  faArrowRightToBracket,
-  faArrowRightToCity,
   faMagnifyingGlass,
   faHome,
-  faKey,
   faBars,
   faCartArrowDown,
   faUser,
@@ -29,29 +26,29 @@ const Layout = () => {
      <div>
        <S.Wrapper>
          {/* router에 등록된 자식 요소를 보여주는 태그 */}
-         <S.Header>
-           <S.HeaderLeft>
-             <img src="/assets/img/h_logo.png" alt="로고" />
-           </S.HeaderLeft>
+         <S.Header className='container'>
+             <S.HeaderLeft>
+               <img src="/assets/img/h_logo.png" alt="로고" />
+             </S.HeaderLeft>
 
-           <S.HeaderRight>
-             <button aria-label="마이페이지">
-               <FontAwesomeIcon icon={faUser} />
-             </button>
-             <button aria-label="장바구니">
-               <FontAwesomeIcon icon={faCartArrowDown} />
-             </button>
-             <button aria-label="메뉴">
-               <FontAwesomeIcon icon={faBars} />
-             </button>
-           </S.HeaderRight>
+             <S.HeaderRight>
+               <button aria-label="마이페이지">
+                 <FontAwesomeIcon icon={faUser} />
+               </button>
+               <button aria-label="장바구니">
+                 <FontAwesomeIcon icon={faCartArrowDown} />
+               </button>
+               <button aria-label="메뉴">
+                 <FontAwesomeIcon icon={faBars} />
+               </button>
+             </S.HeaderRight>
          </S.Header>
 
          <S.MainContent>
            <Outlet />
          </S.MainContent>
-         
-         <S.Footer>
+
+         <S.Footer className='container'>
            <NavLink to={"/hamburger"}>
              <IconBox>
                <FontAwesomeIcon icon={faBars} />

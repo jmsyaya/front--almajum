@@ -69,7 +69,6 @@ span{
   height: 100%;
   margin: 0;
 }
-
 body {
   display: flex;
   justify-content: center;
