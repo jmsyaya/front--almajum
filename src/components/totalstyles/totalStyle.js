@@ -187,6 +187,7 @@ ${fontCSS.h6}
 position:absolute;
 left: 158px;
 bottom: 24px;
+
 `
 S.AgreeCheckbox = styled.input`
 appearance: none;          /* 브라우저 기본 체크박스 제거 */

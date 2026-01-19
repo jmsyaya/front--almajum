@@ -15,8 +15,8 @@ import DetailPill from "../pages/detailpill/DetailPill";
 import DetailNutrition from "../pages/detailnutrition/DetailNutrition";
 
 // 자가진단
-import SelfDiagnosis from "../pages/selfdiagnosis/SelfDiagnosis";
-import DiagnosisQList from "../pages/diagnosisqlist/DiagnosisQList";
+import SelfDiagnosisLayout from "../pages/selfdiagnosislayout/SelfDiagnosisLayout";
+import SelfDiagnosisQList from "../pages/selfdiagnosisqlist/SelfDiagnosisQList";
 
 // 마이페이지 및 약 관리
 import MyPage from "../pages/mypage/MyPage";
@@ -77,12 +77,14 @@ const router = createBrowserRouter([
       // 자가진단
       {
         path: "diagnosis",
-        element: <SelfDiagnosis />,
+        element: <SelfDiagnosisLayout />,
+        children:[
+          {
+            path:"",
+            element: <SelfDiagnosisQList />,
+          }
+        ]
       }, // 자가진단 메인
-      {
-        path: "diagnosis/questions",
-        element: <DiagnosisQList />,
-      }, // 질문 리스트
 
       // 마이페이지 및 약 관리
       {
