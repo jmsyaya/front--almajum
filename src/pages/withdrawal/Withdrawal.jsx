@@ -1,29 +1,44 @@
 import React from 'react';
 import S from '../../components/totalstyles/totalStyle';
 import { useForm } from 'react-hook-form';
+import { useMutation } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 
 const Withdrawal = () => {
-   const { register, handleSubmit, getValues, formState: { errors, isSubmitted, isSubmitting } } = useForm({ mode: "onChange" })//onChange 변경될 때마다 상태를 체크해라
-      const Login = handleSubmit((data) => {
-         console.log(data)
-      })
+
+   const navigate = useNavigate();
+
+   const mutation = useMutation({
+      mutationFn: async (email) => {
+         const response = await fetch('/api/withdrawal', {
+            method: 'DELETE',
+         });
+         if (!response.ok) throw new Error('탈퇴 처리 실패');
+         return response.json();
+      },
+      onSuccess: () => {
+         alert("회원탈퇴가 완료되었습니다.");
+         navigate("/"); // 탈퇴 후 메인으로 이동
+      },
+      onError: (error) => {
+         alert(error.message);
+      }
+   });
+
+   const onWithdrawalSubmit = (data) => {
+      // 2. 실행
+      mutation.mutate(data.memberEmail);
+   };
+
    return (
       <div style={{ width: "100%", height: "100%", position: 'relative' }}>
          <S.Withdrawal>
-            회원탈퇴
-            <form onSubmit={Login}>
+            <form onSubmit={onWithdrawalSubmit}>
                <S.Label>
-                  <p style={{ margin: "0 0 8px 0" }}>이메일 *</p>
-                  <S.InputWrapper>
-                     <S.InputOfLogin
-                        border={"gray100"}
-                        type="text"
-                        placeholder='이메일 주소를 입력해주세요'
-                        {...register("memberEmail", {
-                           required: true,
-                        })}
-                     />
-                  </S.InputWrapper>
+                  <S.AgreeCheckbox type = {"checkbox"}/>
+               </S.Label>
+               <S.Label>
+                  <S.WithdrawalButton>회원탈퇴</S.WithdrawalButton>
                </S.Label>
             </form>
          </S.Withdrawal>
