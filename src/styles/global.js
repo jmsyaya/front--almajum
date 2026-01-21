@@ -6,6 +6,121 @@ import {reset} from 'styled-reset'
 const GlobalStyle = createGlobalStyle`
   /* css 스타일 리셋 */
   ${reset}
+* {
+  margin: 0;
+  padding: 0;
+  word-break: keep-all;
+}
+
+*,
+*:after,
+*:before {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+  display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+b,
+strong {
+  font-weight: inherit;
+}
+
+i,
+em,
+address {
+  font-style: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+span{
+  display: block;
+}
+
+  html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  justify-content: center;
+}
+
+.innertop{
+  padding-top: 60px;
+}
+.innerbottom{
+  padding-bottom: 60px;
+}
+
+.container{
+  max-width: 430px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+
+*.m200 {
+  margin-bottom: 20rem;
+}
+*.m100 {
+  margin-bottom: 10rem;
+}
+*.m80 {
+  margin-bottom: 8rem;
+}
+*.m70 {
+  margin-bottom: 7rem;
+}
+*.m60 {
+  margin-bottom: 6rem;
+}
+*.m50 {
+  margin-bottom: 5rem;
+}
+*.m40 {
+  margin-bottom: 4rem;
+}
+*.m30 {
+  margin-bottom: 3rem;
+}
+*.m20 {
+  margin-bottom: 2rem;
+}
+*.m10 {
+  margin-bottom: 1rem;
+}
+*.m5 {
+  margin-bottom: 0.5rem;
+}
 
   /*
     100 Thin
@@ -107,5 +222,5 @@ const GlobalStyle = createGlobalStyle`
     border: none;
   }
 
-`
+`;
 export default GlobalStyle;
