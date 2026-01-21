@@ -11,7 +11,7 @@ theme.PALLETE = { // gray빼고 완
     gray: {
         100: "#e6e6e6", // 컨텐츠 테두리
         200: "#AEA8B2",
-        300: "#666666",
+        300: "#666666", // placeholder
     },
     black: {
         main: "#101010", 

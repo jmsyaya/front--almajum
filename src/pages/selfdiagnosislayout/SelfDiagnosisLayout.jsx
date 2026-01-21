@@ -1,26 +1,29 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
+import S from './style';
 
 const SelfDiagnosisLayout = () => {
    const diagnosisList = ["감기", "두통","동상", "위염", "식중독", "복통"]
-   const buttonList = diagnosisList.map((data)=> <button type='button' style={{width:"128px", height:"30px"}}>{data}</button>)
+   const buttonList = diagnosisList.map((data, i)=> <button key={i} type='button' style={{width:"128px", height:"30px"}}>{data}</button>)
 
    return (
-      <div style={{backgroundColor:"#F8F8F8"}}>
-         <div className="search-theme">
-            <button type='button'>약</button>
-            <button type='button'>영양제</button>
-         </div>
-         <div className="search" style={{border: "solid 1px black"}}>
-            <h4>증상검색</h4>
-            <input type="text" placeholder='진단을 희망하는 증상을 입력하세요' />
-         </div>
-         <h2>자가진단 목록</h2>
-         <div className="listWrapper" style={{width:"416", gap:"13px"}}>
+      <S.Div>
+         <S.SearchThemeDiv>
+            <S.ThemeButton type='button'>약</S.ThemeButton>
+            <S.ThemeButton type='button'>영양제</S.ThemeButton>
+         </S.SearchThemeDiv>
+         <S.SearchWrapper>
+            <S.SearchDiv>
+               <S.H2Search>증상검색</S.H2Search>
+               <S.SearchInput type="text" placeholder='진단을 희망하는 증상을 입력하세요' />
+            </S.SearchDiv>
+         </S.SearchWrapper>
+         <S.H2>자가진단 목록</S.H2>
+         <S.ListWrapper>
             {buttonList}
-         </div>
+         </S.ListWrapper>
          <Outlet/>
-      </div>
+      </S.Div>
    );
 };
 

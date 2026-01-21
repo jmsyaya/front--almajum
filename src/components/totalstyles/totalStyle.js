@@ -9,7 +9,7 @@ const S = [];
 
 const variantCSS = {
   primary: css`
-    background-color: ${({ theme }) => theme.PALLETE.primary["main"]};
+    background-color: ${({ theme }) => theme.PALLETE.background["main"]};
   `,
   secondary: css`
     background-color: ${({ theme }) => theme.PALLETE["secondary"]};
