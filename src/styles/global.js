@@ -74,6 +74,53 @@ body {
   justify-content: center;
 }
 
+.innertop{
+  padding-top: 60px;
+}
+.innerbottom{
+  padding-bottom: 60px;
+}
+
+.container{
+  max-width: 430px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+
+*.m200 {
+  margin-bottom: 20rem;
+}
+*.m100 {
+  margin-bottom: 10rem;
+}
+*.m80 {
+  margin-bottom: 8rem;
+}
+*.m70 {
+  margin-bottom: 7rem;
+}
+*.m60 {
+  margin-bottom: 6rem;
+}
+*.m50 {
+  margin-bottom: 5rem;
+}
+*.m40 {
+  margin-bottom: 4rem;
+}
+*.m30 {
+  margin-bottom: 3rem;
+}
+*.m20 {
+  margin-bottom: 2rem;
+}
+*.m10 {
+  margin-bottom: 1rem;
+}
+*.m5 {
+  margin-bottom: 0.5rem;
+}
 
   /*
     100 Thin

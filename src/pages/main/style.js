@@ -48,7 +48,7 @@ S.MainHero = styled.section`
     background: #fff;
     border-radius: 25px;
     color: #000;
-    padding: 15px 25px;
+    padding: 10px 25px;
   }
 `;
 
@@ -60,7 +60,7 @@ S.SearchBox = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 7px 25px;
+  padding: 3px 25px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   position: relative;
   left: 50%;
@@ -75,7 +75,11 @@ S.IconGroup = styled.div`
   span {
     font-size: 20px;
   }
-
+span img{
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
 `;
 
 S.SearchInput = styled.div`
