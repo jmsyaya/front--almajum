@@ -31,7 +31,6 @@ theme.FONT_SIZE = { //
     h6: "14px",
     h7: "13px",
     p: "16px", // 세부내용 ()
-    
 }
 
 theme.FONT_WEIGHT = { // 그냥 냅두면 되나?

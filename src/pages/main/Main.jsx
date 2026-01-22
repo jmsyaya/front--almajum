@@ -1,14 +1,63 @@
-import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from "react-router-dom";
+import S from "./style";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 
 const Main = () => {
-   return (
-      <div>
-         메인페이지: 검색
-         <Outlet /> // 베스트리스트, 검색결과 - 약, 영양제, 약이없다면,
-         푸터 바로 위에 로고와 sns등 서비스 정보 - 피그마 참고
-      </div>
-   );
+  return (
+    <>
+      {/* 항상 보이는 메인 히어로 */}
+      <S.MainHero>
+        <S.SearchBox className="container">
+          <S.IconGroup>
+            <span>
+              <img src="/assets/img/search-icon01.png" alt="아이콘" />
+            </span>
+            <span>
+              <img src="/assets/img/search-icon02.png" alt="아이콘" />
+            </span>
+            <span>
+              <img src="/assets/img/search-icon03.png" alt="아이콘" />
+            </span>
+          </S.IconGroup>
+
+          <S.SearchInput>
+            <input placeholder="증상을 입력하세요" />
+            <button>
+              <FontAwesomeIcon icon={faMagnifyingGlass} />
+            </button>
+          </S.SearchInput>
+        </S.SearchBox>
+
+        <S.ExampleList>
+          <div>
+            <span>감기</span>
+            <span>배탈</span>
+            <span>어지러움</span>
+            <span>다리저림</span>
+          </div>
+          <div>
+            <span>목 아픔</span>
+            <span>빈혈</span>
+            <span>간지러움</span>
+            <span>두드러기</span>
+          </div>
+        </S.ExampleList>
+
+        <div className="main-text">
+          내 몸을 소중하게, <br></br>셀프 처방
+        </div>
+        <div className="self-test">
+          <div className="inner">
+            증상을 잘 모르겠다면 종합자가진단을 해보세요
+            <span>자가진단 해보기</span>
+          </div>
+        </div>
+      </S.MainHero>
+
+      <Outlet />
+    </>
+  );
 };
 
 export default Main;
