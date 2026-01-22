@@ -40,9 +40,9 @@ S.LogoImg = styled.img`
 `;
 
 S.Div = styled.div`
-  height: 1000px;
+  height: 1200px;
   background-color: ${({ theme }) => theme.PALLETE.background["main"]};
-  border: solid 2px saddlebrown;
+  overflow: hidden;
 `;
 S.SearchThemeDiv = styled.div`
   display: flex;
@@ -56,18 +56,21 @@ S.ThemeButton = styled.button`
   height: 48px;
   border-radius: 80px;
   padding: 0;
-`;
-S.SearchWrapper = styled.div`
+  font-size: 17px;
+  background-color: ${({$active}) => ($active ? "#000" : "#fff")};
+  color: ${({$active}) => ($active ? "#fff":"#000") }
+  `;
+  S.SearchWrapper = styled.div`
   ${flexCenter}
   margin-bottom: 30px;
 `;
 S.SearchDiv = styled.div`
-  width: 418px;
-  height: 100px;
+width: 418px;
+height: 100px;
   border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
   border-radius: 20px;
   background-color: #fff;
-`;
+  `;
 S.H2Search = styled.h2`
   font-size: ${({ theme }) => theme.FONT_SIZE["h2"]};
   line-height: ${({ theme }) => theme.FONT_LINE["h2"]};
@@ -77,9 +80,9 @@ S.H2Search = styled.h2`
 S.H2 = styled.h2`
   font-size: ${({ theme }) => theme.FONT_SIZE["h2"]};
   line-height: ${({ theme }) => theme.FONT_LINE["h2"]};
-  font-weight: 600;
+  font-weight: 700;
   margin: 15px 0 10px 40px;
-`;
+  `;
 S.SearchInput = styled.input`
   width: 378px;
   border: none;
@@ -96,13 +99,22 @@ S.SearchInput = styled.input`
     outline: none;
     border-bottom: solid 1px rgba(0, 0, 0, 1);
   }
-`;
+  `;
 S.ListWrapper = styled.div`
 ${flexCenter}
-  flex-wrap: wrap;
-  gap: 13px;
+flex-wrap: wrap;
+gap: 13px;
 `;
 
-S.SymptomsButton = styled.button``;
-
-export default S;
+S.SymptomsButton = styled.button`
+  width: 128px;
+  height: 40px;
+  border-radius: 20px;
+  border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
+  font-size:17px;
+  background-color: ${({$active}) => ($active ? "#000" : "#fff")};
+  color: ${({$active}) => ($active ? "#fff":"#000") }
+  `;
+  
+  export default S;
+  

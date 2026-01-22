@@ -1,16 +1,26 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import S from './style';
 
 const SelfDiagnosisLayout = () => {
-   const diagnosisList = ["감기", "두통","동상", "위염", "식중독", "복통"]
-   const buttonList = diagnosisList.map((data, i)=> <button key={i} type='button' style={{width:"128px", height:"30px"}}>{data}</button>)
-
+   const [activeTap, setActiveTap] = useState('pill');
+   const [sympActive, setSympActive] = useState("감기")
+   const diagnosisList = ["감기", "두통", "동상", "위염", "식중독", "복통"]
+   const buttonList = diagnosisList
+      .map((data, i) =>
+         <S.SymptomsButton
+            key={i}
+            type='button'
+            name={data}
+            $active={sympActive === data}
+            onClick={() => setSympActive({ data })}>
+               {data}
+         </S.SymptomsButton>)
    return (
       <S.Div>
          <S.SearchThemeDiv>
-            <S.ThemeButton type='button'>약</S.ThemeButton>
-            <S.ThemeButton type='button'>영양제</S.ThemeButton>
+            <S.ThemeButton type='button' $active={activeTap === 'pill'} onClick={() => setActiveTap('pill')} >약</S.ThemeButton>
+            <S.ThemeButton type='button' $active={activeTap === 'nutrition'} onClick={() => setActiveTap('nutrition')}>영양제</S.ThemeButton>
          </S.SearchThemeDiv>
          <S.SearchWrapper>
             <S.SearchDiv>
@@ -22,7 +32,7 @@ const SelfDiagnosisLayout = () => {
          <S.ListWrapper>
             {buttonList}
          </S.ListWrapper>
-         <Outlet/>
+         <Outlet />
       </S.Div>
    );
 };
