@@ -13,9 +13,11 @@ const SelfDiagnosisLayout = () => {
             type='button'
             name={data}
             $active={sympActive === data}
-            onClick={() => setSympActive({ data })}>
+            onClick={() => setSympActive( data )}>
                {data}
          </S.SymptomsButton>)
+      const showList = buttonList.slice(0, 6)
+      console.log(showList)
    return (
       <S.Div>
          <S.SearchThemeDiv>
@@ -30,7 +32,8 @@ const SelfDiagnosisLayout = () => {
          </S.SearchWrapper>
          <S.H2>자가진단 목록</S.H2>
          <S.ListWrapper>
-            {buttonList}
+            {showList}
+            <S.MoreButton>더보기</S.MoreButton>
          </S.ListWrapper>
          <Outlet />
       </S.Div>

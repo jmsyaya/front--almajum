@@ -113,8 +113,25 @@ S.SymptomsButton = styled.button`
   border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
   font-size:17px;
   background-color: ${({$active}) => ($active ? "#000" : "#fff")};
-  color: ${({$active}) => ($active ? "#fff":"#000") }
+  color: ${({$active}) => ($active ? "#fff":"#000") };
+${({$active})=>($active)}
+  &:hover{
+    background-color: rgb(214, 214, 214);
+  }
   `;
+
+S.MoreButton = styled.button`
+  width: 108px;
+  height: 38px;
+  border-radius: 20px;
+  border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
+  font-size:17px;
+  background-color:${({ theme }) => theme.PALLETE["secondary"]};
+  color: #fff;
+  &:hover {
+    background-color: #576caf;
+  };
+`;
   
   export default S;
   
