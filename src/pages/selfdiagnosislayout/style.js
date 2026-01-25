@@ -3,10 +3,9 @@ import { flexCenter } from "../../styles/common";
 
 const S = [];
 
-const logo = (
+const Logo =({className})=>(
   <svg
-    width="173"
-    height="260"
+  className={className}
     viewBox="0 0 173 260"
     fill="none"
     xmlns="http://www.w3.org/2000/svg">
@@ -35,8 +34,9 @@ const logo = (
   </svg>
 );
 
-S.LogoImg = styled.img`
-  ${logo};
+S.Logo = styled(Logo)`
+  width: 10px;
+  height: auto;
 `;
 
 S.Div = styled.div`
@@ -48,8 +48,9 @@ S.SearchThemeDiv = styled.div`
   display: flex;
   width: 158px;
   height: 48px;
-  gap: 5px;
+  gap: 10px;
   margin: 60px 0 40px 40px; // 상 우 하 좌
+  
 `;
 S.ThemeButton = styled.button`
   width: 74px;
@@ -58,7 +59,10 @@ S.ThemeButton = styled.button`
   padding: 0;
   font-size: 17px;
   background-color: ${({$active}) => ($active ? "#000" : "#fff")};
-  color: ${({$active}) => ($active ? "#fff":"#000") }
+  color: ${({$active}) => ($active ? "#fff":"#000") };
+  &:hover {
+    background-color: ${({$active}) => ($active ? "#000000ff" : "#c7c7c7")};;
+  };
   `;
   S.SearchWrapper = styled.div`
   ${flexCenter}
@@ -113,7 +117,23 @@ S.SymptomsButton = styled.button`
   border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
   font-size:17px;
   background-color: ${({$active}) => ($active ? "#000" : "#fff")};
-  color: ${({$active}) => ($active ? "#fff":"#000") }
+  color: ${({$active}) => ($active ? "#fff":"#000") };
+  &:hover {
+    background-color: ${({$active}) => ($active ? "#000000ff" : "#c7c7c7")};;
+  };
+  `;
+  
+S.MoreButton = styled.button`
+  width: 108px;
+  height: 38px;
+  border-radius: 20px;
+  border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
+  font-size:17px;
+  background-color: ${({$active}) => ($active ? "#485990ff" : "#2E3A60")};
+  color: ${({$active}) => ($active ? "#fff":"#ffffffff") };
+  &:hover {
+    background-color: #6f6f6f;
+  }
   `;
   
   export default S;
