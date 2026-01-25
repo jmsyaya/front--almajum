@@ -135,6 +135,19 @@ S.MoreButton = styled.button`
     background-color: #6f6f6f;
   }
   `;
+
+S.MoreButton = styled.button`
+  width: 108px;
+  height: 38px;
+  border-radius: 20px;
+  border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
+  font-size:17px;
+  background-color:${({ theme }) => theme.PALLETE["secondary"]};
+  color: #fff;
+  &:hover {
+    background-color: #576caf;
+  };
+`;
   
   export default S;
   
