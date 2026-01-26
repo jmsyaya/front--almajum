@@ -217,6 +217,17 @@ body {
     line-height: 1.3;
   }
 
+  input,
+  button,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+  
+  input::placeholder {
+    font-family: inherit;
+  }
+
   button {
     cursor: pointer;
     border: none;
