@@ -1,47 +1,39 @@
+import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import styled from "styled-components";
 
-const S = [];
+const S = {};
 
 S.TitleDiv = styled.div`
-width: 418px;
-height: 100px;
+  width: 418px;
+  height: 100px;
   border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
   border-radius: 20px;
   background-color: #fff;
-  `;
+`;
 S.H2 = styled.h2`
   font-size: ${({ theme }) => theme.FONT_SIZE["h2"]};
   line-height: ${({ theme }) => theme.FONT_LINE["h2"]};
   font-weight: 700;
   margin: 15px 0 10px 40px;
-  `;
-   S.QUl = styled.ul`
-   display: flex;
-   flex-direction: column;
-   gap:11px;
-   margin: 15px 0 10px 40px;
-   `;
-  S.QLi = styled.li`
+`;
+S.QUl = styled.ul`
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 15px 0 10px 40px;
+`;
+S.QLi = styled.li`
   position: relative;
   display: flex;
   align-items: center;
   width: 420px;
   height: 47px;
-  border: solid 1px ${({theme})=> theme.PALLETE.gray["100"]};
+  border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
   border-radius: 20px;
-   padding: 20px;
-   background-color: #fff;
-  `;
-  S.YesOrNoButton= styled.button`
-  position: absolute;
-  right: 30px;
-      width: 30px;
-      height: auto;
-      list-style: none;
-      background-color: inherit;
-      
-  `;
+  padding: 20px;
+  background-color: #fff;
+`;
 
 // style.js 에 추가할 스타일
 S.IconContainer = styled.div`
@@ -57,60 +49,85 @@ S.IconContainer = styled.div`
   }
 `;
 
-S.IconX = styled(FontAwesomeIcon)`
-  opacity: ${props => (props.$checked ? 0 : 1)};
-  transform: ${props => (props.$checked ? "rotate(90deg) scale(0)" : "rotate(0) scale(1)")};
-`;
-
-S.IconO = styled(FontAwesomeIcon)`
-  opacity: ${props => (props.$checked ? 1 : 0)};
-  transform: ${props => (props.$checked ? "rotate(0) scale(1)" : "rotate(-90deg) scale(0)")};
-`;
-
 S.IconWrapper = styled.div`
   position: relative;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   margin-left: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
+`;
+
+// SVG 자체에 애니메이션 적용
+S.MorphingSvg = styled.svg`
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+`;
+
+// 공통 Path 스타일
+const MorphPath = styled.path`
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition:
+    d 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    stroke 0.4s ease;
+  /* stroke-dasharray를 조절하면 더 물방울 같은 느낌이 납니다 */
+  stroke-dasharray: 20vh;
+`;
+
+// 좌측: > 모양에서 완벽한 반원 ( 모양으로
+S.LineLeft = styled(MorphPath).attrs(({ $checked }) => ({
+  d: $checked
+    ? "M 12,2 C 6.48,2 2,6.48 2,12 C 2,17.52 6.48,22 12,22" // 체크 시: 완벽한 반원 (
+    : "M 5,5 C 5,5 12,12 12,12 C 12,12 5,19 5,19", // X의 왼쪽 부분: >
+}))`
+  stroke: ${({ $checked }) => ($checked ? "#4566d4ff" : "#eb594eff")};
+`;
+
+// 우측: < 모양에서 완벽한 반원 ) 모양으로
+S.LineRight = styled(MorphPath).attrs(({ $checked }) => ({
+  d: $checked
+    ? "M 12,2 C 17.52,2 22,6.48 22,12 C 22,17.52 17.52,22 12,22" // 체크 시: 완벽한 반원 )
+    : "M 19,5 C 19,5 12,12 12,12 C 12,12 19,19 19,19", // X의 오른쪽 부분: <
+}))`
+  stroke: ${({ $checked }) => ($checked ? "#4566d4ff" : "#eb594eff")};
+`;
+
+S.YesOrNoButton = styled.button`
+  position: absolute;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s;
+`;
+
+S.ResultButtonWrapper = styled.div`
+  position: relative;
+  display: flex;
+  justify-content: center;
+`;
+
+S.ResultButton = styled.button`
+  margin-top: 30px;
+  width: 100px;
+  height: 42px;
+  background-color: #000;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
   cursor: pointer;
 `;
 
-// X의 두 막대기를 공통 스타일로 정의
-const Line = styled.span`
-  position: absolute;
-  width: 100%;
-  height: 2px;
-  background-color: ${({ $checked }) => ($checked ? "#4CAF50" : "#ff4d4d")};
-  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
-  border-radius: 2px;
+S.H5 = styled.h5`
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
 `;
 
-// 첫 번째 막대기 (\)
-S.Line1 = styled(Line)`
-  transform: ${({ $checked }) => 
-    $checked ? "rotate(45deg) scaleX(0.7)" : "rotate(45deg)"};
-  /* 체크 시 원의 일부분처럼 보이게 하기 위해 곡률 조정은 Wrapper에서 처리하거나 
-     단순 회전/축소로 흉내냅니다. */
-`;
-
-// 두 번째 막대기 (/)
-S.Line2 = styled(Line)`
-  transform: ${({ $checked }) => 
-    $checked ? "rotate(-45deg) scaleX(0.7)" : "rotate(-45deg)"};
-`;
-
-// 실제 원 모양을 흉내 낼 테두리
-S.MorphCircle = styled.div`
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  border: 2px solid #4CAF50;
-  border-radius: ${({ $checked }) => ($checked ? "50%" : "0%")};
-  opacity: ${({ $checked }) => ($checked ? 1 : 0)};
-  transform: ${({ $checked }) => ($checked ? "scale(1)" : "scale(0.5)")};
-  transition: all 0.4s ease-in-out;
-`;
 export default S;

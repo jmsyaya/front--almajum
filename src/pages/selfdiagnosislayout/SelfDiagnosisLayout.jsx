@@ -42,8 +42,6 @@ const SelfDiagnosisLayout = () => {
             <S.MoreButton $active={activeMore} onClick={() => setActiveMore(!activeMore)}>
                {more}
             </S.MoreButton>
-            <S.Logo/>
-            
          </S.ListWrapper>
          <Outlet context={{sympActive}}/>
       </S.Div>

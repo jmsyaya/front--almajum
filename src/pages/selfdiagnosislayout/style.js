@@ -58,10 +58,10 @@ S.ThemeButton = styled.button`
   border-radius: 80px;
   padding: 0;
   font-size: 17px;
-  background-color: ${({$active}) => ($active ? "#000" : "#fff")};
-  color: ${({$active}) => ($active ? "#fff":"#000") };
+  background-color: ${({$active}) => ($active ? "#000000d6" : "#fff")};
+  color: ${({$active}) => ($active ? "#fff":"#000000d6") };
   &:hover {
-    background-color: ${({$active}) => ($active ? "#000000ff" : "#c7c7c7")};;
+    background-color: ${({$active}) => ($active ? "#000000d6" : "#c7c7c7")};;
   };
   `;
   S.SearchWrapper = styled.div`
@@ -116,10 +116,10 @@ S.SymptomsButton = styled.button`
   border-radius: 20px;
   border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
   font-size:17px;
-  background-color: ${({$active}) => ($active ? "#000" : "#fff")};
-  color: ${({$active}) => ($active ? "#fff":"#000") };
+  background-color: ${({$active}) => ($active ? "#000000d6" : "#fff")};
+  color: ${({$active}) => ($active ? "#fff":"#000000d6") };
   &:hover {
-    background-color: ${({$active}) => ($active ? "#000000ff" : "#c7c7c7")};;
+    background-color: ${({$active}) => ($active ? "#000000d6" : "#c7c7c7")};;
   };
   `;
   

@@ -195,12 +195,11 @@ S.H3 = styled.h3`
   margin-bottom: 52px;
 `;
 
-
 S.H6 = styled.h6`
   ${fontCSS.h6}
 `;
 S.P = styled.p`
-/* height: 20px; */
+  /* height: 20px; */
   font-size: ${({ theme }) => theme.FONT_SIZE.p};
   line-height: ${({ theme }) => theme.FONT_LINE.p};
   font-weight: ${({ theme }) => theme.FONT_WEIGHT.light};
@@ -215,7 +214,7 @@ S.ErrorMessage = styled.p`
   color: red;
   margin-top: 8px;
   padding-left: 2px;
-  `;
+`;
 
 S.Label = styled.label`
   display: block;
@@ -223,7 +222,7 @@ S.Label = styled.label`
 
 S.InputWrapper = styled.div`
   position: relative;
-  width: 392.45px;
+  width: 100%;
 `;
 
 S.InputOfLogin = styled.input`
@@ -232,18 +231,18 @@ S.InputOfLogin = styled.input`
   border-radius: 6px;
   ${fontCSS.h6}
   padding-left: 14px;
-  ${({border})=> borderCSS[border]}
+  ${({ border }) => borderCSS[border]}
 
   &::placeholder {
     ${fontCSS.h6};
-    color: #BDBDBD;
+    color: #7b7b7bff;
   }
 `;
 
 S.VisibilityButton = styled.button`
   position: absolute;
-  right: 0;
-  top: 50%;
+  right: 20px;
+  top: 24px;
   transform: translateY(-50%);
   background: none;
   border: none;
@@ -259,11 +258,11 @@ S.VisibilityButton = styled.button`
 `;
 
 S.Checkbox = styled.input`
-  appearance: none;          /* 브라우저 기본 체크박스 제거 */
-  width: 24px;
+  appearance: none; /* 브라우저 기본 체크박스 제거 */
+  width: 20px;
   height: 20px;
   border: 1px solid ${({ theme }) => theme.PALLETE.gray["200"]}; /* 테두리 스타일 */
-  border-radius: 4px;        /* 테두리 곡률 */
+  border-radius: 4px; 
   background-color: #fff;
   cursor: pointer;
   position: relative;
@@ -273,24 +272,33 @@ S.Checkbox = styled.input`
   margin-right: 5px;
 
   &:checked::after {
-    content: '';
-    width: 6px;
-    height: 10px;
+    content: "";
+    width: 8px;
+    height: 14px;
     border: solid black;
-    border-width: 0 2px 2px 0;
+    border-width: 0 2.3px 2.3px 0;
+    border-radius: 1px;
     transform: rotate(45deg);
     position: absolute;
-    top: 2px;
+    top: 0px;
   }
 
   &:hover {
-    border-color: ${({ theme }) => theme.PALLETE.primary["main"]}; /* 마우스 올리면 테두리 색 변경 */
+    border-color: ${({ theme }) =>
+      theme.PALLETE.secondary}; /* 마우스 올리면 테두리 색 변경 */
   }
-`
+`;
 
 S.Div = styled.div`
   ${flexCenterColumn};
-  height: 100%;
+  width: 100%;
+  height: 1000px;
+`;
+
+S.BackButton = styled(Link)`
+  width: 40px;
+  height: 20px;
+  margin: 0 0 20px 0;
 `;
 
 S.LoginButtonWrapper = styled.div`
@@ -305,9 +313,40 @@ S.JoinWrapper = styled.div`
 `;
 
 S.Link = styled(Link)`
-text-decoration: none;
-color: inherit;
-${fontCSS.h6}
-`
+  text-decoration: none;
+  color: inherit;
+  ${fontCSS.h6}
+`;
+
+S.SaveNFindWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  /* align-items: center; */
+  margin: 10px 0 20px 0;
+`;
+S.SaveId = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 3px;
+`;
+S.FindWrapper = styled.div`
+display: flex;
+width: 45%;
+  margin-right: 10px;
+`;
+S.Stick = styled.span`
+  margin: 0 14px;
+`;
+S.PEmail = styled.p`
+  margin: 0 0 8px 0;
+`;
+S.PPassword = styled.p`
+  margin: 12px 0 8px 0;
+`;
+S.Wrapper = styled.div`
+  ${flexCenter}
+  height: 700px;
+`;
 
 export default S;

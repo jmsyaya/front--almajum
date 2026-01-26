@@ -2,8 +2,10 @@ import React, { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import S from './style';
 import { flexCenter } from '../../styles/common';
-import { faCircle, faCircleCheck, faTimes } from '@fortawesome/free-solid-svg-icons';
+import { faAngleRight, faCircle, faCircleCheck, faTimes } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowAltCircleRight } from '@fortawesome/free-solid-svg-icons/faArrowAltCircleRight';
+import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
 
 const DiagnosisQList = () => {
    const contesxt = useOutletContext() || {};
@@ -32,57 +34,46 @@ const DiagnosisQList = () => {
       // ... 다른 증상들도 같은 방식으로 추가 가능
    };
 
-   const [checked, setChecked] = useState(false);
    const currentQuestions = questionData[sympActive] || ["준비된 질문이 없습니다."];
-   const shownQList = currentQuestions.map((data, i)=>
+   // 1. 질문 개수만큼 배열 생성
+   const [checkedList, setCheckedList] = useState(new Array(currentQuestions.length).fill(false));
+   React.useEffect(() => {
+      setCheckedList(new Array(currentQuestions.length).fill(false));
+   }, [sympActive, currentQuestions.length]);
+
+   // 2. 배열 업데이트 함수
+   const handleCheckedList = (index) => {
+      const nextChecked = [...checkedList]; // 기존 배열 복사
+      nextChecked[index] = !nextChecked[index]; // 해당 인덱스 반전
+      setCheckedList(nextChecked); // 새로운 배열로 교체
+   };
+   const shownQList = currentQuestions.map((data, i) =>
       <S.QLi key={i}>
-         {i+1}. {data}
-         <S.YesOrNoButton onClick={() => setChecked(!checked)}>
-                  <S.IconContainer>
-                     {/* 여기서 S.IconX와 S.IconO는 각각 FontAwesomeIcon입니다! */}
-                     <S.IconX icon={faTimes} $checked={checked} />
-                     <S.IconO icon={faCircleCheck} $checked={checked} />
-                  </S.IconContainer>
-               </S.YesOrNoButton>
-               <S.YesOrNoButton onClick={() => setChecked(!checked)}>
-                  네
-                  <S.IconWrapper>
-                     {/* 체크 시 테두리가 나타나며 둥글어짐 */}
-                     <S.MorphCircle $checked={checked} />
-                     {/* X를 이루는 두 막대기가 회전하며 작아짐 */}
-                     <S.Line1 $checked={checked} />
-                     <S.Line2 $checked={checked} />
-                  </S.IconWrapper>
-               </S.YesOrNoButton>
+         {i + 1}. {data}
+
+         <S.YesOrNoButton onClick={() => handleCheckedList(i)}>
+            <S.IconWrapper>
+               <S.MorphingSvg viewBox="0 0 24 24">
+                  <S.LineLeft $checked={checkedList[i]} />
+                  <S.LineRight $checked={checkedList[i]} />
+               </S.MorphingSvg>
+            </S.IconWrapper>
+         </S.YesOrNoButton>
       </S.QLi>
    )
 
    return (
-      <div className="|">
-         
-            <S.H2>{sympActive} 자가진단</S.H2>
-             <S.QUl>
-                {shownQList}
-             </S.QUl>
-             
-         
-          <div style={{
-               display: "flex",
-               justifyContent: "center"
-            }}>
-            <button style={{
-               marginTop: '30px',
-               width: '100px',
-               height: '50px',
-               backgroundColor: '#000',
-               color: '#fff',
-               border: 'none',
-               borderRadius: '10px',
-               cursor: 'pointer'
-            }}>
-               진단 결과 보기
-            </button>
-         </div>
+      <div>
+         <S.H2>{sympActive} 자가진단</S.H2>
+         <S.QUl>
+            {shownQList}
+         </S.QUl>
+         <S.ResultButtonWrapper>
+            <S.ResultButton>
+                  <S.H5>결과 확인</S.H5>
+                  {/* <FontAwesomeIcon icon={faArrowRight} /> */}
+            </S.ResultButton>
+         </S.ResultButtonWrapper>
       </div>
    );
 };
