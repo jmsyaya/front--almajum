@@ -2,6 +2,10 @@ import { Outlet } from "react-router-dom";
 import S from "./style";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
+import {
+  Link,
+  NavLink
+} from "react-router-dom";
 
 const Main = () => {
   return (
@@ -47,12 +51,14 @@ const Main = () => {
         <div className="main-text">
           내 몸을 소중하게, <br></br>셀프 처방
         </div>
-        <div className="self-test">
+        <S.SelfTest>
           <div className="inner">
             증상을 잘 모르겠다면 종합자가진단을 해보세요
-            <span>자가진단 해보기</span>
+            <NavLink to={"/"}>
+              <span>자가진단 해보기</span>
+            </NavLink>
           </div>
-        </div>
+        </S.SelfTest>
       </S.MainHero>
 
       <Outlet />
