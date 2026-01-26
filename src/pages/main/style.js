@@ -43,6 +43,12 @@ S.SelfTest = styled.div`
     align-items: center;
     font-size: 14px;
   }
+  i{
+    width: 100%;
+  }
+  a{
+    width: 270px;
+  }
   span {
     background: #fff;
     border-radius: 25px;
