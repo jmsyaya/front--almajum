@@ -31,8 +31,8 @@ import DiagnosisQList from "../pages/diagnosisqlist/DiagnosisQList";
 // 마이페이지 및 약 관리
 import MyPage from "../pages/mypage/MyPage";
 import Basket from "../pages/managepill/basket/Basket";
-import Analysis from "../pages/managepill/analysis/Analysis";
-import Recommend from "../pages/managepill/recommend/Recommend";
+// import Analysis from "../pages/managepill/analysis/Analysis";
+// import Recommend from "../pages/managepill/recommend/Recommend";
 import Timer from "../pages/managepill/timer/Timer";
 
 // 고객센터
@@ -97,22 +97,22 @@ const router = createBrowserRouter([
         element: <MyPageLayout />,
         children: [
           {
-            path: "mypage",
+            path: "",
             element: <MyPage />,
           }, // 마이페이지 메인
           {
-            path: "mypage/basket",
+            path: "basket",
             element: <Basket />, // 나의 바구니
-            children: [
-              {
-                path: "analysis",
-                element: <Analysis />,
-              }, // 성분 분석
-              {
-                path: "recommend",
-                element: <Recommend />,
-              }, // 추천 조합
-            ],
+            // children: [
+            //   {
+            //     path: "analysis",
+            //     element: <Analysis />,
+            //   }, // 성분 분석
+            //   {
+            //     path: "recommend",
+            //     element: <Recommend />,
+            //   }, // 추천 조합
+            // ],                           모달(팝업)으로 구현 예정이라 필요X 마지막에 삭제 할 예정
           },
           {
             path: "mypage/timer",
