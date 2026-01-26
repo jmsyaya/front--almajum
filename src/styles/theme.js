@@ -9,13 +9,19 @@ theme.PALLETE = { // gray빼고 완
     secondary: "#2E3A60",
     white: "#fff",
     gray: {
-        100: "#F1EBF5",
+        100: "#e6e6e6", // 컨텐츠 테두리
         200: "#AEA8B2",
-        300: "#605866",
+        300: "#666666", // placeholder
+    },
+    black: {
+        main: "#101010", 
+        sub: "#333333",
+
     },
     error: "#FF4B4B",
     background: {
-        white: "#F8F8F8",
+        main: "#F8F8F8",
+        white: "#ffffff",
         gray: "#e9e8eaff"
     }
 }
@@ -33,7 +39,7 @@ theme.FONT_SIZE = { //
     p: "16px", // 세부내용 ()
 }
 
-theme.FONT_WEIGHT = { // 그냥 냅두면 되나?
+theme.FONT_WEIGHT = { // o
     thin: "100",
     extraLIght: "200",
     light: "300",
@@ -55,7 +61,7 @@ theme.FONT_LINE = { // 행간
     h5: "22px", 
     h6: "21px",
     h7: "20px",
-    p: "24",
+    p: "24px",
 }
 
 export default theme;
