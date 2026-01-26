@@ -28,7 +28,9 @@ const Layout = () => {
          {/* router에 등록된 자식 요소를 보여주는 태그 */}
          <S.Header className="container">
            <S.HeaderLeft>
-             <img src="/assets/img/h_logo.png" alt="헤더 로고" />
+             <NavLink to={"/"}>
+               <img src="/assets/img/h_logo.png" alt="헤더 로고" />
+             </NavLink>
            </S.HeaderLeft>
 
            <S.HeaderRight>
@@ -47,36 +49,42 @@ const Layout = () => {
          <S.MainContent>
            <Outlet />
          </S.MainContent>
+
          <S.FooterWrap>
-           <div className="footer-info-wrap innertop innerbottom">
-             <div className="footer-info container">
-               <div className='f-logo m40'>
-                 <img src="/assets/img/f_logo.png" alt="푸터 로고" />
-               </div>
-               <div className="icon m20">
-                 <img src="/assets/img/kakao.png" alt="푸터 카카오 아이콘" />
-                 <img src="/assets/img/instagram.png" alt="푸터 카카오 아이콘" />
-                 <img src="/assets/img/facebook.png" alt="푸터 카카오 아이콘" />
-               </div>
-               <div className="f-con1">
-                 <div className="txt m10">
+           <S.FooterInfoWrap className='innertop innerbottom'>
+             <S.FooterInfo className="container">
+               <S.FLogo className="m40">
+                 <NavLink to={"/"}>
+                   <img src="/assets/img/f_logo.png" alt="푸터 로고" />
+                 </NavLink>
+               </S.FLogo>
+
+               <S.SnsIcons className="m20">
+                 <img src="/assets/img/kakao.png" alt="카카오" />
+                 <img src="/assets/img/instagram.png" alt="인스타그램" />
+                 <img src="/assets/img/facebook.png" alt="페이스북" />
+               </S.SnsIcons>
+
+               <S.FooterSection className='m10'>
+                 <S.TextRow className="m10">
                    <span>고객센터</span>
                    <span>00-000-0000</span>
-                 </div>
-                 <ul className='m10'>
+                 </S.TextRow>
+                 <ul className="m10">
                    <li>평일 10:00 - 18:00(주말, 공휴일 제외)</li>
                    <li>점심 시간 13:00 - 14:00</li>
                    <li>이상사례 신고:0000-0000</li>
                  </ul>
-                 <div className="txt">
+                 <S.TextRow className='m10'>
                    <span>임직원 복지/기업 선물 및 제휴 문의</span>
-                 </div>
-               </div>
-               <div className="f-con1 con2">
-                 <div className="txt m10 txt2">
-                   <span>개인정보 취급방침</span>
-                   <span>이용약관</span>
-                 </div>
+                 </S.TextRow>
+               </S.FooterSection>
+
+               <S.FooterSection1>
+                 <S.TextRow className="m10">
+                   <span className='hr'>개인정보 취급방침</span>
+                   <span className='hr'>이용약관</span>
+                 </S.TextRow>
                  <ul>
                    <li>주)알맞음</li>
                    <li>사업자등록번호: 000-00-00000</li>
@@ -84,42 +92,43 @@ const Layout = () => {
                    <li>개인정보취급담당자: 알맞음</li>
                    <li>서울특별시 땡땡구 땡땡동 000-00층</li>
                  </ul>
-               </div>
-             </div>
-           </div>
-           <S.Footer className="container">
-             <NavLink to={"/hamburger"}>
-               <IconBox>
-                 <FontAwesomeIcon icon={faBars} />
-                 <span>전체보기</span>
-               </IconBox>
-             </NavLink>
-             <NavLink to={"/cart"}>
-               <IconBox>
-                 <FontAwesomeIcon icon={faCartArrowDown} />
-                 <span>장바구니</span>
-               </IconBox>
-             </NavLink>
-             <NavLink to={"/"}>
-               <IconBox>
-                 <FontAwesomeIcon icon={faHome} />
-                 <span>홈</span>
-               </IconBox>
-             </NavLink>
-             <NavLink to={"/find"}>
-               <IconBox>
-                 <FontAwesomeIcon icon={faMagnifyingGlass} />
-                 <span>검색</span>
-               </IconBox>
-             </NavLink>
-             <NavLink to={"/my-page"}>
-               <IconBox>
-                 <FontAwesomeIcon icon={faUser} />
-                 <span>마이페이지</span>
-               </IconBox>
-             </NavLink>
-           </S.Footer>
+               </S.FooterSection1>
+             </S.FooterInfo>
+           </S.FooterInfoWrap>
          </S.FooterWrap>
+
+         <S.Footer className="container">
+           <NavLink to={"/hamburger"}>
+             <IconBox>
+               <FontAwesomeIcon icon={faBars} />
+               <span>전체보기</span>
+             </IconBox>
+           </NavLink>
+           <NavLink to={"/cart"}>
+             <IconBox>
+               <FontAwesomeIcon icon={faCartArrowDown} />
+               <span>장바구니</span>
+             </IconBox>
+           </NavLink>
+           <NavLink to={"/"}>
+             <IconBox>
+               <FontAwesomeIcon icon={faHome} />
+               <span>홈</span>
+             </IconBox>
+           </NavLink>
+           <NavLink to={"/find"}>
+             <IconBox>
+               <FontAwesomeIcon icon={faMagnifyingGlass} />
+               <span>검색</span>
+             </IconBox>
+           </NavLink>
+           <NavLink to={"/my-page"}>
+             <IconBox>
+               <FontAwesomeIcon icon={faUser} />
+               <span>마이페이지</span>
+             </IconBox>
+           </NavLink>
+         </S.Footer>
        </S.Wrapper>
      </div>
    );
