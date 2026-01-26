@@ -122,7 +122,7 @@ const Layout = () => {
                <span>검색</span>
              </IconBox>
            </NavLink>
-           <NavLink to={"/my-page"}>
+           <NavLink to={"/mypage"}>
              <IconBox>
                <FontAwesomeIcon icon={faUser} />
                <span>마이페이지</span>

@@ -1,0 +1,349 @@
+import styled, { css } from "styled-components";
+import {
+  flexBeetweenColumn,
+  flexCenter,
+  flexCenterColumn,
+} from "../../styles/common";
+import { Link } from "react-router-dom";
+
+const S = [];
+
+const variantCSS = {
+  primary: css`
+    background-color: ${({ theme }) => theme.PALLETE.primary["main"]};
+  `,
+  secondary: css`
+    background-color: ${({ theme }) => theme.PALLETE["secondary"]};
+  `,
+  white: css`
+    background-color: ${({ theme }) => theme.PALLETE.background["white"]};
+  `,
+  gray: css`
+    background-color: ${({ theme }) => theme.PALLETE.background["gray"]};
+  `,
+  gray300: css`
+    background-color: ${({ theme }) => theme.PALLETE.gray["300"]};
+  `,
+};
+
+const borderCSS = {
+  gray100: css`
+    // 컨텐츠 테두리
+    border: solid 2px ${({ theme }) => theme.PALLETE.gray["100"]};
+  `,
+  gray200: css`
+    border: solid 1px ${({ theme }) => theme.PALLETE.gray["200"]};
+  `,
+  gray300: css`
+    border: solid 1px ${({ theme }) => theme.PALLETE.gray["300"]};
+  `,
+};
+
+const colorCSS = {
+  primary: css`
+    color: ${({ theme }) => theme.PALLETE.primary["main"]};
+  `,
+  sub: css`
+    color: ${({ theme }) => theme.PALLETE.primary["sub"]};
+  `,
+  white: css`
+    color: ${({ theme }) => theme.PALLETE["white"]};
+  `,
+  black: css`
+    color: ${({ theme }) => theme.PALLETE.black["main"]};
+  `,
+  blacksub: css`
+    color: ${({ theme }) => theme.PALLETE.black["sub"]};
+  `,
+  gray100: css`
+    color: ${({ theme }) => theme.PALLETE.gray["100"]};
+  `,
+  gray200: css`
+    color: ${({ theme }) => theme.PALLETE.gray["200"]};
+  `,
+  gray300: css`
+    color: ${({ theme }) => theme.PALLETE.gray["300"]};
+  `,
+};
+
+const shapeCSS = {
+  default: css``,
+  small: css`
+    border-radius: 10px;
+  `,
+  large: css`
+    border-radius: 20px;
+  `,
+  big: css`
+    border-radius: 30px;
+  `,
+  loginbutton: css`
+    border-radius: 600px;
+  `,
+  round: css`
+    border-radius: 25%;
+  `,
+};
+
+const sizeCSS = {
+  socialLogin: css`
+    width: 340px;
+    height: 80px;
+  `,
+  login: css`
+    width: 412px;
+    height: 55px;
+  `,
+  join: css`
+    width: 80px;
+    height: 30px;
+  `,
+
+  full: css`
+    width: 100%;
+    aspect-ratio: 8 / 1;
+    padding: 16px 0;
+  `,
+};
+
+const fontCSS = {
+  main: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["main"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["main"]};
+  `,
+  h1: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h1"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h1"]};
+  `,
+  h2: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h2"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h2"]};
+  `,
+  h2Sup: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h2Sup"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h2Sup"]};
+  `,
+  h3: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h3"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h3"]};
+  `,
+  h4: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h4"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h4"]};
+  `,
+  h5: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h5"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h5"]};
+  `,
+  h6: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h6"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h6"]};
+  `,
+  h7: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h7"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h7"]};
+  `,
+  h8: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h8"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h8"]};
+  `,
+  h9: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["h9"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["h9"]};
+  `,
+  p: css`
+    font-size: ${({ theme }) => theme.FONT_SIZE["p"]};
+    line-height: ${({ theme }) => theme.FONT_LINE["p"]};
+  `,
+};
+
+{/* // disabled={isValid || isSubmitting}
+                  // size={"login"}
+                  // shape={""}
+                  // variant={isValid ? "#000":"gray300"}
+                  // border={"gray200"}
+                  // font={"p"}
+                  // color={"white"}
+                  // type={"submit"} */}
+S.Button = styled.button`
+  width: 200px;
+  height: 40px;
+  
+  ${flexCenter};
+`;
+
+S.H1 = styled.h1`
+  font-size: ${({ theme }) => theme.FONT_SIZE.h1};
+  line-height: ${({ theme }) => theme.FONT_LINE.h1};
+  font-weight: ${({ weight, theme }) =>
+    weight ? theme.FONT_WEIGHT[weight] : theme.FONT_WEIGHT.bold};
+  margin-bottom: 24px;
+  color: ${({ color, theme }) =>
+    color ? theme.PALLETE[color] : theme.PALLETE.black.main};
+`;
+
+S.H3 = styled.h3`
+  font-size: ${({ theme }) => theme.FONT_SIZE.h3};
+  line-height: ${({ theme }) => theme.FONT_LINE.h3};
+  font-weight: ${({ theme }) => theme.FONT_WEIGHT.light};
+  color: ${({ color, theme }) =>
+    color ? theme.PALLETE[color] : theme.PALLETE.gray["300"]};
+  text-align: center;
+  margin-bottom: 52px;
+`;
+
+S.H6 = styled.h6`
+  ${fontCSS.h6}
+`;
+S.P = styled.p`
+  /* height: 20px; */
+  font-size: ${({ theme }) => theme.FONT_SIZE.p};
+  line-height: ${({ theme }) => theme.FONT_LINE.p};
+  font-weight: ${({ theme }) => theme.FONT_WEIGHT.light};
+  color: ${({ color, theme }) =>
+    color ? theme.PALLETE[color] : theme.PALLETE.gray["300"]};
+  /* margin: 0; */
+`;
+
+S.ErrorMessage = styled.p`
+  font-size: 14px;
+  font-weight: 500;
+  color: red;
+  margin-top: 8px;
+  padding-left: 2px;
+`;
+
+S.Label = styled.label`
+  display: block;
+`;
+
+S.InputWrapper = styled.div`
+  position: relative;
+  width: 100%;
+`;
+
+S.InputOfLogin = styled.input`
+  width: 100%;
+  height: 50px;
+  border-radius: 6px;
+  ${fontCSS.h6}
+  padding-left: 14px;
+  ${({ border }) => borderCSS[border]}
+
+  &::placeholder {
+    ${fontCSS.h6};
+    color: #7b7b7bff;
+  }
+`;
+
+S.VisibilityButton = styled.button`
+  position: absolute;
+  right: 20px;
+  top: 24px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    color: ${({ theme }) => theme.PALLETE.black["main"]};
+  }
+`;
+
+S.Checkbox = styled.input`
+  appearance: none; /* 브라우저 기본 체크박스 제거 */
+  width: 20px;
+  height: 20px;
+  border: 1px solid ${({ theme }) => theme.PALLETE.gray["200"]}; /* 테두리 스타일 */
+  border-radius: 4px; 
+  background-color: #fff;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 5px;
+
+  &:checked::after {
+    content: "";
+    width: 8px;
+    height: 14px;
+    border: solid black;
+    border-width: 0 2.3px 2.3px 0;
+    border-radius: 1px;
+    transform: rotate(45deg);
+    position: absolute;
+    top: 0px;
+  }
+
+  &:hover {
+    border-color: ${({ theme }) =>
+    theme.PALLETE.secondary}; /* 마우스 올리면 테두리 색 변경 */
+  }
+`;
+
+S.Div = styled.div`
+  ${flexCenterColumn};
+  width: 100%;
+  height: 1000px;
+`;
+
+S.BackButton = styled(Link)`
+  width: 40px;
+  height: 20px;
+  margin: 0 0 20px 0;
+`;
+
+S.LoginButtonWrapper = styled.div`
+  ${flexCenterColumn};
+  gap: 20px;
+`;
+
+S.JoinWrapper = styled.div`
+  ${flexCenter}
+  gap: 12px; /* 문구와 버튼 사이 간격 */
+  margin-top: 32px; /* 이메일 버튼(Outlet)으로부터 32px 띄움 */
+`;
+
+S.Link = styled(Link)`
+  text-decoration: none;
+  color: inherit;
+  ${fontCSS.h6}
+`;
+
+S.SaveNFindWrapper = styled.div`
+  display: flex;
+  justify-content: space-between;
+  /* align-items: center; */
+  margin: 10px 0 20px 0;
+`;
+S.SaveId = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 3px;
+`;
+S.FindWrapper = styled.div`
+display: flex;
+width: 45%;
+  margin-right: 10px;
+`;
+S.Stick = styled.span`
+  margin: 0 14px;
+`;
+S.PEmail = styled.p`
+  margin: 0 0 8px 0;
+`;
+S.PPassword = styled.p`
+  margin: 12px 0 8px 0;
+`;
+S.Wrapper = styled.div`
+  ${flexCenter}
+  height: 700px;
+`;
+
+export default S;
