@@ -157,20 +157,7 @@ const fontCSS = {
   `,
 };
 
-{/* // disabled={isValid || isSubmitting}
-                  // size={"login"}
-                  // shape={""}
-                  // variant={isValid ? "#000":"gray300"}
-                  // border={"gray200"}
-                  // font={"p"}
-                  // color={"white"}
-                  // type={"submit"} */}
-S.Button = styled.button`
-  width: 200px;
-  height: 40px;
-  
-  ${flexCenter};
-`;
+
 
 S.H1 = styled.h1`
   font-size: ${({ theme }) => theme.FONT_SIZE.h1};
@@ -181,20 +168,29 @@ S.H1 = styled.h1`
   color: ${({ color, theme }) =>
     color ? theme.PALLETE[color] : theme.PALLETE.black.main};
 `;
-
-S.H3 = styled.h3`
-  font-size: ${({ theme }) => theme.FONT_SIZE.h3};
-  line-height: ${({ theme }) => theme.FONT_LINE.h3};
-  font-weight: ${({ theme }) => theme.FONT_WEIGHT.light};
+S.H4 = styled.h4`
+display: flex;
+align-items: center;
+margin-bottom: 10px;
+  font-size: ${({ theme }) => theme.FONT_SIZE.h4};
+  line-height: ${({ theme }) => theme.FONT_LINE.h4};
+  font-weight: ${({ weight, theme }) =>
+    weight ? theme.FONT_WEIGHT[weight] : theme.FONT_WEIGHT.regular};
   color: ${({ color, theme }) =>
-    color ? theme.PALLETE[color] : theme.PALLETE.gray["300"]};
-  text-align: center;
-  margin-bottom: 52px;
+    color ? theme.PALLETE[color] : theme.PALLETE.black.main};
+`;
+S.H5 = styled.h5`
+display: flex;
+align-items: center;
+  font-size: ${({ theme }) => theme.FONT_SIZE.h5};
+  line-height: ${({ theme }) => theme.FONT_LINE.h5};
+  font-weight: ${({ weight, theme }) =>
+    weight ? theme.FONT_WEIGHT[weight] : theme.FONT_WEIGHT.light};
+margin: 12px 0;
+  color: ${({ color, theme }) =>
+    color ? theme.PALLETE[color] : theme.PALLETE.black.main};
 `;
 
-S.H6 = styled.h6`
-  ${fontCSS.h6}
-`;
 S.P = styled.p`
   /* height: 20px; */
   font-size: ${({ theme }) => theme.FONT_SIZE.p};
@@ -203,7 +199,7 @@ S.P = styled.p`
   color: ${({ color, theme }) =>
     color ? theme.PALLETE[color] : theme.PALLETE.gray["300"]};
   /* margin: 0; */
-`;
+  `;
 
 S.ErrorMessage = styled.p`
   font-size: 14px;
@@ -211,16 +207,16 @@ S.ErrorMessage = styled.p`
   color: red;
   margin-top: 8px;
   padding-left: 2px;
-`;
+  `;
 
 S.Label = styled.label`
   display: block;
-`;
+  `;
 
 S.InputWrapper = styled.div`
   position: relative;
   width: 100%;
-`;
+  `;
 
 S.InputOfLogin = styled.input`
   width: 100%;
@@ -229,12 +225,12 @@ S.InputOfLogin = styled.input`
   ${fontCSS.h6}
   padding-left: 14px;
   ${({ border }) => borderCSS[border]}
-
+  
   &::placeholder {
     ${fontCSS.h6};
     color: #7b7b7bff;
   }
-`;
+  `;
 
 S.VisibilityButton = styled.button`
   position: absolute;
@@ -248,10 +244,19 @@ S.VisibilityButton = styled.button`
   display: flex;
   align-items: center;
   justify-content: center;
-
+  
   &:hover {
     color: ${({ theme }) => theme.PALLETE.black["main"]};
   }
+  `;
+S.Button = styled.button`
+  width: 412px;
+  height: 55px;
+  background-color: ${({$isValid}) => $isValid ? "#000000f8" : "#666666"};
+  color: #fff;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  ${flexCenter};
 `;
 
 S.Checkbox = styled.input`
@@ -287,9 +292,9 @@ S.Checkbox = styled.input`
 `;
 
 S.Div = styled.div`
-  ${flexCenterColumn};
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  height: 1000px;
 `;
 
 S.BackButton = styled(Link)`
@@ -310,31 +315,16 @@ S.JoinWrapper = styled.div`
 `;
 
 S.Link = styled(Link)`
+  width: 64px;
   text-decoration: none;
+  border-bottom: solid 1px black;
   color: inherit;
-  ${fontCSS.h6}
+  font-size: 14px;
+  height: 16px;
+  margin-left: 20px;
+  font-weight: ${({ theme }) => theme.FONT_WEIGHT.light};
 `;
 
-S.SaveNFindWrapper = styled.div`
-  display: flex;
-  justify-content: space-between;
-  /* align-items: center; */
-  margin: 10px 0 20px 0;
-`;
-S.SaveId = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-left: 3px;
-`;
-S.FindWrapper = styled.div`
-display: flex;
-width: 45%;
-  margin-right: 10px;
-`;
-S.Stick = styled.span`
-  margin: 0 14px;
-`;
 S.PEmail = styled.p`
   margin: 0 0 8px 0;
 `;
@@ -343,7 +333,13 @@ S.PPassword = styled.p`
 `;
 S.Wrapper = styled.div`
   ${flexCenter}
-  height: 700px;
+  height: 1000px;
+`;
+
+S.TermsWrapper = styled.div`
+  display: flex;
+  /* justify-content:space-between; */
+  align-items: center;
 `;
 
 export default S;

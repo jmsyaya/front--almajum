@@ -9,15 +9,22 @@ const Join = () => {
    const navigate = useNavigate();
    // react-hook-form 실무에서 많이 사용되는 form태그 관리 함수
    const { register, handleSubmit, getValues, formState: { errors, isSubmitted, isSubmitting, isValid } } = useForm({ mode: "onChange" })//onChange 변경될 때마다 상태를 체크해라
-   const Login = handleSubmit((data) => {
-      console.log("서버로 보낼 데이터: ",data)
+   const Join = handleSubmit((data) => {
+      console.log("서버로 보낼 데이터: ", data)
       navigate("/")
    })
 
-   const [showPassword, setShowPassword] = useState(false);
-   const togglePasswordVisibility = () => {
-      setShowPassword(!showPassword);
+   const [showPassword, setShowPassword] = useState({
+      memberPassword: false,
+      memberPasswordConfirm: false
+   });
+   const togglePasswordVisibility = (fieldName) => {
+      setShowPassword((prev) => ({
+         ...prev,
+         [fieldName]: !prev[fieldName]
+      }));
    };
+
 
    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
    const passwordRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[!@#$%^&*])[\da-zA-Z!@#$%^&*]{8,16}$/;
@@ -28,8 +35,8 @@ const Join = () => {
             <S.BackButton to={"/login"} >
                <FontAwesomeIcon icon={faArrowLeftLong} />
             </S.BackButton>
-            <S.H1 weight={"bold"}>로그인</S.H1>
-            <form onSubmit={Login}>
+            <S.H1 weight={"bold"}>회원가입</S.H1>
+            <form onSubmit={Join}>
                <S.Label>
                   <S.PEmail>이메일 *</S.PEmail>
                   <S.InputWrapper>
@@ -51,11 +58,12 @@ const Join = () => {
                   {errors && errors?.memberEmail?.type === "pattern" && (
                      <S.ErrorMessage>올바른 이메일 형식이 아닙니다.</S.ErrorMessage>
                   )}
+
                   <S.PPassword>비밀번호 *</S.PPassword>
                   <S.InputWrapper>
                      <S.InputOfLogin
                         border={"gray100"}
-                        type={showPassword ? "text" : "password"}
+                        type={showPassword.memberPassword ? "text" : "password"}
                         placeholder='영문, 숫자, 특수문자 조합 8~16자'
                         {...register("memberPassword", {
                            required: true,
@@ -66,9 +74,9 @@ const Join = () => {
                      />
                      <S.VisibilityButton
                         type="button"
-                        onClick={togglePasswordVisibility}
+                        onClick={() => togglePasswordVisibility("memberPassword")}
                      >
-                        {showPassword ? '👁️' : '🙈'} {/* 아이콘을 상황에 맞게 변경 */}
+                        {showPassword.memberPassword ? '👁️' : '🙈'} {/* 아이콘을 상황에 맞게 변경 */}
                      </S.VisibilityButton>
                   </S.InputWrapper>
                   {errors && errors?.memberPassword?.type === 'required' && (
@@ -77,32 +85,78 @@ const Join = () => {
                   {errors && errors?.memberPassword?.type === 'pattern' && (
                      <S.ErrorMessage>영문, 숫자, 특수문자 조합 8~16자로 입력해주세요</S.ErrorMessage>
                   )}
-                  {}
+                  { }
                </S.Label>
-               <S.SaveNFindWrapper>
-                  <S.Label>
-                     <S.SaveId>
-                        <S.Checkbox type="checkbox" /><S.H6 color={"black"}>아이디 저장</S.H6>
-                     </S.SaveId>
-                  </S.Label>
-                  <S.FindWrapper>
-                     <S.Link to={"find-id"}>아이디 찾기</S.Link>
-                     <S.Stick>|</S.Stick>
-                     <S.Link to={"find-password"}>비밀번호 찾기</S.Link>
-                  </S.FindWrapper>
-               </S.SaveNFindWrapper>
-
-                  {/* // disabled={isValid || isSubmitting}
-                  // size={"login"}
-                  // shape={""}
-                  // variant={isValid ? "#000":"gray300"}
-                  // border={"gray200"}
-                  // font={"p"}
-                  // color={"white"}
-                  // type={"submit"} */}
-               <S.Button>
-                  {isSubmitting ? "인증 중...":"인증하기"}
+               <S.Label>
+                  <S.PPassword>비밀번호 확인 *</S.PPassword>
+                  <S.InputWrapper>
+                     <S.InputOfLogin
+                        border={"gray100"}
+                        type={showPassword.memberPasswordConfirm ? "text" : "password"}
+                        placeholder='비밀번호를 한 번 더 입력해주세요'
+                        {...register("memberPasswordConfirm", {
+                           required: true,
+                           validate: {
+                              matchPassword: (memberPasswordConfirm) => {
+                                 const { memberPassword } = getValues()
+                                 return memberPassword === memberPasswordConfirm
+                              }
+                           }
+                        })}
+                     />
+                     <S.VisibilityButton
+                        type="button"
+                        onClick={() => togglePasswordVisibility("memberPasswordConfirm")}
+                     >
+                        {showPassword.memberPasswordConfirm ? '👁️' : '🙈'} {/* 아이콘을 상황에 맞게 변경 */}
+                     </S.VisibilityButton>
+                  </S.InputWrapper>
+                  {errors && errors?.memberPasswordConfirm && (
+                     <S.ErrorMessage>비밀번호가 일치하지 않습니다.</S.ErrorMessage>
+                  )}
+               </S.Label>
+               <S.Label>
+                  <S.PPassword>이름 *</S.PPassword>
+                  <S.InputWrapper>
+                     <S.InputOfLogin
+                        border={"gray100"}
+                        type={"text"}
+                        placeholder='이름을 입력해주세요'
+                        {...register("memberName", {
+                           required: true,
+                        })}
+                     />
+                  </S.InputWrapper>
+                  {errors && errors?.memberName?.type === 'required' && (
+                     <S.ErrorMessage>이름을 입력해주세요.</S.ErrorMessage>
+                  )}
+               </S.Label>
+               <S.Button
+                  disabled={isValid}
+                  $isValid={isValid}
+               >
+                  {isSubmitting ? "인증 중..." : "인증하기"}
                </S.Button>
+
+               <S.Div>
+                  <S.H4><S.Checkbox type={"checkbox"} />아래 약관에 모두 동의합니다</S.H4>
+                  <S.TermsWrapper>
+                     <S.H5><S.Checkbox type={"checkbox"} />이용약관 필수 동의</S.H5>
+                     <S.Link>자세히 보기</S.Link>
+                  </S.TermsWrapper>
+                  <S.TermsWrapper>
+                     <S.H5><S.Checkbox type={"checkbox"} />개인정보 처리방침 필수 동의</S.H5>
+                     <S.Link>자세히 보기</S.Link>
+                  </S.TermsWrapper>
+                  <S.TermsWrapper>
+                     <S.H5><S.Checkbox type={"checkbox"} />위치정보 이용약관 필수 동의</S.H5>
+                     <S.Link>자세히 보기</S.Link>
+                  </S.TermsWrapper>
+                  <S.TermsWrapper>
+                     <S.H5><S.Checkbox type={"checkbox"} />만 14세 이상임에 필수 동의</S.H5>
+                  </S.TermsWrapper>
+                  
+               </S.Div>
             </form>
          </div>
       </S.Wrapper>
