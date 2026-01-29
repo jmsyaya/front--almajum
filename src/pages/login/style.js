@@ -176,6 +176,10 @@ S.Button = styled.button`
 `;
 
 S.H1 = styled.h1`
+display: flex;
+/* justify-content:center; */
+align-items: center;
+gap: 10px;
   font-size: ${({ theme }) => theme.FONT_SIZE.h1};
   line-height: ${({ theme }) => theme.FONT_LINE.h1};
   font-weight: ${({ weight, theme }) =>

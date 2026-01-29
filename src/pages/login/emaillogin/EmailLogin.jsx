@@ -10,8 +10,22 @@ const EmailLogin = () => {
    const navigate = useNavigate();
    // react-hook-form 실무에서 많이 사용되는 form태그 관리 함수
    const { register, handleSubmit, getValues, formState: { errors, isSubmitted, isSubmitting, isValid } } = useForm({ mode: "onChange" })//onChange 변경될 때마다 상태를 체크해라
-   const Login = handleSubmit((data) => {
-      console.log("서버로 보낼 데이터: ",data)
+   const Login = handleSubmit(async (data) => {
+      const {memberEmail, memberPassword} = data;
+      const member = {
+         memberEmail: memberEmail,
+         memberPassword: memberPassword
+      }
+      const res = await fetch("", {
+         method: "GET",
+         headers: {
+            "Content-Type": "appliction/json"
+         },
+         body: JSON.stringify(member),
+      })
+      if (!res.ok) throw new Error("아이디 없음")
+      const datas = await res.json()
+      console.log("서버로 보낼 데이터: ", datas)
       navigate("/")
    })
 
@@ -78,7 +92,7 @@ const EmailLogin = () => {
                   {errors && errors?.memberPassword?.type === 'pattern' && (
                      <S.ErrorMessage>영문, 숫자, 특수문자 조합 8~16자로 입력해주세요</S.ErrorMessage>
                   )}
-                  {}
+                  { }
                </S.Label>
                <S.SaveNFindWrapper>
                   <S.Label>
@@ -97,12 +111,12 @@ const EmailLogin = () => {
                   disabled={isValid || isSubmitting}
                   size={"login"}
                   shape={""}
-                  variant={isValid ? "#000":"gray300"}
+                  variant={isValid ? "#000" : "gray300"}
                   border={"gray200"}
                   font={"p"}
                   color={"white"}
                   type={"submit"}>
-                     {isSubmitting ? "로그인 중...":"로그인"}
+                  {isSubmitting ? "로그인 중..." : "로그인"}
                </LoginButton>
 
                <S.JoinWrapper>
