@@ -68,10 +68,6 @@ export const S = {
     display: flex;
     justify-content: center;
     align-items: center;
-    span {
-      display: inline-block;
-      transform: translateY(-2px); 
-    }
   `,
   AnalysisBtn: styled.button`
     background-color: #e0f2fe;

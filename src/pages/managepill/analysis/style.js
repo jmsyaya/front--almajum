@@ -23,24 +23,21 @@ export const S = {
     padding: 0; 
     z-index: 1000;
 
-    /* 배경 애니메이션 적용 */
     animation: ${fadeIn} 0.3s ease-out;
   `,
   ModalContainer: styled.div`
     width: 100%;
-    max-width: 450px;        /* 너무 커지지 않게 최대 너비 제한 */
+    max-width: 450px;    
     background: #fff;
-    border-radius: 20px;     /* 상하좌우 모두 둥글게 */
+    border-radius: 20px;
     padding: 20px;
-    max-height: 80vh;        /* 화면 높이의 80%까지만 커지도록 제한 */
-    overflow-y: auto;        /* 내용이 많으면 내부 스크롤 */
+    max-height: 80vh;        
+    overflow-y: auto;        
     position: relative;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 
-    /* 모달 올라오는 애니메이션 적용 */
     animation: ${slideUp} 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 
-    /* 🔴 스크롤바 숨기기 핵심 코드 */
     -ms-overflow-style: none; /* IE, Edge */
     scrollbar-width: none; /* Firefox */
     
@@ -49,7 +46,7 @@ export const S = {
     }
   `,
   Section: styled.div`
-    border: 1px solid #f0f0f0;
+    border: 2px solid #f0f0f0;
     border-radius: 16px;
     padding: 16px;
     margin-bottom: 20px;
@@ -73,26 +70,71 @@ export const S = {
     color: #444;
     strong { color: #d32f2f; }
   `,
+  Header: styled.div`
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+  `,
+  TitleWrapper: styled.div`
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    span {
+      font-size: 20px;
+    }
+
+    strong {
+      font-size: 18px;
+      font-weight: 700;
+      color: #333;
+    }
+  `,
+  CloseButton: styled.button`
+    border: none;
+    background: #f0f0f0;
+    padding: 6px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #e5e5e5;
+    }
+  `,
   CardScroll: styled.div`
     display: flex;
     gap: 12px;
     overflow-x: auto;
     padding: 4px 0 12px 0;
+    width: 100%;
 
-    /* 🔴 가로 스크롤바도 동일하게 숨김 */
+    scroll-behavior: smooth;   
+    -webkit-overflow-scrolling: touch; 
+
+    &::after {
+    content: '';
+    min-width: 12px; 
+    }
+
     -ms-overflow-style: none;
     scrollbar-width: none;
     
     &::-webkit-scrollbar { display: none; }
   `,
   SmallCard: styled.div`
-    min-width: 90px;
+    width: 100px;
+    flex-shrink: 0;
     background: #ffffff;
     border: 1px solid #eee;
     border-radius: 12px;
     padding: 10px;
     text-align: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.08);
   `,
   CardImg: styled.div`
     width: 100%;

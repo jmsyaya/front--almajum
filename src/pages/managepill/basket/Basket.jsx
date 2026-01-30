@@ -4,11 +4,10 @@ import capsuleImg from '../basket/capsule.jpg';
 import AnalysisModal from '../analysis/Analysis';
 
 const Basket = () => {
-// 1. 데이터 관련 상태
+
   const [items, setItems] = useState([]); // 바구니 아이템
   const [isModalOpen, setIsModalOpen] = useState(false); // 모달 상태 관리
   
-  // 2. UI 제어 관련 상태
   const [filter, setFilter] = useState('전체'); // 필터 (전체/약/영양제)
   const [isExpanded, setIsExpanded] = useState(false); // 바구니 더보기 토글
 
@@ -32,13 +31,12 @@ const Basket = () => {
     setItems(items.slice(0, -1));
   };
 
-  // 보여줄 아이템 계산 로직
-  // 접혀있을 때는 6개만, 펼쳐져 있으면 전체를 보여줌
+  // 접혀있을 때는 6개만 펼쳐져 있으면 전체를 보여줌
   const visibleItems = isExpanded ? items : items.slice(0, 6);
 
   return (
     <S.Container>
-      {/* --- 나의 바구니 섹션 --- */}
+      {/* --- 바구니 섹션 --- */}
       <S.HeaderRow>
         <S.Title>나의 바구니</S.Title>
         <S.FilterGroup>
@@ -50,12 +48,11 @@ const Basket = () => {
 
       <S.ControlRow>
         <S.CircleBtn onClick={addItem}>+</S.CircleBtn>
-        <S.CircleBtn onClick={removeItem}><span>-</span></S.CircleBtn>
+        <S.CircleBtn onClick={removeItem}>-</S.CircleBtn>
         {items.length > 0 && <S.AnalysisBtn onClick={() => setIsModalOpen(true)}>🔍 성분 분석</S.AnalysisBtn>}
         {items.length > 0 && <S.RecommendBtn>👍 추천조합</S.RecommendBtn>}
       </S.ControlRow>
 
-      {/* 데이터 유무에 따른 렌더링 */}
       {items.length > 0 ? (
         <>
           <S.Grid>
@@ -67,7 +64,6 @@ const Basket = () => {
             ))}
           </S.Grid>
 
-          {/* 아이템이 6개보다 많을 때만 화살표 표시 */}
           {items.length > 6 && (
             <S.ArrowWrapper onClick={() => setIsExpanded(!isExpanded)}>
               <S.ArrowIcon isOpen={isExpanded}>∨</S.ArrowIcon>
