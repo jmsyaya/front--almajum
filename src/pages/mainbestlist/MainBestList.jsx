@@ -123,12 +123,12 @@ const MainBestList = () => {
               }}
             />
 
-            <S.ImageWrap as={Link} to={`/product/${item.id}`}>
+            <S.ImageWrap as={Link} to={`/detailpill/${item.id}`}>
               <img src={item.image} alt={item.name} />
             </S.ImageWrap>
 
             <S.Brand>{item.brand}</S.Brand>
-            <S.Name as={Link} to={`/product/${item.id}`}>
+            <S.Name as={Link} to={`/detailpill/${item.id}`}>
               {item.name}
             </S.Name>
 

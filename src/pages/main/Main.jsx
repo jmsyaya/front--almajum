@@ -54,7 +54,7 @@ const Main = () => {
         <S.SelfTest>
           <div className="inner">
             <i>증상을 잘 모르겠다면 종합자가진단을 해보세요</i>
-            <NavLink to={"/"}>
+            <NavLink to={"/selfdiagnosis"}>
               <span>자가진단 해보기</span>
             </NavLink>
           </div>

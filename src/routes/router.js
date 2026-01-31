@@ -45,6 +45,7 @@ import Join from "../pages/join/Join";
 import FindID from "../pages/findid/FindID";
 import FindPassword from "../pages/findpassword/FindPassword";
 import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
+import ManagePillLayout from "../pages/managepill/ManagePillLayout";
 
 const router = createBrowserRouter([
   {
@@ -148,6 +149,33 @@ const router = createBrowserRouter([
         path: "find-password",
         element: <FindPassword />,
       }, // 비밀번호 찾기
+    ],
+  },
+
+  {
+    path: "managepill",
+    element: <ManagePillLayout />, // 약 관리 공통 레이아웃
+    children: [
+      {
+        index: true,
+        element: <Basket />, // 기본: 바구니
+      },
+      {
+        path: "basket",
+        element: <Basket />,
+      },
+      {
+        path: "analysis",
+        element: <Analysis />,
+      },
+      {
+        path: "recommend",
+        element: <Recommend />,
+      },
+      {
+        path: "timer",
+        element: <Timer />,
+      },
     ],
   },
 ]);

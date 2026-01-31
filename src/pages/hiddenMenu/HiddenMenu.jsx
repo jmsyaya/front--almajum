@@ -1,5 +1,5 @@
 import React from "react";
-import S from "./hiddenMenuStyle";
+import S from "./style";
 
 const HiddenMenu = ({ open, onClose }) => {
   return (
