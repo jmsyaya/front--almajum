@@ -14,7 +14,7 @@ const HiddenMenu = ({ open, onClose }) => {
         <ul>
           <li>마이페이지</li>
           <li>장바구니</li>
-          <li>주문내역</li>
+          <li>검색</li>
           <li>로그아웃</li>
         </ul>
       </S.Menu>

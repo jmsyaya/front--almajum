@@ -114,13 +114,20 @@ const Layout = () => {
         </S.FooterWrap>
 
         <S.Footer className="container">
-          <NavLink to={"/hamburger"}>
-            <IconBox>
-              <FontAwesomeIcon icon={faBars} />
-              <span>전체보기</span>
-            </IconBox>
-          </NavLink>
-          <NavLink to={"/cart"}>
+          <a>
+            <button
+              type="button"
+              aria-label="전체보기"
+              onClick={() => setMenuOpen(true)}
+            >
+              <IconBox>
+                <FontAwesomeIcon icon={faBars} />
+                <span>전체보기</span>
+              </IconBox>
+            </button>
+          </a>
+
+          <NavLink to={"/managepill/basket"}>
             <IconBox>
               <FontAwesomeIcon icon={faCartArrowDown} />
               <span>장바구니</span>
@@ -132,13 +139,13 @@ const Layout = () => {
               <span>홈</span>
             </IconBox>
           </NavLink>
-          <NavLink to={"/find"}>
+          <NavLink to={"/resultpill"}>
             <IconBox>
               <FontAwesomeIcon icon={faMagnifyingGlass} />
               <span>검색</span>
             </IconBox>
           </NavLink>
-          <NavLink to={"/my-page"}>
+          <NavLink to={"/mypage"}>
             <IconBox>
               <FontAwesomeIcon icon={faUser} />
               <span>마이페이지</span>

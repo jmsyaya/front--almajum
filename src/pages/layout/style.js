@@ -136,6 +136,11 @@ S.Footer = styled.footer`
     align-items: center;
     justify-content: center;
   }
+  button {
+    font-family: 'paperlogy';
+    font-size: 17px;
+    background: transparent;
+  }
 `;
 
 export default S;
