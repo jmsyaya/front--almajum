@@ -34,16 +34,26 @@ const Layout = () => {
            </S.HeaderLeft>
 
            <S.HeaderRight>
-             <button aria-label="마이페이지">
+             <button type="button" aria-label="마이페이지">
                <FontAwesomeIcon icon={faUser} />
              </button>
-             <button aria-label="장바구니">
+
+             <button type="button" aria-label="장바구니">
                <FontAwesomeIcon icon={faCartArrowDown} />
              </button>
-             <button aria-label="메뉴">
+
+             {/* ✅ 메뉴 버튼 */}
+             <button
+               type="button"
+               aria-label="메뉴"
+               onClick={() => setMenuOpen(true)}
+             >
                <FontAwesomeIcon icon={faBars} />
              </button>
            </S.HeaderRight>
+
+           {/* 히든 메뉴 */}
+           <HiddenMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
          </S.Header>
 
          <S.MainContent>
@@ -51,7 +61,7 @@ const Layout = () => {
          </S.MainContent>
 
          <S.FooterWrap>
-           <S.FooterInfoWrap className='innertop innerbottom'>
+           <S.FooterInfoWrap className="innertop innerbottom">
              <S.FooterInfo className="container">
                <S.FLogo className="m40">
                  <NavLink to={"/"}>
@@ -65,7 +75,7 @@ const Layout = () => {
                  <img src="/assets/img/facebook.png" alt="페이스북" />
                </S.SnsIcons>
 
-               <S.FooterSection className='m10'>
+               <S.FooterSection className="m10">
                  <S.TextRow className="m10">
                    <span>고객센터</span>
                    <span>00-000-0000</span>
@@ -75,15 +85,15 @@ const Layout = () => {
                    <li>점심 시간 13:00 - 14:00</li>
                    <li>이상사례 신고:0000-0000</li>
                  </ul>
-                 <S.TextRow className='m10'>
+                 <S.TextRow className="m10">
                    <span>임직원 복지/기업 선물 및 제휴 문의</span>
                  </S.TextRow>
                </S.FooterSection>
 
                <S.FooterSection1>
                  <S.TextRow className="m10">
-                   <span className='hr'>개인정보 취급방침</span>
-                   <span className='hr'>이용약관</span>
+                   <span className="hr">개인정보 취급방침</span>
+                   <span className="hr">이용약관</span>
                  </S.TextRow>
                  <ul>
                    <li>주)알맞음</li>
