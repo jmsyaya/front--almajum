@@ -58,13 +58,31 @@ S.CartIcon = styled.div`
   right: 10px;
   width: 22px;
   height: 22px;
-  background: url("/assets/img/cart-list.png") no-repeat center / contain;
+  cursor: pointer;
+  z-index: 20;
+
+  background: ${({ $added }) =>
+      $added
+        ? `url("/assets/img/cart-list-filled.png")`
+        : `url("/assets/img/cart-list.png")`}
+    no-repeat center / contain;
+
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
 `;
+
+
+
 
 S.ImageWrap = styled.div`
   display: flex;
   justify-content: center;
   margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
 
   img {
     max-width: 90px;

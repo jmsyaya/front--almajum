@@ -11,6 +11,9 @@ const MainBestList = () => {
   const addToCart = (id) => {
     setAddedIds((prev) => [...prev, id]);
   };
+const removeFromCart = (id) => {
+  setAddedIds((prev) => prev.filter((v) => v !== id));
+};
 
   const bestMedicine = [
     {
@@ -72,7 +75,7 @@ const MainBestList = () => {
 
   const bestSupplement = [
     {
-      id: 1,
+      id: 6,
       image: "/assets/img/best-suplement01.png",
       brand: "스포츠리서치",
       name: "트리플 스트렝스 오메가3",
@@ -83,7 +86,7 @@ const MainBestList = () => {
       ],
     },
     {
-      id: 2,
+      id: 7,
       image: "/assets/img/best-suplement02.png",
       brand: "스포츠리서치",
       name: "트리플 스트렝스 오메가3",
@@ -94,7 +97,7 @@ const MainBestList = () => {
       ],
     },
     {
-      id: 3,
+      id: 8,
       image: "/assets/img/best-suplement01.png",
       brand: "쏜리서치",
       name: "SAT",
@@ -102,7 +105,7 @@ const MainBestList = () => {
       benefits: [{ text: "피로 개선 29%" }, { text: "숙취 감소 38%" }],
     },
     {
-      id: 4,
+      id: 9,
       image: "/assets/img/best-suplement02.png",
       brand: "쏜리서치",
       name: "SAT",
@@ -117,9 +120,17 @@ const MainBestList = () => {
           <S.Card $added={addedIds.includes(item.id)}>
             <S.BestBadge />
             <S.CartIcon
+              $added={addedIds.includes(item.id)}
               onClick={(e) => {
                 e.stopPropagation();
-                addToCart(item.id);
+
+                if (addedIds.includes(item.id)) {
+                  removeFromCart(item.id);
+                  alert("🗑 장바구니에서 삭제되었습니다");
+                } else {
+                  addToCart(item.id);
+                  alert("🛒 장바구니에 추가되었습니다!");
+                }
               }}
             />
 
