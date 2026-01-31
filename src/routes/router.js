@@ -96,7 +96,7 @@ const router = createBrowserRouter([
             element: <MyPage />,
           }, // 마이페이지 메인
           {
-            path: "mypage/basket",
+            path: "/basket",
             element: <Basket />, // 나의 바구니(약관리)
             children: [
               {
