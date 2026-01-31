@@ -125,11 +125,16 @@ S.Footer = styled.footer`
   height: 100px;
 
   & path {
-    color: #E2E3E4;
+    color: #e2e3e4;
   }
 
   & .active path {
     color: #000;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 `;
 
