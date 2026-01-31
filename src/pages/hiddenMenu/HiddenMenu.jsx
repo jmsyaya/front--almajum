@@ -1,5 +1,6 @@
 import React from "react";
 import S from "./style";
+import { NavLink } from "react-router-dom";
 
 const HiddenMenu = ({ open, onClose }) => {
   return (
@@ -10,12 +11,33 @@ const HiddenMenu = ({ open, onClose }) => {
       {/* 오른쪽 슬라이드 메뉴 */}
       <S.Menu $open={open}>
         <S.CloseButton onClick={onClose}>×</S.CloseButton>
-
         <ul>
-          <li>마이페이지</li>
-          <li>장바구니</li>
-          <li>검색</li>
-          <li>로그아웃</li>
+          <li>
+            <NavLink to="/mypage" onClick={onClose}>
+              마이페이지
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/managepill/basket" onClick={onClose}>
+              장바구니
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/find" onClick={onClose}>
+              검색
+            </NavLink>
+          </li>
+          <li>
+            <button className="logout"
+              type="button"
+              onClick={() => {
+                onClose();
+                // TODO: 로그아웃 로직
+              }}
+            >
+              로그아웃
+            </button>
+          </li>
         </ul>
       </S.Menu>
     </>

@@ -73,15 +73,26 @@ const Layout = () => {
           <S.FooterInfoWrap className="innertop innerbottom">
             <S.FooterInfo className="container">
               <S.FLogo className="m40">
-                <NavLink to={"/"}>
+                <NavLink
+                  to="/"
+                  onClick={() =>
+                    window.scrollTo({ top: 0, behavior: "smooth" })
+                  }
+                >
                   <img src="/assets/img/f_logo.png" alt="푸터 로고" />
                 </NavLink>
               </S.FLogo>
 
               <S.SnsIcons className="m20">
-                <img src="/assets/img/kakao.png" alt="카카오" />
-                <img src="/assets/img/instagram.png" alt="인스타그램" />
-                <img src="/assets/img/facebook.png" alt="페이스북" />
+                <NavLink to="">
+                  <img src="/assets/img/kakao.png" alt="카카오" />
+                </NavLink>
+                <NavLink to="">
+                  <img src="/assets/img/instagram.png" alt="인스타그램" />
+                </NavLink>
+                <NavLink to="">
+                  <img src="/assets/img/facebook.png" alt="페이스북" />
+                </NavLink>
               </S.SnsIcons>
 
               <S.FooterSection className="m10">

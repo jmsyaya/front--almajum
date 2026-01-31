@@ -74,12 +74,13 @@ S.FLogo = styled.div`
 `;
 
 S.SnsIcons = styled.div`
+  width: 30%;
   display: flex;
   gap: 20px;
   align-items: center;
   img {
     width: 25px;
-   height: 25px;
+    height: 25px;
     object-fit: contain;
   }
 `;
