@@ -27,9 +27,12 @@ const Main = () => {
 
           <S.SearchInput>
             <input placeholder="증상을 입력하세요" />
-            <button>
-              <FontAwesomeIcon icon={faMagnifyingGlass} />
-            </button>
+
+            <NavLink to={"/resultpill"}>
+              <button>
+                <FontAwesomeIcon icon={faMagnifyingGlass} />
+              </button>
+            </NavLink>
           </S.SearchInput>
         </S.SearchBox>
 
@@ -53,8 +56,8 @@ const Main = () => {
         </div>
         <S.SelfTest>
           <div className="inner">
-            증상을 잘 모르겠다면 종합자가진단을 해보세요
-            <NavLink to={"/"}>
+            <i>증상을 잘 모르겠다면 종합자가진단을 해보세요</i>
+            <NavLink to={"/selfdiagnosis"}>
               <span>자가진단 해보기</span>
             </NavLink>
           </div>
