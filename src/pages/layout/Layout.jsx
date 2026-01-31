@@ -31,7 +31,10 @@ const Layout = () => {
         {/* router에 등록된 자식 요소를 보여주는 태그 */}
         <S.Header className="container">
           <S.HeaderLeft>
-            <NavLink to={"/"}>
+            <NavLink
+              to="/"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            >
               <img src="/assets/img/h_logo.png" alt="헤더 로고" />
             </NavLink>
           </S.HeaderLeft>
@@ -133,13 +136,19 @@ const Layout = () => {
               <span>장바구니</span>
             </IconBox>
           </NavLink>
-          <NavLink to={"/"}>
+          <NavLink
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             <IconBox>
               <FontAwesomeIcon icon={faHome} />
               <span>홈</span>
             </IconBox>
           </NavLink>
-          <NavLink to={"/resultpill"}>
+          <NavLink
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
             <IconBox>
               <FontAwesomeIcon icon={faMagnifyingGlass} />
               <span>검색</span>

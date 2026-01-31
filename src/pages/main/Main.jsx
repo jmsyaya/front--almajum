@@ -27,9 +27,12 @@ const Main = () => {
 
           <S.SearchInput>
             <input placeholder="증상을 입력하세요" />
-            <button>
-              <FontAwesomeIcon icon={faMagnifyingGlass} />
-            </button>
+
+            <NavLink to={"/resultpill"}>
+              <button>
+                <FontAwesomeIcon icon={faMagnifyingGlass} />
+              </button>
+            </NavLink>
           </S.SearchInput>
         </S.SearchBox>
 
