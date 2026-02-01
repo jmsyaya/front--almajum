@@ -1,13 +1,14 @@
+import { useState } from "react";
+
+
 import { Outlet } from "react-router-dom";
 import S from "./style";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
-import {
-  Link,
-  NavLink
-} from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const Main = () => {
+  const [keyword, setKeyword] = useState("");
   return (
     <>
       {/* 항상 보이는 메인 히어로 */}
@@ -26,9 +27,13 @@ const Main = () => {
           </S.IconGroup>
 
           <S.SearchInput>
-            <input placeholder="증상을 입력하세요" />
+            <input
+              placeholder="증상을 입력하세요"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
 
-            <NavLink to={"/resultpill"}>
+            <NavLink to={keyword ? `/search/pill?keyword=${keyword}` : "#"}>
               <button>
                 <FontAwesomeIcon icon={faMagnifyingGlass} />
               </button>

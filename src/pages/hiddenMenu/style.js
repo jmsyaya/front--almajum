@@ -47,7 +47,7 @@ S.Menu = styled.aside`
 
   a,
   .logout {
-    font-family: 'paperlogy';
+    font-family: "paperlogy";
     width: 100%;
     display: block;
     padding: 12px 14px;
@@ -67,7 +67,8 @@ S.Menu = styled.aside`
   }
 
   /* ✨ hover 효과 */
-  a:hover {
+  a:hover,
+  .logout:hover {
     background: rgba(46, 58, 96, 0.08);
     transform: translateX(-4px);
   }
