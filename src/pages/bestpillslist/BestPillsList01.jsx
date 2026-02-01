@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 import S from "./style";
+import { Link } from "react-router-dom";
 
 const PAGE_SIZE = 8;
 
@@ -122,6 +123,7 @@ const PAGE_SIZE = 8;
   ];
 
 const BestPillsList01 = () => {
+
   const loaderRef = useRef(null);
 
   const [sort, setSort] = useState("best");
@@ -235,7 +237,7 @@ const BestPillsList01 = () => {
             const isAdded = addedIds.includes(item.id);
 
             return (
-              <S.Card key={item.id} $added={isAdded}>
+              <S.Card as={Link} to={`/detailpill/${item.id}`} $added={isAdded}>
                 <S.BestBadge />
 
                 {/* ⭐ 장바구니 아이콘 */}

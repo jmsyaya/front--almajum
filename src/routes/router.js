@@ -17,12 +17,10 @@ import Layout from "../pages/layout/Layout";
 import Main from "../pages/main/Main";
 import MainBestList from "../pages/mainbestlist/MainBestList";
 import ResultPill from "../pages/resultpill/ResultPill";
-import ResultNutrition from "../pages/resultnutrition/ResultNutrition";
 import IfNoPill from "../pages/ifnopill/IfNoPill";
 
 // 상세 페이지
 import DetailPill from "../pages/detailpill/DetailPill";
-import DetailNutrition from "../pages/detailnutrition/DetailNutrition";
 
 // 자가진단
 import SelfDiagnosis from "../pages/selfdiagnosis/SelfDiagnosis";
@@ -48,6 +46,8 @@ import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
 import ManagePillLayout from "../pages/managepill/ManagePillLayout";
 import BestPillsList01 from "../pages/bestpillslist/BestPillsList01";
 import BestSupplementsList from "../pages/bestsupplementslist/BestSupplementsList";
+import DetailSupplement from "../pages/detailsupplement/DetailSupplement";
+import ResultSupplement from "../pages/resultsupplement/ResultSupplement";
 
 
 
@@ -73,6 +73,14 @@ const router = createBrowserRouter([
             element: <BestSupplementsList />,
           },
           {
+            path: "detailpill/:id",
+            element: <DetailPill />,
+          },
+          {
+            path: "detailsupplement/:id",
+            element: <DetailSupplement />,
+          },
+          {
             path: "search/pill",
             element: <ResultPill />,
           }, // 검색 결과: 약
@@ -81,12 +89,12 @@ const router = createBrowserRouter([
             element: <DetailPill />,
           }, // 약 상세
           {
-            path: "search/nutrition",
-            element: <ResultNutrition />,
+            path: "search/supplement",
+            element: <ResultSupplement />,
           }, // 검색 결과: 영양제
           {
-            path: "search/nutrition/:id",
-            element: <DetailNutrition />,
+            path: "search/supplement/:id",
+            element: <DetailSupplement />,
           }, // 영양제 상세
           {
             path: "search/none",
