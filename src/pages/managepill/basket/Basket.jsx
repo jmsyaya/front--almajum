@@ -84,41 +84,6 @@ const Basket = () => {
       <S.SectionDivider />
 
       {/* --- 복용 타이머 섹션 --- */}
-      <S.HeaderRow>
-        <S.Title>복용 타이머</S.Title>
-      </S.HeaderRow>
-      <S.ControlRow>
-        <S.CircleBtn onClick={addItem}>+</S.CircleBtn>
-        <S.CircleBtn onClick={removeItem}>-</S.CircleBtn>
-      </S.ControlRow>
-      {items.length > 0 ? (
-        <>
-          <S.Grid>
-            {visibleItems.map(item => (
-              <S.ItemCard key={item.id}>
-                <S.ImageBox><img src={capsuleImg} alt="pill" /></S.ImageBox>
-                <S.ItemInfo>이름<br/>효능</S.ItemInfo>
-              </S.ItemCard>
-            ))}
-          </S.Grid>
-
-          {items.length > 6 && (
-            <S.ArrowWrapper onClick={() => setIsExpanded(!isExpanded)}>
-              <S.ArrowIcon isOpen={isExpanded}>∨</S.ArrowIcon>
-            </S.ArrowWrapper>
-          )}
-        </>
-      ) : (
-        <S.EmptyWrapper>약이나 영양제를 추가해주세요.</S.EmptyWrapper>
-      )}
-
-      <AnalysisModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
-        selectedItems={items}
-      />
-
-      <S.SectionDivider />
       <Timer/>
     </S.Container>
   );
