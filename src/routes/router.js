@@ -46,6 +46,10 @@ import FindID from "../pages/findid/FindID";
 import FindPassword from "../pages/findpassword/FindPassword";
 import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
 import ManagePillLayout from "../pages/managepill/ManagePillLayout";
+import BestPillsList01 from "../pages/bestpillslist/BestPillsList01";
+import BestSupplementsList from "../pages/bestsupplementslist/BestSupplementsList";
+
+
 
 const router = createBrowserRouter([
   {
@@ -60,6 +64,14 @@ const router = createBrowserRouter([
             path: "",
             element: <MainBestList />,
           }, // 초기 화면: 베스트 리스트
+          {
+            path: "bestpillslist/:id",
+            element: <BestPillsList01 />,
+          },
+          {
+            path: "bestsupplementslist/:id",
+            element: <BestSupplementsList />,
+          },
           {
             path: "search/pill",
             element: <ResultPill />,
