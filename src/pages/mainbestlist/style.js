@@ -131,10 +131,4 @@ width: fit-content;
   color: ${({ $pink }) => ($pink ? "#333333" : "#fff")};
 `;
 
-
-
-
-
-
-
 export default S;
