@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 import S from "./style";
+import { Link } from "react-router-dom";
 
 const PAGE_SIZE = 8;
 
@@ -238,7 +239,11 @@ const BestSupplementsList = () => {
             const isAdded = addedIds.includes(item.id);
 
             return (
-              <S.Card key={item.id} $added={isAdded}>
+              <S.Card
+                as={Link}
+                to={`/detailsupplement/${item.id}`}
+                $added={isAdded}
+              >
                 <S.BestBadge />
 
                 {/* ⭐ 장바구니 아이콘 */}
