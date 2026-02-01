@@ -43,16 +43,35 @@ S.SelfTest = styled.div`
     align-items: center;
     font-size: 14px;
   }
+  i {
+    width: 100%;
+  }
+  a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 270px;
+  }
   span {
+    width: fit-content;
     background: #fff;
     border-radius: 25px;
     color: #000;
     padding: 10px 25px;
+
+    transition: background-color 0.25s ease, color 0.25s ease,
+      font-weight 0.25s ease;
+  }
+
+  span:hover {
+    background: rgba(244, 215, 213, 1);
+    font-weight: 500;
   }
 `;
 
 S.SearchBox = styled.div`
   width: 100%;
+  margin: 0;
   max-width: 430px;
   background: #fff;
   border-radius: 25px;
