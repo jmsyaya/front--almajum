@@ -162,6 +162,7 @@ const MyPage = () => {
           FAQ
         </S.ActionButton>
       </S.ActionRow>
+
     </S.Page>
   );
 };
