@@ -36,6 +36,7 @@ import DetailSupplement from "../pages/detailsupplement/DetailSupplement";
 import ResultSupplement from "../pages/resultsupplement/ResultSupplement";
 import Timer from "../pages/managepill/timer/Timer";
 import Withdrawal from "../pages/withdrawal/Withdrawal";
+import EmailLogin from "../pages/login/emaillogin/EmailLogin";
 
 const router = createBrowserRouter([
   {
@@ -151,6 +152,10 @@ const router = createBrowserRouter([
         path: "login",
         element: <Login />,
       }, // 로그인
+      {
+        path:"email",
+        element:<EmailLogin/>
+      },
       {
         path: "join",
         element: <Join />,
