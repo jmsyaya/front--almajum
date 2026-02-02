@@ -35,6 +35,7 @@ import BestSupplementsList from "../pages/bestsupplementslist/BestSupplementsLis
 import DetailSupplement from "../pages/detailsupplement/DetailSupplement";
 import ResultSupplement from "../pages/resultsupplement/ResultSupplement";
 import Timer from "../pages/managepill/timer/Timer";
+import Withdrawal from "../pages/withdrawal/Withdrawal";
 
 const router = createBrowserRouter([
   {
@@ -128,6 +129,10 @@ const router = createBrowserRouter([
             //   }, // 추천 조합
             // ],                           모달(팝업)으로 구현 예정이라 필요X 마지막에 삭제 할 예정
           },
+          {
+            path: "withdrawal",
+            element: <Withdrawal/>
+          }
         ],
       },
 
@@ -158,11 +163,10 @@ const router = createBrowserRouter([
         path: "find-password",
         element: <FindPassword />,
       }, // 비밀번호 찾기
-
       {
         path: "timer",
         element: <Timer />,
-      },
+      }, // 테스트용
     ],
   },
 ]);
