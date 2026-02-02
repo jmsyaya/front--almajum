@@ -1,5 +1,4 @@
 import { createBrowserRouter } from "react-router-dom";
-
 // 레이아웃
 import Layout from "../pages/layout/Layout";
 
@@ -7,23 +6,18 @@ import Layout from "../pages/layout/Layout";
 import Main from "../pages/main/Main";
 import MainBestList from "../pages/mainbestlist/MainBestList";
 import ResultPill from "../pages/resultpill/ResultPill";
-import ResultNutrition from "../pages/resultnutrition/ResultNutrition";
 import IfNoPill from "../pages/ifnopill/IfNoPill";
 
 // 상세 페이지
 import DetailPill from "../pages/detailpill/DetailPill";
-import DetailNutrition from "../pages/detailnutrition/DetailNutrition";
 
 // 자가진단
-import SelfDiagnosisLayout from "../pages/selfdiagnosislayout/SelfDiagnosisLayout";
+import SelfDiagnosis from "../pages/selfdiagnosis/SelfDiagnosis";
 import SelfDiagnosisQList from "../pages/selfdiagnosisqlist/SelfDiagnosisQList";
 
 // 마이페이지 및 약 관리
 import MyPage from "../pages/mypage/MyPage";
 import Basket from "../pages/managepill/basket/Basket";
-// import Analysis from "../pages/managepill/analysis/Analysis";
-// import Recommend from "../pages/managepill/recommend/Recommend";
-import Timer from "../pages/managepill/timer/Timer";
 
 // 고객센터
 import CustomerCenter from "../pages/customercenter/CustomerCenter";
@@ -35,9 +29,12 @@ import Join from "../pages/join/Join";
 import FindID from "../pages/findid/FindID";
 import FindPassword from "../pages/findpassword/FindPassword";
 import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
-import EmailLogin from "../pages/login/emaillogin/EmailLogin";
-import EmailLoginLayout from "../pages/login/emaillogin/EmailLoginLayout";
-import Withdrawal from "../pages/withdrawal/Withdrawal";
+import ManagePillLayout from "../pages/managepill/ManagePillLayout";
+import BestPillsList01 from "../pages/bestpillslist/BestPillsList01";
+import BestSupplementsList from "../pages/bestsupplementslist/BestSupplementsList";
+import DetailSupplement from "../pages/detailsupplement/DetailSupplement";
+import ResultSupplement from "../pages/resultsupplement/ResultSupplement";
+import Timer from "../pages/managepill/timer/Timer";
 
 const router = createBrowserRouter([
   {
@@ -53,6 +50,22 @@ const router = createBrowserRouter([
             element: <MainBestList />,
           }, // 초기 화면: 베스트 리스트
           {
+            path: "bestpillslist/:id",
+            element: <BestPillsList01 />,
+          },
+          {
+            path: "bestsupplementslist/:id",
+            element: <BestSupplementsList />,
+          },
+          {
+            path: "detailpill/:id",
+            element: <DetailPill />,
+          },
+          {
+            path: "detailsupplement/:id",
+            element: <DetailSupplement />,
+          },
+          {
             path: "search/pill",
             element: <ResultPill />,
           }, // 검색 결과: 약
@@ -61,12 +74,12 @@ const router = createBrowserRouter([
             element: <DetailPill />,
           }, // 약 상세
           {
-            path: "search/nutrition",
-            element: <ResultNutrition />,
+            path: "search/supplement",
+            element: <ResultSupplement />,
           }, // 검색 결과: 영양제
           {
-            path: "search/nutrition/:id",
-            element: <DetailNutrition />,
+            path: "search/supplement/:id",
+            element: <DetailSupplement />,
           }, // 영양제 상세
           {
             path: "search/none",
@@ -76,14 +89,14 @@ const router = createBrowserRouter([
       },
       // 자가진단
       {
-        path: "diagnosis",
-        element: <SelfDiagnosisLayout />,
-        children:[
+        path: "selfdiagnosis",
+        element: <SelfDiagnosis />,
+        children: [
           {
-            path:"",
+            path: "",
             element: <SelfDiagnosisQList />,
-          }
-        ]
+          }, // 질문 리스트
+        ],
       }, // 자가진단 메인
 
       // 마이페이지 및 약 관리
@@ -98,6 +111,12 @@ const router = createBrowserRouter([
           {
             path: "basket",
             element: <Basket />, // 나의 바구니
+            children: [
+              {
+                path: "",
+                element: <Timer/>
+              }
+            ]
             // children: [
             //   {
             //     path: "analysis",
@@ -108,10 +127,6 @@ const router = createBrowserRouter([
             //     element: <Recommend />,
             //   }, // 추천 조합
             // ],                           모달(팝업)으로 구현 예정이라 필요X 마지막에 삭제 할 예정
-          },
-          {
-            path: "withdrawal",
-            element: <Withdrawal /> 
           },
         ],
       },
@@ -132,27 +147,22 @@ const router = createBrowserRouter([
         element: <Login />,
       }, // 로그인
       {
-        path: "email",
-        element: <EmailLoginLayout />,
-        children: [
-          {
-            path: "",
-            element: <EmailLogin />,
-          },
-          {
-            path: "find-id",
-            element: <FindID />,
-          }, // 아이디 찾기
-          {
-            path: "find-password",
-            element: <FindPassword />,
-          }, // 비밀번호 찾기
-        ],
-      },
-      {
         path: "join",
         element: <Join />,
       }, // 회원가입
+      {
+        path: "find-id",
+        element: <FindID />,
+      }, // 아이디 찾기
+      {
+        path: "find-password",
+        element: <FindPassword />,
+      }, // 비밀번호 찾기
+
+      {
+        path: "timer",
+        element: <Timer />,
+      },
     ],
   },
 ]);

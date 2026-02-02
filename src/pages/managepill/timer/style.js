@@ -24,33 +24,7 @@ export const S = {
     padding: 4px;
     border-radius: 12px; /* 전체 둥근 테두리 */
   `,
-  FilterBtn: styled.button`
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 16px;
-    font-size: 13px;
-    border: none;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    
-    background-color: ${props => props.isActive ? '#d9d9d9' : 'transparent'};
-    color: ${props => props.isActive ? '#333' : '#888'};
-    font-weight: ${props => props.isActive ? 'bold' : 'normal'};
-    
-    border-radius: 8px;
-    box-shadow: ${props => props.isActive ? '0 2px 4px rgba(0,0,0,0.1)' : 'none'};
-
-    &:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      right: 0;
-      height: 12px;
-      width: 1px;
-      background-color: #ddd;
-    }
-  `,
+  
   ControlRow: styled.div`
     display: flex;
     gap: 8px;
@@ -60,7 +34,7 @@ export const S = {
   CircleBtn: styled.button`
     width: 46px;
     height: 36px;
-    border: 2px solid #ddd;
+    border: 1px solid #ddd;
     border-radius: 10px;
     background-color: #f8f8f8;
     cursor: pointer;
@@ -69,40 +43,42 @@ export const S = {
     justify-content: center;
     align-items: center;
   `,
-  AnalysisBtn: styled.button`
-    background-color: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #bae6fd;
-    padding: 6px 14px;
-    border-radius: 20px;
-    margin-left: 15px;
-    font-size: 12px;
-    font-weight: bold;
+  AddTimeBtn: styled.button`
+  position: absolute;
+  top: 22px;
+  right: 10px;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #ffffff;
     cursor: pointer;
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    :hover{
+       background-color: #767676;
+    }
   `,
-  RecommendBtn: styled.button`
-    background-color: #fef9c3;
-    border: 1px solid #FFEDB1;
-    color: #a16207;
-    padding: 6px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-    margin-left: auto;
-    cursor: pointer;
-  `,
+  
   Grid: styled.div`
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 12px;
   `,
-  ItemCard: styled.div`
+  //
+  TimerItemCard: styled.div`
+  position: relative;
+  display: flex;
     border: 1px solid #eee;
-    border-radius: 15px;
+    border-radius: 10px;
     overflow: hidden;
+    background-color: "#fff";
   `,
   ImageBox: styled.div`
-    height: 90px;
+  width: 100px;
+    height: 60px;
     background-color: #e5e7eb;
     display: flex;
     justify-content: center;
@@ -111,8 +87,9 @@ export const S = {
     color: #4b5563;
   `,
   ItemInfo: styled.div`
-    padding: 10px;
-    font-size: 11px;
+  margin-left: 3px;
+    font-size: 13px;
+    font-weight: 500;
     color: #374151;
     line-height: 1.4;
   `,
