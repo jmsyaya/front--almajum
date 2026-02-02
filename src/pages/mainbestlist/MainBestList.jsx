@@ -242,6 +242,7 @@ export const bestSupplement = [
    컴포넌트
 ========================= */
 const MainBestList = () => {
+
   const [addedIds, setAddedIds] = useState([]);
 
   const addToCart = (id) => {
