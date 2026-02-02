@@ -2,12 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { S } from './style';
 import capsuleImg from '../basket/capsule.jpg';
 import AnalysisModal from '../analysis/Analysis';
+import Timer from '../timer/Timer';
 
 const Basket = () => {
 
   const [items, setItems] = useState([]); // 바구니 아이템
   const [isModalOpen, setIsModalOpen] = useState(false); // 모달 상태 관리
-  
+
   const [filter, setFilter] = useState('전체'); // 필터 (전체/약/영양제)
   const [isExpanded, setIsExpanded] = useState(false); // 바구니 더보기 토글
 
@@ -59,7 +60,7 @@ const Basket = () => {
             {visibleItems.map(item => (
               <S.ItemCard key={item.id}>
                 <S.ImageBox><img src={capsuleImg} alt="pill" /></S.ImageBox>
-                <S.ItemInfo>이름<br/>효능</S.ItemInfo>
+                <S.ItemInfo>이름l<br />효능</S.ItemInfo>
               </S.ItemCard>
             ))}
           </S.Grid>
@@ -74,15 +75,20 @@ const Basket = () => {
         <S.EmptyWrapper>약이나 영양제를 추가해주세요.</S.EmptyWrapper>
       )}
 
-      <AnalysisModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
+      <AnalysisModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
         selectedItems={items}
       />
 
       <S.SectionDivider />
 
       {/* --- 복용 타이머 섹션 --- */}
+
+
+      <Timer/>
+     
+
 
     </S.Container>
   );

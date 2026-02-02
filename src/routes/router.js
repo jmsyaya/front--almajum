@@ -1,15 +1,4 @@
 import { createBrowserRouter } from "react-router-dom";
-import MyTestNotFound from "../pages/templates/mytestnotfound/MyTestNotFound";
-import MyTestLayout from "../pages/templates/mytestlayout/MyTestLayout";
-import MyTestMainContainer from "../pages/templates/mytestmain/MyTestMainContainer";
-import MyTestContextContainer from "../pages/templates/mytestcontext/MyTestContextContainer";
-import MyTestDocs from "../pages/templates/mytestdocs/MyTestDocs";
-import MyTestParameterRead from "../pages/templates/mytesturlparameter/MyTestParameterRead";
-import MyTestParameterContainer from "../pages/templates/mytesturlparameter/MyTestParameterContainer";
-import MyTestQueryStringRead from "../pages/templates/mytestquerystring/MyTestQueryStringRead";
-import MyTestQueryStringContainer from "../pages/templates/mytestquerystring/MyTestQueryStringContainer";
-import React from "react";
-
 // 레이아웃
 import Layout from "../pages/layout/Layout";
 
@@ -24,21 +13,18 @@ import DetailPill from "../pages/detailpill/DetailPill";
 
 // 자가진단
 import SelfDiagnosis from "../pages/selfdiagnosis/SelfDiagnosis";
-import DiagnosisQList from "../pages/diagnosisqlist/DiagnosisQList";
+import SelfDiagnosisQList from "../pages/selfdiagnosisqlist/SelfDiagnosisQList";
 
 // 마이페이지 및 약 관리
 import MyPage from "../pages/mypage/MyPage";
 import Basket from "../pages/managepill/basket/Basket";
-// import Analysis from "../pages/managepill/analysis/Analysis";
-// import Recommend from "../pages/managepill/recommend/Recommend";
-import Timer from "../pages/managepill/timer/Timer";
 
 // 고객센터
 import CustomerCenter from "../pages/customercenter/CustomerCenter";
 import CommonQ from "../pages/customercenter/commonq/CommonQ";
 
 // 인증(로그인/회원가입)
-import Login from "../pages/login/Login";
+import Login from "../pages/login/sociallogin/Login";
 import Join from "../pages/join/Join";
 import FindID from "../pages/findid/FindID";
 import FindPassword from "../pages/findpassword/FindPassword";
@@ -48,8 +34,7 @@ import BestPillsList01 from "../pages/bestpillslist/BestPillsList01";
 import BestSupplementsList from "../pages/bestsupplementslist/BestSupplementsList";
 import DetailSupplement from "../pages/detailsupplement/DetailSupplement";
 import ResultSupplement from "../pages/resultsupplement/ResultSupplement";
-
-
+import Timer from "../pages/managepill/timer/Timer";
 
 const router = createBrowserRouter([
   {
@@ -104,13 +89,15 @@ const router = createBrowserRouter([
       },
       // 자가진단
       {
-        path: "diagnosis",
+        path: "selfdiagnosis",
         element: <SelfDiagnosis />,
+        children: [
+          {
+            path: "",
+            element: <SelfDiagnosisQList />,
+          }, // 질문 리스트
+        ],
       }, // 자가진단 메인
-      {
-        path: "diagnosis/questions",
-        element: <DiagnosisQList />,
-      }, // 질문 리스트
 
       // 마이페이지 및 약 관리
       {
@@ -124,6 +111,12 @@ const router = createBrowserRouter([
           {
             path: "basket",
             element: <Basket />, // 나의 바구니
+            children: [
+              {
+                path: "",
+                element: <Timer/>
+              }
+            ]
             // children: [
             //   {
             //     path: "analysis",
@@ -135,10 +128,6 @@ const router = createBrowserRouter([
             //   }, // 추천 조합
             // ],                           모달(팝업)으로 구현 예정이라 필요X 마지막에 삭제 할 예정
           },
-          {
-            path: "mypage/timer",
-            element: <Timer />,
-          }, // 복용 타이머
         ],
       },
 
@@ -169,29 +158,7 @@ const router = createBrowserRouter([
         path: "find-password",
         element: <FindPassword />,
       }, // 비밀번호 찾기
-    ],
-  },
 
-  {
-    path: "managepill",
-    element: <ManagePillLayout />, // 약 관리 공통 레이아웃
-    children: [
-      {
-        index: true,
-        element: <Basket />, // 기본: 바구니
-      },
-      {
-        path: "basket",
-        element: <Basket />,
-      },
-      {
-        path: "analysis",
-        element: <Analysis />,
-      },
-      {
-        path: "recommend",
-        element: <Recommend />,
-      },
       {
         path: "timer",
         element: <Timer />,

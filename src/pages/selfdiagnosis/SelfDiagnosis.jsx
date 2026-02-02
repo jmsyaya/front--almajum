@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import S from './style';
 
-const SelfDiagnosisLayout = () => {
+const SelfDiagnosis = () => {
    const [activeMore, setActiveMore] = useState(false)
    const more = activeMore ? "접기" : "더보기"
    const [activeTap, setActiveTap] = useState('pill');
@@ -48,4 +48,4 @@ const SelfDiagnosisLayout = () => {
    );
 };
 
-export default SelfDiagnosisLayout;
+export default SelfDiagnosis;

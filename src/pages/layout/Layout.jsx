@@ -46,7 +46,7 @@ const Layout = () => {
               </button>
             </NavLink>
 
-            <NavLink to={"/managepill/basket"}>
+            <NavLink to={"/mypage/basket"}>
               <button type="button" aria-label="장바구니">
                 <FontAwesomeIcon icon={faCartArrowDown} />
               </button>

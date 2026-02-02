@@ -8,7 +8,7 @@ const Login = () => {
    const navigate = useNavigate();
    return (
       <S.Div>
-         <S.H1>환영합니다!</S.H1>
+         <S.H1><L.Almajum /> 환영합니다!</S.H1>
          <S.H3>더 많은 서비스를 이용하기 위해<br />로그인을 해주세요</S.H3>
          <S.LoginButtonWrapper>
             <LoginButton

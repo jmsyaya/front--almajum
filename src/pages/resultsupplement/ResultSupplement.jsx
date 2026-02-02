@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
+import S from './style';
+import { Link } from 'react-router-dom';
 
 const ResultSupplement = () => {
   const [addedIds, setAddedIds] = useState([]);
@@ -23,7 +25,7 @@ const ResultSupplement = () => {
         </S.Header>
 
         <S.SupplementList>
-          {SUPPLEMENT_RECIPE.map((item) => {
+          {/* {SUPPLEMENT_RECIPE.map((item) => {
             const isAdded = addedIds.includes(item.id);
 
             return (
@@ -44,7 +46,7 @@ const ResultSupplement = () => {
                 </S.Top>
               </S.SupplementCard>
             );
-          })}
+          })} */}
         </S.SupplementList>
       </S.WrapInner>
     </S.Wrap>
