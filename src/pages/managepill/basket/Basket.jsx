@@ -3,6 +3,7 @@ import { S } from './style';
 import capsuleImg from '../basket/capsule.jpg';
 import AnalysisModal from '../analysis/Analysis';
 import RecommendModal from '../recommend/Recommend';
+import Timer from '../timer/Timer';
 
 const Basket = () => {
 
@@ -61,7 +62,7 @@ const Basket = () => {
             {visibleItems.map(item => (
               <S.ItemCard key={item.id}>
                 <S.ImageBox><img src={capsuleImg} alt="pill" /></S.ImageBox>
-                <S.ItemInfo>이름<br/>효능</S.ItemInfo>
+                <S.ItemInfo>이름l<br />효능</S.ItemInfo>
               </S.ItemCard>
             ))}
           </S.Grid>
@@ -91,6 +92,11 @@ const Basket = () => {
       <S.SectionDivider />
 
       {/* --- 복용 타이머 섹션 --- */}
+
+
+      <Timer/>
+     
+
 
     </S.Container>
   );

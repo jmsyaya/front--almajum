@@ -7,7 +7,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowAltCircleRight } from '@fortawesome/free-solid-svg-icons/faArrowAltCircleRight';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons/faArrowRight';
 
-const DiagnosisQList = () => {
+const SelfDiagnosisQList = () => {
    const contesxt = useOutletContext() || {};
    const sympActive = contesxt.sympActive || "전달못받음"
    const questionData = {
@@ -78,4 +78,4 @@ const DiagnosisQList = () => {
    );
 };
 
-export default DiagnosisQList;
+export default SelfDiagnosisQList;
