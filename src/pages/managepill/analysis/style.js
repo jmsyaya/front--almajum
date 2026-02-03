@@ -1,15 +1,19 @@
 import styled, { keyframes } from 'styled-components';
 
-// 1. 배경이 서서히 나타나는 애니메이션
 const fadeIn = keyframes`
   from { opacity: 0; }
   to { opacity: 1; }
 `;
 
-// 2. 모달이 아래에서 위로 올라오는 애니메이션
 const slideUp = keyframes`
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
+  from { 
+    transform: 
+    translateY(100%); 
+  }
+  to { 
+    transform: 
+    translateY(0); 
+  }
 `;
 
 export const S = {
