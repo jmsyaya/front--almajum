@@ -42,8 +42,9 @@ import CommonQ from "../pages/customercenter/commonq/CommonQ";
 // 인증(로그인/회원가입)
 import Login from "../pages/login/Login";
 import Join from "../pages/join/Join";
-import FindID from "../pages/findid/FindID";
-import FindPassword from "../pages/findpassword/FindPassword";
+import FindAccount from "../pages/findaccount/FindAccount";
+// import FindID from "../pages/findid/FindID2";
+// import FindPassword from "../pages/findpassword/FindPassword";
 import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
 
 const router = createBrowserRouter([
@@ -141,13 +142,22 @@ const router = createBrowserRouter([
         element: <Join />,
       }, // 회원가입
       {
-        path: "find-id",
-        element: <FindID />,
-      }, // 아이디 찾기
-      {
-        path: "find-password",
-        element: <FindPassword />,
-      }, // 비밀번호 찾기
+        path: "find-account",
+        element: <FindAccount />
+      },
+      // {
+      //   path: "find-id",
+      //   element: <FindID />,
+      // }, // 아이디 찾기
+      // {
+      //   path: "find-password",
+      //   element: <FindPassword />,
+      // }, // 비밀번호 찾기
+
+            {
+        path: "customercenter",
+        element: <CustomerCenter />
+      },
     ],
   },
 ]);
