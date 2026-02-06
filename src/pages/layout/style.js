@@ -74,12 +74,13 @@ S.FLogo = styled.div`
 `;
 
 S.SnsIcons = styled.div`
+  width: 30%;
   display: flex;
   gap: 20px;
   align-items: center;
   img {
     width: 25px;
-   height: 25px;
+    height: 25px;
     object-fit: contain;
   }
 `;
@@ -125,11 +126,21 @@ S.Footer = styled.footer`
   height: 100px;
 
   & path {
-    color: #E2E3E4;
+    color: #e2e3e4;
   }
 
   & .active path {
     color: #000;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  button {
+    font-family: 'paperlogy';
+    font-size: 17px;
+    background: transparent;
   }
 `;
 

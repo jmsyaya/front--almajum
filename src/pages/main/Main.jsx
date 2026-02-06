@@ -1,13 +1,14 @@
+import { useState } from "react";
+
+
 import { Outlet } from "react-router-dom";
 import S from "./style";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
-import {
-  Link,
-  NavLink
-} from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 
 const Main = () => {
+  const [keyword, setKeyword] = useState("");
   return (
     <>
       {/* 항상 보이는 메인 히어로 */}
@@ -26,10 +27,17 @@ const Main = () => {
           </S.IconGroup>
 
           <S.SearchInput>
-            <input placeholder="증상을 입력하세요" />
-            <button>
-              <FontAwesomeIcon icon={faMagnifyingGlass} />
-            </button>
+            <input
+              placeholder="증상을 입력하세요"
+              value={keyword}
+              onChange={(e) => setKeyword(e.target.value)}
+            />
+
+            <NavLink to={keyword ? `/search/pill?keyword=${keyword}` : "#"}>
+              <button>
+                <FontAwesomeIcon icon={faMagnifyingGlass} />
+              </button>
+            </NavLink>
           </S.SearchInput>
         </S.SearchBox>
 
@@ -53,8 +61,8 @@ const Main = () => {
         </div>
         <S.SelfTest>
           <div className="inner">
-            증상을 잘 모르겠다면 종합자가진단을 해보세요
-            <NavLink to={"/"}>
+            <i>증상을 잘 모르겠다면 종합자가진단을 해보세요</i>
+            <NavLink to={"/selfdiagnosis"}>
               <span>자가진단 해보기</span>
             </NavLink>
           </div>

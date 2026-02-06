@@ -2,11 +2,14 @@ import React, { useState, useEffect } from 'react';
 import { S } from './style';
 import capsuleImg from '../basket/capsule.jpg';
 import AnalysisModal from '../analysis/Analysis';
+import RecommendModal from '../recommend/Recommend';
+import Timer from '../timer/Timer';
 
 const Basket = () => {
 
   const [items, setItems] = useState([]); // 바구니 아이템
-  const [isModalOpen, setIsModalOpen] = useState(false); // 모달 상태 관리
+  const [isAnalysisModalOpen, setIsAnalysisModalOpen] = useState(false); // 성분분석 모달 상태 관리
+  const [isRecommendModalOpen, setIsRecommendModalOpen] = useState(false); // 추천조합 모달 상태관리
   
   const [filter, setFilter] = useState('전체'); // 필터 (전체/약/영양제)
   const [isExpanded, setIsExpanded] = useState(false); // 바구니 더보기 토글
@@ -49,8 +52,8 @@ const Basket = () => {
       <S.ControlRow>
         <S.CircleBtn onClick={addItem}>+</S.CircleBtn>
         <S.CircleBtn onClick={removeItem}>-</S.CircleBtn>
-        {items.length > 0 && <S.AnalysisBtn onClick={() => setIsModalOpen(true)}>🔍 성분 분석</S.AnalysisBtn>}
-        {items.length > 0 && <S.RecommendBtn>👍 추천조합</S.RecommendBtn>}
+        {items.length > 0 && <S.AnalysisBtn onClick={() => setIsAnalysisModalOpen(true)}>🔍 성분 분석</S.AnalysisBtn>}
+        {items.length > 0 && <S.RecommendBtn onClick={() => setIsRecommendModalOpen(true)}>👍 추천조합</S.RecommendBtn>}
       </S.ControlRow>
 
       {items.length > 0 ? (
@@ -59,7 +62,7 @@ const Basket = () => {
             {visibleItems.map(item => (
               <S.ItemCard key={item.id}>
                 <S.ImageBox><img src={capsuleImg} alt="pill" /></S.ImageBox>
-                <S.ItemInfo>이름<br/>효능</S.ItemInfo>
+                <S.ItemInfo>이름l<br />효능</S.ItemInfo>
               </S.ItemCard>
             ))}
           </S.Grid>
@@ -75,14 +78,25 @@ const Basket = () => {
       )}
 
       <AnalysisModal 
-        isOpen={isModalOpen} 
-        onClose={() => setIsModalOpen(false)} 
+        isOpen={isAnalysisModalOpen} 
+        onClose={() => setIsAnalysisModalOpen(false)} 
         selectedItems={items}
+      />
+
+      <RecommendModal
+      isOpen={isRecommendModalOpen}
+      onClose={() => setIsRecommendModalOpen(false)}
+      selectedItems={items}
       />
 
       <S.SectionDivider />
 
       {/* --- 복용 타이머 섹션 --- */}
+
+
+      <Timer/>
+     
+
 
     </S.Container>
   );

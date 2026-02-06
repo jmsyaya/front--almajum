@@ -106,6 +106,11 @@ export const h4Medium = css`
   line-height: ${({ theme }) => theme.FONT_LINE["h4"]};
   font-weight: ${({ theme }) => theme.FONT_WEIGHT["medium"]};
 `;
+export const h4Regular = css`
+  font-size: ${({ theme }) => theme.FONT_SIZE["h4"]};
+  line-height: ${({ theme }) => theme.FONT_LINE["h4"]};
+  font-weight: ${({ theme }) => theme.FONT_WEIGHT["regular"]};
+`;
 
 // H5 (15px)
 export const h5Bold = css`

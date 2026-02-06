@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import S from './style';
@@ -8,9 +8,37 @@ import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
 const Join = () => {
    const navigate = useNavigate();
    // react-hook-form 실무에서 많이 사용되는 form태그 관리 함수
-   const { register, handleSubmit, getValues, formState: { errors, isSubmitted, isSubmitting, isValid } } = useForm({ mode: "onChange" })//onChange 변경될 때마다 상태를 체크해라
-   const Join = handleSubmit((data) => {
-      console.log("서버로 보낼 데이터: ", data)
+   const { register, handleSubmit, getValues, watch, setValue, formState: { errors, isSubmitted, isSubmitting, isValid } } = useForm({ 
+      mode: "onChange",
+      defaultValues: {
+         allAgreed: false,
+         term1: false,
+         term2: false,
+         term3: false,
+         term4: false,
+      }   
+   })//onChange 변경될 때마다 상태를 체크해라
+  const join = handleSubmit(async (data) => {
+      const { memberEmail, memberPassword, memberName } = data;
+      const member = {
+         memberEmail: memberEmail,
+         memberPassword: memberPassword,
+         memberName: memberName,
+      }
+
+      // fetch("http://localhost:4000/members") // 기본값은 GET (비동기 했을 때처럼)
+      const response = await fetch("", {
+         method: "POST",
+         headers: {
+            "Content-Type": "application/json"
+         },
+         body: JSON.stringify(member),
+      })
+
+      if (!response.ok) throw new Error("Data Fetching Error")
+
+      const datas = await response.json();
+      console.log(datas)
       navigate("/")
    })
 
@@ -25,6 +53,24 @@ const Join = () => {
       }));
    };
 
+   const term1 = watch("term1");
+   const term2 = watch("term2");
+   const term3 = watch("term3");
+   const term4 = watch("term4");
+
+   const handleAllCheck = (e) => {
+      const isChecked = e.target.checked;
+      setValue("term1", isChecked, {shouldValidate: true});
+      setValue("term2", isChecked, {shouldValidate: true});
+      setValue("term3", isChecked, {shouldValidate: true});
+      setValue("term4", isChecked, {shouldValidate: true});
+      setValue("allAgreed", isChecked, {shouldValidate: true});
+   }
+
+   useEffect(() => {
+      const allChecked = term1 && term2 && term3 && term4;
+      setValue("allAgreed", allChecked);
+   }, [term1, term2, term3, term4, setValue]);
 
    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
    const passwordRegex = /^(?=.*\d)(?=.*[a-z])(?=.*[!@#$%^&*])[\da-zA-Z!@#$%^&*]{8,16}$/;
@@ -36,7 +82,7 @@ const Join = () => {
                <FontAwesomeIcon icon={faArrowLeftLong} />
             </S.BackButton>
             <S.H1 weight={"bold"}>회원가입</S.H1>
-            <form onSubmit={Join}>
+            <form onSubmit={join}>
                <S.Label>
                   <S.PEmail>이메일 *</S.PEmail>
                   <S.InputWrapper>
@@ -132,30 +178,30 @@ const Join = () => {
                   )}
                </S.Label>
                <S.Button
-                  disabled={isValid}
+                  disabled={!isValid}
                   $isValid={isValid}
+                  type="submit"
                >
                   {isSubmitting ? "인증 중..." : "인증하기"}
                </S.Button>
 
                <S.Div>
-                  <S.H4><S.Checkbox type={"checkbox"} />아래 약관에 모두 동의합니다</S.H4>
+                  <S.H4><S.Checkbox type={"checkbox"} {...register("allAgreed")}  onChange={handleAllCheck}/>아래 약관에 모두 동의합니다</S.H4>
                   <S.TermsWrapper>
-                     <S.H5><S.Checkbox type={"checkbox"} />이용약관 필수 동의</S.H5>
+                     <S.H5><S.Checkbox type={"checkbox"} {...register("term1", {required: true} )} />이용약관 필수 동의</S.H5>
                      <S.Link>자세히 보기</S.Link>
                   </S.TermsWrapper>
                   <S.TermsWrapper>
-                     <S.H5><S.Checkbox type={"checkbox"} />개인정보 처리방침 필수 동의</S.H5>
+                     <S.H5><S.Checkbox type={"checkbox"} {...register("term2", {required: true} )}/>개인정보 처리방침 필수 동의</S.H5>
                      <S.Link>자세히 보기</S.Link>
                   </S.TermsWrapper>
                   <S.TermsWrapper>
-                     <S.H5><S.Checkbox type={"checkbox"} />위치정보 이용약관 필수 동의</S.H5>
+                     <S.H5><S.Checkbox type={"checkbox"} {...register("term3", {required: true} )}/>위치정보 이용약관 필수 동의</S.H5>
                      <S.Link>자세히 보기</S.Link>
                   </S.TermsWrapper>
                   <S.TermsWrapper>
-                     <S.H5><S.Checkbox type={"checkbox"} />만 14세 이상임에 필수 동의</S.H5>
+                     <S.H5><S.Checkbox type={"checkbox"} {...register("term4", {required: true} )}/>만 14세 이상임에 필수 동의</S.H5>
                   </S.TermsWrapper>
-                  
                </S.Div>
             </form>
          </div>
