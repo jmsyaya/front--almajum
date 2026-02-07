@@ -1,6 +1,13 @@
-import { useSearchParams, Link, useNavigate } from "react-router-dom";
+import {
+  useSearchParams,
+  Link,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
+
 import { useState } from "react";
 import S from "./style";
+
 
 const COLD_RECIPE = {
   pill: [
@@ -16,10 +23,13 @@ const COLD_RECIPE = {
 };
 
 const ResultPill = () => {
-  const [params] = useSearchParams();
-  const navigate = useNavigate();
-  const keyword = params.get("keyword") || "감기";
-  const [addedIds, setAddedIds] = useState([]);
+const [params] = useSearchParams();
+const navigate = useNavigate();
+const location = useLocation();
+const currentPath = location.pathname;
+
+const keyword = params.get("keyword") || "감기";
+const [addedIds, setAddedIds] = useState([]);
 
   const toggleCart = (id) => {
     setAddedIds((prev) =>
@@ -27,39 +37,39 @@ const ResultPill = () => {
     );
   };
 
-const handleSendRecipe = async () => {
-  if (addedIds.length === 0) {
-    alert("담을 약을 선택해주세요!");
-    return;
-  }
-
-  const selectedData = COLD_RECIPE.pill.filter((item) =>
-    addedIds.includes(item.id)
-  );
-
-  try {
-    const response = await fetch("https://api.your-domain.com/v1/recipes", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        keyword: keyword,
-        pills: selectedData,
-      }),
-    });
-
-    if (response.ok) {
-      alert("레시피 전송 성공!");
-      navigate("/cart");
-    } else {
-      alert("전송에 실패했습니다.");
+  const handleSendRecipe = async () => {
+    if (addedIds.length === 0) {
+      alert("담을 약을 선택해주세요!");
+      return;
     }
-  } catch (error) {
-    console.error("Error:", error);
-    alert("서버 연결 오류가 발생했습니다.");
-  }
-};
+
+    const selectedData = COLD_RECIPE.pill.filter((item) =>
+      addedIds.includes(item.id)
+    );
+
+    try {
+      const response = await fetch("https://api.your-domain.com/v1/recipes", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          keyword: keyword,
+          pills: selectedData,
+        }),
+      });
+
+      if (response.ok) {
+        alert("레시피 전송 성공!");
+        navigate("/mypage/basket");
+      } else {
+        alert("전송에 실패했습니다.");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+      alert("서버 연결 오류가 발생했습니다.");
+    }
+  };
 
   return (
     <S.Wrap className="innertop innerbottom">
@@ -69,13 +79,31 @@ const handleSendRecipe = async () => {
           <p>증상을 분석해 도움이 될 처방 레시피를 준비했어요.</p>
 
           <S.Tab className="m60">
-            <button className="on">약</button>
+            <button
+              className={currentPath.startsWith("/resultpill") ? "on" : ""}
+            >
+              약
+            </button>
 
-            <button onClick={() => navigate("/search/result/supplement")}>
+            <button
+              className={
+                currentPath.startsWith("/resultsupplement") ? "on" : ""
+              }
+              onClick={() =>
+                navigate(
+                  `/resultsupplement?keyword=${encodeURIComponent(keyword)}`
+                )
+              }
+            >
               영양제
             </button>
 
-            <button onClick={() => navigate("/search/result/ifnopill")}>
+            <button
+              className={currentPath.startsWith("/ifnopill") ? "on" : ""}
+              onClick={() =>
+                navigate(`/ifnopill?keyword=${encodeURIComponent(keyword)}`)
+              }
+            >
               약이 없다면?
             </button>
           </S.Tab>
@@ -118,7 +146,8 @@ const handleSendRecipe = async () => {
         </S.CardGrid>
 
         <S.BottomButton onClick={handleSendRecipe}>
-          🛒 레시피 담기 ({addedIds.length})
+          <img src="/assets/img/recipe-cart.png" alt="레시피 담기 장바구니 아이콘" />
+          레시피 담기 ({addedIds.length})
         </S.BottomButton>
       </S.WrapInner>
     </S.Wrap>

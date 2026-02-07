@@ -171,11 +171,13 @@ S.BottomButton = styled.button`
   color: #fff;
   font-size: 16px;
   font-weight: 600;
-
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  img{
+    width: 16px;
+  }
 `;
 
 S.CartIcon = styled.div`
@@ -194,7 +196,6 @@ S.CartIcon = styled.div`
         : `url("/assets/img/cart-list.png")`}
     no-repeat center / contain;
 
-  /* ✨ UX 보정 (선택이지만 추천) */
   transition: transform 0.15s ease, opacity 0.15s ease;
 
   &:hover {

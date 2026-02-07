@@ -76,15 +76,15 @@ const router = createBrowserRouter([
             element: <DetailPill />,
           }, // 약 상세
           {
-            path: "search/supplement",
+            path: "/resultsupplement",
             element: <ResultSupplement />,
           }, // 검색 결과: 영양제
           {
-            path: "search/supplement/:id",
+            path: "/resultsupplement/:id",
             element: <DetailSupplement />,
           }, // 영양제 상세
           {
-            path: "search/none",
+            path: "/ifnopill",
             element: <IfNoPill />,
           }, // 검색 결과 없음
         ],
@@ -116,9 +116,9 @@ const router = createBrowserRouter([
             children: [
               {
                 path: "",
-                element: <Timer/>
-              }
-            ]
+                element: <Timer />,
+              },
+            ],
             // children: [
             //   {
             //     path: "analysis",
@@ -132,8 +132,8 @@ const router = createBrowserRouter([
           },
           {
             path: "withdrawal",
-            element: <Withdrawal/>
-          }
+            element: <Withdrawal />,
+          },
         ],
       },
 
@@ -153,8 +153,8 @@ const router = createBrowserRouter([
         element: <Login />,
       }, // 로그인
       {
-        path:"email",
-        element:<EmailLogin/>
+        path: "email",
+        element: <EmailLogin />,
       },
       {
         path: "join",
