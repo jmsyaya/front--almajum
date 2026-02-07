@@ -157,6 +157,24 @@ S.Caution = styled.div`
     font-style: normal;
   }
 `;
-
+S.BottomButton = styled.button`
+  width: calc(100% - 40px);
+  margin: 0 auto;
+  max-width: 420px;
+  height: 56px;
+  border-radius: 18px;
+  border: none;
+  background: #000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  img {
+    width: 16px;
+  }
+`;
 
 export default S;
