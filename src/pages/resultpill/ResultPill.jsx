@@ -27,6 +27,40 @@ const ResultPill = () => {
     );
   };
 
+const handleSendRecipe = async () => {
+  if (addedIds.length === 0) {
+    alert("담을 약을 선택해주세요!");
+    return;
+  }
+
+  const selectedData = COLD_RECIPE.pill.filter((item) =>
+    addedIds.includes(item.id)
+  );
+
+  try {
+    const response = await fetch("https://api.your-domain.com/v1/recipes", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        keyword: keyword,
+        pills: selectedData,
+      }),
+    });
+
+    if (response.ok) {
+      alert("레시피 전송 성공!");
+      navigate("/cart");
+    } else {
+      alert("전송에 실패했습니다.");
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    alert("서버 연결 오류가 발생했습니다.");
+  }
+};
+
   return (
     <S.Wrap className="innertop innerbottom">
       <S.WrapInner className="container">
@@ -83,7 +117,9 @@ const ResultPill = () => {
           })}
         </S.CardGrid>
 
-        <S.BottomButton>🛒 레시피 담기 ({addedIds.length})</S.BottomButton>
+        <S.BottomButton onClick={handleSendRecipe}>
+          🛒 레시피 담기 ({addedIds.length})
+        </S.BottomButton>
       </S.WrapInner>
     </S.Wrap>
   );
