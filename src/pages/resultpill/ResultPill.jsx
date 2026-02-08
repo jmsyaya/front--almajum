@@ -78,9 +78,12 @@ const [addedIds, setAddedIds] = useState([]);
           <h1>처방 레시피</h1>
           <p>증상을 분석해 도움이 될 처방 레시피를 준비했어요.</p>
 
-          <S.Tab className="m60">
+          <S.Tab className="m40">
             <button
               className={currentPath.startsWith("/resultpill") ? "on" : ""}
+              onClick={() =>
+                navigate(`/search/pill?keyword=${encodeURIComponent(keyword)}`)
+              }
             >
               약
             </button>
@@ -88,11 +91,6 @@ const [addedIds, setAddedIds] = useState([]);
             <button
               className={
                 currentPath.startsWith("/resultsupplement") ? "on" : ""
-              }
-              onClick={() =>
-                navigate(
-                  `/resultsupplement?keyword=${encodeURIComponent(keyword)}`
-                )
               }
             >
               영양제
@@ -146,7 +144,10 @@ const [addedIds, setAddedIds] = useState([]);
         </S.CardGrid>
 
         <S.BottomButton onClick={handleSendRecipe}>
-          <img src="/assets/img/recipe-cart.png" alt="레시피 담기 장바구니 아이콘" />
+          <img
+            src="/assets/img/recipe-cart.png"
+            alt="레시피 담기 장바구니 아이콘"
+          />
           레시피 담기 ({addedIds.length})
         </S.BottomButton>
       </S.WrapInner>

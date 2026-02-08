@@ -20,7 +20,9 @@ const IfNoPill = () => {
             <button
               className={currentPath.startsWith("/resultpill") ? "on" : ""}
               onClick={() =>
-                navigate(`/resultpill?keyword=${encodeURIComponent(keyword)}`)
+                navigate(
+                  `/search/pill?keyword=${encodeURIComponent(keyword)}`
+                )
               }
             >
               약
