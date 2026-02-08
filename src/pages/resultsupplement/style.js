@@ -131,9 +131,14 @@ S.InfoGrid = styled.div`
       margin-bottom: 6px;
       position: relative;
       padding-left: 18px;
+      display: flex;
+      align-items: center;
 
       &::before {
-        content: "✔";
+        content: "";
+        width: 12px;
+        height: 12px;
+        background: url("/assets/img/result-check.png") no-repeat center / contain;
         position: absolute;
         left: 0;
       }
