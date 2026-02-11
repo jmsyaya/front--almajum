@@ -158,6 +158,11 @@ const router = createBrowserRouter([
         path: "customercenter",
         element: <CustomerCenter />
       },
+
+                  {
+        path: "commonq",
+        element: <CommonQ />
+      },
     ],
   },
 ]);

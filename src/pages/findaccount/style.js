@@ -11,15 +11,18 @@ export const S = {
     width: 100%;
     max-width: 500px;
     margin: 0 auto;
-    min-height: 600px;
+    min-height: 100vh;
     background-color: #F8F8F8;
+
+    box-sizing: border-box;
   `,
 
 // 뒤로가기 화살표
 BackButton: styled.div`
   cursor: pointer;
+  margin-top: 100px;
   margin-bottom: 20px;
-  font-size: 24px;
+  font-size: 30px;
 `,
 
 // 탭 버튼 컨테이너 (아이디 찾기 / 비밀번호 찾기)
@@ -70,7 +73,7 @@ TabItem: styled.div`
 
   // 입력하는 곳
   InputGroup: styled.div`
-    width: 413px;
+    width: 100%;
     margin-bottom: 20px;
     display: flex;
     flex-direction: column;
@@ -93,7 +96,7 @@ TabItem: styled.div`
   InputBox: styled.div`
     display: flex;
     align-items: center;
-    width: 413px;
+    width: 100%;
     height: 48px;
     border: 1px solid #C1C1C1;
     border-radius: 4px; 
