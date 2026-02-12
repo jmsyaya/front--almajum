@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import S from "./style";
+import React, { useState } from 'react';
+import { S } from '../customercenter/style';
+  // 문의 등록 = registration
+  // 문의 내역 = history
 
 /**
  * CustomerCenter (일대일 문의-silver1229)
@@ -8,250 +9,150 @@ import S from "./style";
  * - src/styles/common.js + theme.js
  */
 const CustomerCenter = () => {
-  const navigate = useNavigate();
+   const [activeTab, setActiveTab] = useState('history');
+  const [activeFilter, setActiveFilter] = useState('2주'); // 현재 선택된 필터
+  const [isDetailOpen, setIsDetailOpen] = useState(false);
 
-  // 문의 등록 / 문의 내역 탭
-  const [tab, setTab] = useState("create"); // 'create' | 'list'
-
-  // 등록 폼 상태
-  const [form, setForm] = useState({
-    category: "", // 문의 유형
-    title: "",
-    emailLocal: "",
-    emailDomain: "",
-    phone: "",
-    content: "",
-    file: null,
-  });
-
-  const [touched, setTouched] = useState(false);
-
-  const errors = useMemo(() => {
-    const next = {};
-    if (!form.category) next.category = "* 표시된 항목은 필수 입력 항목입니다.";
-    if (!form.title.trim()) next.title = "문의 제목을 입력해주세요.";
-    if (!form.emailLocal.trim() || !form.emailDomain.trim()) {
-      next.email = "이메일을 입력해주세요.";
-    } else {
-      // 최소한의 형식 체크
-      const email = `${form.emailLocal}@${form.emailDomain}`;
-      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!ok) next.email = "이메일 형식이 올바르지 않습니다.";
-    }
-    if (!form.phone.trim()) next.phone = "전화번호를 입력해 주세요.";
-    if (!form.content.trim()) next.content = "내용을 입력해주세요.";
-    return next;
-  }, [form]);
-
-  const hasError = Object.keys(errors).length > 0;
-
-  const onChange = (key) => (e) => {
-    const value = e?.target?.value;
-    setForm((prev) => ({ ...prev, [key]: value }));
-  };
-
-  const onPickFile = (e) => {
-    const file = e.target.files && e.target.files[0];
-    setForm((prev) => ({ ...prev, file }));
-  };
-
-  const onSubmit = (e) => {
-    e.preventDefault();
-    setTouched(true);
-    if (hasError) return;
-
-    // 지금은 UI만 구현
-    alert("문의가 등록되었습니다. (임시)\n추후 API 연결 필요");
-
-    setForm({
-      category: "",
-      title: "",
-      emailLocal: "",
-      emailDomain: "",
-      phone: "",
-      content: "",
-      file: null,
-    });
-    setTouched(false);
-    setTab("list");
-  };
-
-  const goFAQ = () => navigate("/customer-center/faq");
+  const filters = ['2주', '1개월', '3개월', '기간선택'];
 
   return (
-    <S.Page className="container innertop innerbottom">
-      <S.TopRow>
-        <S.TabGroup>
-          <S.TabButton
-            type="button"
-            $active={tab === "create"}
-            onClick={() => setTab("create")}
-          >
-            문의 등록
-          </S.TabButton>
-          <S.TabButton
-            type="button"
-            $active={tab === "list"}
-            onClick={() => setTab("list")}
-          >
-            문의 내역
-          </S.TabButton>
-        </S.TabGroup>
+    <S.Container>
+      {/* 상단 탭 영역 */}
+      <S.TabContainer>
+        <S.Tab active={activeTab === 'registration'} onClick={() => setActiveTab('registration')}>
+          문의 등록
+        </S.Tab>
+        <S.Tab active={activeTab === 'history'} onClick={() => setActiveTab('history')}>
+          문의 내역
+        </S.Tab>
+      </S.TabContainer>
 
-        <S.FaqButton type="button" onClick={goFAQ}>
-          자주 묻는 질문
-        </S.FaqButton>
-      </S.TopRow>
 
-      {tab === "create" ? (
-        <S.Form onSubmit={onSubmit}>
-          <S.Field>
-            <S.Label>
-              * 문의 유형
-            </S.Label>
-            <S.Select
-              value={form.category}
-              onChange={onChange("category")}
-              $hasError={touched && !!errors.category}
-            >
-              <option value="" disabled>
-                문의 유형을 선택해주세요.
-              </option>
-              <option value="product">제품/상품 관련</option>
-              <option value="order">주문/결제 관련</option>
-              <option value="account">회원/계정 관련</option>
-              <option value="etc">기타</option>
-            </S.Select>
-            {touched && errors.category && <S.Error>{errors.category}</S.Error>}
-          </S.Field>
+      {activeTab === 'registration' ? (
+         
+      /* ============================문의 등록 부분============================= */
 
-          <S.Field>
-            <S.Label>
-              * 문의 제목
-            </S.Label>
-            <S.Input
-              value={form.title}
-              onChange={onChange("title")}
-              placeholder="문의 제목"
-              $hasError={touched && !!errors.title}
-            />
-            {touched && errors.title && <S.Error>{errors.title}</S.Error>}
-          </S.Field>
+      <>
+      <S.FormWrapper>
+        {/* 문의 유형 */}
+        <S.InputBox placeholder="* 문의 유형을 선택해 주세요." />
+         
+        {/* 제약 / 영양제 번호 */}
+        <S.InputBox placeholder="제약 / 영양제 품목별 번호" />
+        
+        {/* 문의자 성함 */}
+        <S.InputBox placeholder="* 문의자 성함" />
+        
+        {/* 연락처 및 이메일 */}
+        <S.Row>
+          <S.InputBox placeholder="전화번호(-없이 입력)" />
+          <span>또는</span>
+          <S.InputBox placeholder="이메일" />
+        </S.Row>
+        
+        {/* 제목 */}
+        <S.InputBox placeholder="* 제목" />
+        
+        {/* 내용 */}
+        <S.TextArea placeholder="* 내용" />
+      </S.FormWrapper>
+      
+      <div><S.FileButton>첨부파일 추가</S.FileButton></div>
+      <S.BlkButton>등록하기</S.BlkButton>
+      <S.BlkButton>뒤로가기</S.BlkButton>
+      </>
 
-          <S.Field>
-            <S.Label>
-              * 문의자 정보
-            </S.Label>
-            <S.Row>
-              <S.EmailLeft
-                value={form.emailLocal}
-                onChange={onChange("emailLocal")}
-                placeholder="이메일"
-                $hasError={touched && !!errors.email}
-              />
-              <S.At>@</S.At>
-              <S.EmailRight
-                value={form.emailDomain}
-                onChange={onChange("emailDomain")}
-                placeholder="이메일"
-                $hasError={touched && !!errors.email}
-              />
-            </S.Row>
-            {touched && errors.email && <S.Error>{errors.email}</S.Error>}
 
-            <S.Input
-              style={{ marginTop: 10 }}
-              value={form.phone}
-              onChange={onChange("phone")}
-              placeholder="전화번호를 입력해 주세요"
-              $hasError={touched && !!errors.phone}
-            />
-            {touched && errors.phone && <S.Error>{errors.phone}</S.Error>}
-          </S.Field>
+      /* ============================문의 내역 부분============================= */
 
-          <S.Field>
-            <S.Label>
-              * 내용
-            </S.Label>
-            <S.Textarea
-              value={form.content}
-              onChange={onChange("content")}
-              placeholder="내용"
-              $hasError={touched && !!errors.content}
-            />
-            {touched && errors.content && <S.Error>{errors.content}</S.Error>}
-          </S.Field>
-
-          <S.Field>
-            <S.FileRow>
-              <S.FileButton type="button" onClick={() => document.getElementById("cc-file").click()}>
-                파일 첨부
-              </S.FileButton>
-              <S.FileName>
-                {form.file ? form.file.name : "파일 첨부는 jpg, png 등 이미지 파일만 가능합니다."}
-              </S.FileName>
-            </S.FileRow>
-            <input
-              id="cc-file"
-              type="file"
-              accept="image/*"
-              onChange={onPickFile}
-              style={{ display: "none" }}
-            />
-            <S.Helper>
-              파일 첨부는 jpg, png 등 이미지 파일만 가능합니다.
-            </S.Helper>
-          </S.Field>
-
-          <S.ActionRow>
-            <S.PrimaryButton type="submit">등록하기</S.PrimaryButton>
-            <S.SecondaryButton
-              type="button"
-              onClick={() => {
-                setForm({
-                  category: "",
-                  title: "",
-                  emailLocal: "",
-                  emailDomain: "",
-                  phone: "",
-                  content: "",
-                  file: null,
-                });
-                setTouched(false);
-              }}
-            >
-              뒤로가기(취소)
-            </S.SecondaryButton>
-          </S.ActionRow>
-        </S.Form>
       ) : (
-        <S.ListWrap>
-          <S.FilterRow>
-            <S.Chips>
-              <S.ChipButton type="button" $active>
-                2주
-              </S.ChipButton>
-              <S.ChipButton type="button">1개월</S.ChipButton>
-              <S.ChipButton type="button">3개월</S.ChipButton>
-              <S.ChipButton type="button">기간선택</S.ChipButton>
-            </S.Chips>
-            <S.SearchButton type="button">검색</S.SearchButton>
-          </S.FilterRow>
 
-          <S.Table>
-            <S.TableHead>
-              <span>문의 날짜</span>
-              <span>문의 유형</span>
-              <span>제목</span>
-              <span>답변 여부</span>
-            </S.TableHead>
-            <S.Empty>
-              문의 내역이 없습니다.
-            </S.Empty>
-          </S.Table>
-        </S.ListWrap>
+        <>
+<S.FilterWrapper>
+            {filters.map((filter) => (
+              <S.FilterButton
+                key={filter}
+                active={activeFilter === filter}
+                onClick={() => setActiveFilter(filter)}
+              >
+                {filter}
+              </S.FilterButton>
+            ))}
+            {/* '기간선택'이 아닐 때만 필터 줄에 검색 버튼 표시 (선택 사항) */}
+            {activeFilter !== '기간선택' && <S.SearchButton>검색</S.SearchButton>}
+          </S.FilterWrapper>
+
+          {/* '기간선택' 버튼이 활성화되었을 때만 나타나는 상세 날짜 선택창 */}
+          {activeFilter === '기간선택' && (
+            <S.DateRangeWrapper>
+              <S.DateInputBox>
+                <span className="calendar-icon">📅</span>
+                <input type="text" placeholder="기간 선택" onFocus={(e) => (e.target.type = 'date')} />
+              </S.DateInputBox>
+              
+              <span className="wave">~</span>
+
+              <S.DateInputBox>
+                <span className="calendar-icon">📅</span>
+                <input type="text" placeholder="기간 선택" onFocus={(e) => (e.target.type = 'date')} />
+              </S.DateInputBox>
+
+              <S.SearchButton>검색</S.SearchButton>
+            </S.DateRangeWrapper>
+          )}
+
+          <S.HistoryTable>
+            <S.TableHeader>
+              <div>문의 날짜</div>
+              <div>문의 유형</div>
+              <div>제목</div>
+              <div>답변 여부</div>
+            </S.TableHeader>
+
+            {/* 행 클릭 시 상세 내용 토글 */}
+
+            <S.TableRow onClick={() => setIsDetailOpen(!isDetailOpen)} style={{cursor: 'pointer'}}>
+              <div>OO/OO/OO</div>
+              <div>제품 문의</div>
+              <div className="title">영양제의 효능을 모르겠습니다...</div>
+              <div className="status">완료</div>
+            </S.TableRow>
+
+            {/* 상세 내용 영역: 클릭 시에만 출력 */}
+            
+            {isDetailOpen && (
+              <>
+                <S.DetailContainer>
+                  <S.ContentRow>
+                    <div className="icon-area">👤?</div>
+                    <div className="text-area">
+                      <span className="main-text">영양제의 효능을 모르겠습니다. 사이트에 설명된 것과는 달리 효과가 느껴지지 않아요.</span>
+                      <div className="sub-info">문의 날짜: OO/OO/OO</div>
+                      <div className="sub-info">문의 유형: 제품 문의</div>
+                      <div className="sub-info">문의 내용: ...</div>
+                    </div>
+                  </S.ContentRow>
+                </S.DetailContainer>
+
+                <S.DetailContainer>
+                  <S.ContentRow>
+                    <div className="icon-area">👤!</div>
+                    <div className="text-area">
+                      <span className="main-text">안녕하십니까 고객님, 상담사 OOO입니다.</span>
+                      <p>우선, 효과를 보지 못하신 점에 대하여 ~ (답변 내용)</p>
+                    </div>
+                  </S.ContentRow>
+                </S.DetailContainer>
+                
+                <div style={{textAlign: 'right', fontSize: '12px', color: '#888', marginTop: '10px'}}>
+                  만족스러운 답변이 되었나요? <S.ReInquiryButton>재문의하기</S.ReInquiryButton>
+                </div>
+              </>
+            )}
+          </S.HistoryTable>
+        </>
       )}
-    </S.Page>
+    </S.Container>
   );
 };
 
