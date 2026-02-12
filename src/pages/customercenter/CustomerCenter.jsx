@@ -3,6 +3,11 @@ import { S } from '../customercenter/style';
   // 문의 등록 = registration
   // 문의 내역 = history
 
+/**
+ * CustomerCenter (일대일 문의-silver1229)
+ * - React state로 UI/검증
+ * - src/styles/common.js + theme.js
+ */
 const CustomerCenter = () => {
    const [activeTab, setActiveTab] = useState('history');
   const [activeFilter, setActiveFilter] = useState('2주'); // 현재 선택된 필터
