@@ -12,10 +12,10 @@ S.TitleDiv = styled.div`
   background-color: #fff;
 `;
 S.H2 = styled.h2`
-  font-size: ${({ theme }) => theme.FONT_SIZE["h2"]};
+  font-size: 21px;
   line-height: ${({ theme }) => theme.FONT_LINE["h2"]};
   font-weight: 700;
-  margin: 15px 0 10px 40px;
+  margin: 15px 0 10px 45px;
 `;
 S.QUl = styled.ul`
   display: flex;
@@ -28,11 +28,22 @@ S.QLi = styled.li`
   display: flex;
   align-items: center;
   width: 420px;
-  height: 47px;
   border: solid 1px ${({ theme }) => theme.PALLETE.gray["100"]};
   border-radius: 20px;
-  padding: 20px;
+  padding: 15px 16px;
   background-color: #fff;
+`;
+
+S.QText = styled.span`
+display: flex;
+width: 330px;
+gap: 3px;
+font-size: 16px;
+font-weight: 500;
+line-height: 22px;
+margin-left: 3px;
+word-break: keep-all;
+letter-spacing: 0.4px;
 `;
 
 // style.js 에 추가할 스타일
@@ -117,7 +128,7 @@ S.ResultButton = styled.button`
   margin-top: 30px;
   width: 100px;
   height: 42px;
-  background-color: #000;
+  background-color: #000000b7;
   color: #fff;
   border: none;
   border-radius: 20px;
