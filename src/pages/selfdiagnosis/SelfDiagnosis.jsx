@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import S from './style';
+import L from '../login/sociallogin/Logos';
 
 const SelfDiagnosis = () => {
    const [activeMore, setActiveMore] = useState(false)
-   const more = activeMore ? "접기" : "더보기"
    const [activeTap, setActiveTap] = useState('pill');
    const [sympActive, setSympActive] = useState("감기")
    const lists = {
@@ -12,9 +12,8 @@ const SelfDiagnosis = () => {
       nutrition:  ["피로/활력", "면역력", "눈건강", "탈모", "수면", "스트레스", "혈액/혈관", "피부미용", "소화/장건강", "뇌/신경"]
    }
    const currentList = lists[activeTap]
-   const visibleList = activeMore ? currentList : currentList.slice(0,6);
 
-   const shownButtonList = visibleList.map((data, i)=>
+   const allButtonList = currentList.map((data, i)=>
       <S.SymptomsButton
             key={i}
             type='button'
@@ -32,17 +31,19 @@ const SelfDiagnosis = () => {
          </S.SearchThemeDiv>
          <S.SearchWrapper>
             <S.SearchDiv>
-               <S.H2Search>증상검색</S.H2Search>
+               <S.H3Search>증상검색</S.H3Search>
                <S.SearchInput type="text" placeholder='진단을 희망하는 증상을 입력하세요' />
             </S.SearchDiv>
          </S.SearchWrapper>
          <S.H2>자가진단 목록</S.H2>
-         <S.ListWrapper>
-            {shownButtonList}
-            <S.MoreButton $active={activeMore} onClick={() => setActiveMore(!activeMore)}>
-               {more}
-            </S.MoreButton>
+         <S.ListWrapper $active={activeMore}>
+            {allButtonList}
          </S.ListWrapper>
+            <S.MoreButtonWrapper>
+               <S.MoreButton $active={activeMore} onClick={() => setActiveMore(!activeMore)}>
+               ∨
+               </S.MoreButton>
+            </S.MoreButtonWrapper>
          <Outlet context={{sympActive}}/>
       </S.Div>
    );
