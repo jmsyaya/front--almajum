@@ -13,19 +13,25 @@ S.Wrapper = styled.div`
 `;
 
 
-S.Header = styled.header`
-  max-width: 430px;
-  margin: 0 auto;
-  width: 100%;
+S.HeaderWrap = styled.div`
   height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  .container {
-    max-width: 430px;
-    width: 100%;
-    margin: 0 auto;
-  }
+  max-width: 430px;
+  width: 100%;
+  margin: 0 auto;
+`;
+
+S.Header = styled.header`
+  background: #fff;
+  width: 100%;
+  max-width: 500px;
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  margin: 0 auto;
+
 `;
 S.HeaderLeft = styled.div`
   display: flex;
@@ -47,6 +53,10 @@ S.HeaderRight = styled.div`
     cursor: pointer;
     display: flex;
     align-items: center;
+  }
+  .svg-inline--fa{
+    /* height: 1.3em; */
+    width: 1.5em;
   }
 `;
 
