@@ -164,7 +164,7 @@ S.H1 = styled.h1`
   line-height: ${({ theme }) => theme.FONT_LINE.h1};
   font-weight: ${({ weight, theme }) =>
     weight ? theme.FONT_WEIGHT[weight] : theme.FONT_WEIGHT.bold};
-  margin-bottom: 24px;
+  margin: 20px 0 24px 0;
   color: ${({ color, theme }) =>
     color ? theme.PALLETE[color] : theme.PALLETE.black.main};
 `;
@@ -298,9 +298,8 @@ S.Div = styled.div`
 `;
 
 S.BackButton = styled(Link)`
-  width: 40px;
-  height: 20px;
-  margin: 0 0 20px 0;
+  width: 20px;
+  margin: 10px 2px;
 `;
 
 S.LoginButtonWrapper = styled.div`
@@ -333,7 +332,7 @@ S.PPassword = styled.p`
 `;
 S.Wrapper = styled.div`
   ${flexCenter}
-  height: 1000px;
+  height: 1100px;
 `;
 
 S.TermsWrapper = styled.div`

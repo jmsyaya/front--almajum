@@ -60,6 +60,7 @@ const handleVerifyClick = () => {
   setShowToast(true);
 
     const code = Math.floor(100000 + Math.random() * 900000);
+    console.log(code)
     alert(`${phone} 번호로 인증 번호가 발송되었습니다.`);
     //  [${code}] 지움
 
