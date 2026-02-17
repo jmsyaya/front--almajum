@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useParams } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import S from "./style";
 
 
@@ -44,6 +45,7 @@ const PILL_DETAIL_DATA = {
 
 const DetailPill = () => {
   const { id } = useParams();
+  const navigate = useNavigate();
   const pillId = Number(id) || 1;
   const pillDetail = PILL_DETAIL_DATA[pillId] ?? PILL_DETAIL_DATA[1];
 
@@ -103,6 +105,9 @@ const DetailPill = () => {
       <S.WrapInner className="container">
         <S.BgCirclePurple />
         <S.BgCircleMint />
+        <S.BackButton onClick={() => navigate(-1)}>
+          <img src="/assets/img/arrow-left.png" alt="뒤로가기" />
+        </S.BackButton>
 
         <S.Card>
           <S.CartIcon
