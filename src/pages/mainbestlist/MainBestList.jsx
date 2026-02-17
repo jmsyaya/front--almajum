@@ -145,7 +145,7 @@ export const bestSupplement = [
     benefits: [{ text: "피로 개선 29%" }, { text: "숙취 감소 38%" }],
   },
 
-  /* 🔽 추가 8개 */
+  /* 추가 8개 */
 
   {
     id: 8,
@@ -268,7 +268,7 @@ const MainBestList = () => {
             <S.Card $added={addedIds.includes(item.id)}>
               <S.BestBadge />
 
-              {/* ⭐ 장바구니 아이콘 */}
+              {/*  장바구니 아이콘 */}
               <S.CartIcon
                 $added={isAdded}
                 onClick={(e) => {
