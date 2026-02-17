@@ -2,9 +2,16 @@ import styled from "styled-components";
 
 const S = {};
 
+/* 디자인 너비 500px, 화면 중앙에 배치 */
 S.Overlay = styled.div`
   position: fixed;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(500px, 100vw);
+  max-width: min(500px, 100vw);
+  box-sizing: border-box;
 
   /* 어두운 반투명 + 블러 */
   background: rgba(0, 0, 0, 0.25);
@@ -13,26 +20,32 @@ S.Overlay = styled.div`
 
   opacity: ${({ $open }) => ($open ? 1 : 0)};
   pointer-events: ${({ $open }) => ($open ? "auto" : "none")};
-  transition: opacity 0.3s ease;
+  transition: opacity 0.45s ease;
 
   z-index: 1000;
 `;
 
-
+/* 같은 500px 영역 오른쪽 끝에서 슬라이드, 중앙 정렬 유지 */
 S.Menu = styled.aside`
   position: fixed;
   top: 0;
-  right: 0;
+  right: calc(50% - min(250px, 50vw));
   z-index: 9999;
-  width: 280px;
+  width: 250px;
   height: 100vh;
 
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 
+  visibility: ${({ $open }) => ($open ? "visible" : "hidden")};
+  pointer-events: ${({ $open }) => ($open ? "auto" : "none")};
+  opacity: ${({ $open }) => ($open ? 1 : 0)};
   transform: translateX(${({ $open }) => ($open ? "0" : "100%")});
-  transition: transform 0.35s ease;
+  transition:
+    transform 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.45s ease,
+    visibility 0s linear ${({ $open }) => ($open ? "0s" : "0.45s")};
   z-index: 1001;
   padding: 24px;
 
@@ -63,7 +76,9 @@ S.Menu = styled.aside`
     border: none;
     cursor: pointer;
 
-    transition: background-color 0.25s ease, transform 0.2s ease,
+    transition:
+      background-color 0.25s ease,
+      transform 0.2s ease,
       color 0.2s ease;
   }
 
@@ -80,7 +95,6 @@ S.Menu = styled.aside`
     font-weight: 600;
   }
 `;
-
 
 S.CloseButton = styled.button`
   background: none;
