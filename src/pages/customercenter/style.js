@@ -1,6 +1,14 @@
 import styled from 'styled-components';
 
 export const S = {
+
+  BackButton: styled.div`
+  cursor: pointer;
+  margin-top: 100px;
+  margin-bottom: 20px;
+  font-size: 30px;
+`,
+
   Container: styled.div`
     width: 100%;
     margin: 0 auto;
@@ -8,46 +16,48 @@ export const S = {
     min-height: 100vh;
     padding: 20px;
     box-sizing: border-box;
-    font-family: 'Noto Sans KR';
   `,
 
-  TabContainer: styled.div`
-    display: flex;
-    border: 1px solid #ddd;
-    border-radius: 25px;
-    overflow: hidden;
-    margin-bottom: 20px;
-    background-color: #fff;
-  `,
+// 탭 버튼 컨테이너 (문의하기 / 문의내역)
+TabContainer: styled.div`
+  display: flex;
+  position: relative; //이 안에서만 움직이기
+  width: 100%;
+  height: 48px;
+  background-color: #fff;
+  border: 1px solid #C1C1C1;
+  border-radius: 30px;
+  margin-bottom: 30px;
+  overflow: hidden; 
+`,
 
-  // ActiveIndicator: styled.div`
-  //   position: absolute;
-  //   top: 2px; /* 외곽선과의 간격 */
-  //   left: 2px;
-  //   width: calc(50% - 4px); /* 전체의 절반에서 간격을 뺌 */
-  //   height: calc(100% - 4px);
-  //   background-color: #fff; /* 활성화된 탭의 배경색 */
-  //   border-radius: 25px;
-  //   transition: transform 0.3s ease-in-out; /* 슬라이딩 애니메이션 */
-    
-  //   /* 활성화된 인덱스가 1(오른쪽)이면 100% 이동 */
-  //   transform: ${(props) => (props.activeIndex === 1 ? 'translateX(100%)' : 'translateX(0)')};
-  // `,
+// 슬라이딩하는 회색 배경 박스
+ActiveIndicator: styled.div`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%; 
+  height: 100%; 
+  background-color: #999;
+  border-radius: 30px;
+  transition: transform 0.3s ease-in-out;
+  
+  transform: ${props => (props.activeTab === 'registration' ? 'translateX(0)' : 'translateX(100%)')};
+`,
 
-  Tab: styled.div`
-    flex: 1;
-    text-align: center;
-    padding: 12px 0;
-    font-size: 14px;
-    cursor: pointer;
-    border-radius: 25px;
-    font-weight: bold;
-    z-index: 1; /* Indicator보다 위에 글자가 오도록 설정 */
-    /* 활성화 여부에 따라 글자색 변경 */
-    color: ${(props) => (props.active ? '#ff4d4d' : '#666')}; 
-    transition: color 0.3s ease;
+TabItem: styled.div`
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  z-index: 2; /* 회색 Indicator보다 높게 설정하여 글자가 위로 */
+  
+  color: ${props => (props.active ? '#fff' : '#000')};
+  transition: color 0.3s ease;
+`,
 
-  `,
 
   FormWrapper: styled.div`
     display: flex;
@@ -137,38 +147,42 @@ InputBox: styled.input`
     font-size: 13px;
     cursor: pointer;
     margin-top: 20px;
+    transition: all 0.2s;
+    margin-right: 10px;
+
+    &:hover {
+      background-color: #000000;
+    }
   `,
 
-  /* 탭 컨테이너: 전체적인 둥근 테두리 및 배경 */
-  TabContainer: styled.div`
-    display: flex;
-    border: 1px solid #ddd;
-    border-radius: 30px; 
-    overflow: hidden;
-    margin-bottom: 20px;
-    background-color: #f2f2f2; /* 비활성 배경색 */
-    height: 50px;
+HiddenFileInput: styled.input`
+    display: none;
   `,
 
-  /* 개별 탭: active 프롭스에 따라 테두리와 색상 변경 */
-  Tab: styled.div`
-    flex: 1;
+  FileSection: styled.div`
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
-    
-    /* 활성화 상태 스타일 */
-    background-color: ${(props) => (props.active ? '#ffffff' : 'transparent')};
-    color: ${(props) => (props.active ? '#FF4B4B' : '#555')};
-    border: ${(props) => (props.active ? '1.5px solid #FF4B4B' : 'none')};
-    border-radius: 30px;
-    margin: -1px; /* 테두리가 겹칠 때 자연스럽게 보이도록 조정 */
-    z-index: ${(props) => (props.active ? '1' : '0')};
+    gap: 15px;
+    margin-top: 15px;
+    margin-bottom: 20px;
   `,
+
+  FileNameDisplay: styled.span`
+    font-size: 13px;
+    color: #333;
+    font-weight: 500;
+    /* 파일명이 길어질 경우를 대비해 살짝 밑줄 추가 가능 */
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  `,
+
+  FileInfoText: styled.span`
+    font-size: 11px;
+    color: #FF4B4B;
+    line-height: 1.4;
+  `,
+
+
 
   ButtonWrapper: styled.div`
   display: flex;
@@ -186,7 +200,7 @@ InputBox: styled.input`
     border-radius: 20px;
     font-size: 13px;
     cursor: pointer;
-    margin-top: 20px;
+    margin-top: 10px;
   `,
 
 // 경고 메시지 스타일
@@ -443,10 +457,10 @@ InputBox: styled.input`
     color: #fff;
     border: none;
     border-radius: 20px;
-    padding: 10px 20px;
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
     margin-top: 10px;
+    padding: 10px;
   `
 };

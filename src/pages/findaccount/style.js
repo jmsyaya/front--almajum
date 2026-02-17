@@ -24,18 +24,17 @@ BackButton: styled.div`
   margin-bottom: 20px;
   font-size: 30px;
 `,
-
-// 탭 버튼 컨테이너 (아이디 찾기 / 비밀번호 찾기)
+// 탭 버튼 컨테이너 (문의하기 / 문의내역)
 TabContainer: styled.div`
   display: flex;
-  position: relative; /* Indicator의 기준점 */
+  position: relative; //이 안에서만 움직이기
   width: 100%;
   height: 48px;
   background-color: #fff;
   border: 1px solid #C1C1C1;
   border-radius: 30px;
   margin-bottom: 30px;
-  overflow: hidden;
+  overflow: hidden; 
 `,
 
 // 슬라이딩하는 회색 배경 박스
@@ -43,13 +42,12 @@ ActiveIndicator: styled.div`
   position: absolute;
   top: 0;
   left: 0;
-  width: 50%; /* 탭이 2개이므로 절반 차지 */
-  height: 100%;
+  width: 50%; 
+  height: 100%; 
   background-color: #999;
   border-radius: 30px;
-  transition: transform 0.3s ease-in-out; /* 부드러운 이동 효과 */
+  transition: transform 0.3s ease-in-out;
   
-  /* activeTab이 'id'이면 왼쪽(0), 'password'이면 오른쪽(100%)으로 이동 */
   transform: ${props => (props.activeTab === 'id' ? 'translateX(0)' : 'translateX(100%)')};
 `,
 
@@ -60,9 +58,8 @@ TabItem: styled.div`
   justify-content: center;
   cursor: pointer;
   font-size: 16px;
-  z-index: 1; /* Indicator보다 위에 보이도록 설정 */
+  z-index: 2; /* 회색 Indicator보다 높게 설정하여 글자가 위로 */
   
-  /* 글자색은 active 상태에 따라 변경 */
   color: ${props => (props.active ? '#fff' : '#000')};
   transition: color 0.3s ease;
 `,
@@ -117,40 +114,57 @@ TabItem: styled.div`
   `,
 
   // 하단 고정 버튼 (아이디찾기 비밀번호찾기)
+// 하단 최종 버튼
   BottomButton: styled.button`
+    /* 컴포넌트에서 <S.BottomButton isActive={isFormValid} /> 로 보낼 때 */
+    background-color: ${props => props.isActive ? '#000000' : '#A3A3A3'};
+    color: #FFFFFF;
     width: 100%;
     height: 60px;
-    background-color: #999;
-    color: #fff;
     border: none;
-    font-size: 16px;
     font-weight: bold;
-    cursor: pointer;
-    position: fixed;
-    bottom: 0;
-    left: 0;
+    /* 생략... */
+    
+    &:disabled {
+      cursor: not-allowed;
+    }
   `,
 
 // 인증번호 받기 버튼
 VerifyButton: styled.button`
-  width: 100px;
-  height: 32px;
-  border: 1px solid #ddd;
-  border-radius: 20px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.3s ease;
+    min-width: 90px;
+    height: 32px;
+    border-radius: 16px;
+    font-size: 12px;
+    transition: all 0.2s ease; /* 색상 변화를 부드럽게 함 */
 
-  /* ✅ props.isSent 값에 따른 조건부 스타일 적용 */
-  background-color: ${props => (props.isSent ? '#000000' : '#f5f5f5')};
-  color: ${props => (props.isSent ? '#FFFFFF' : '#333333')};
+    /* isValid가 true일 때만 검정색(#000000)
+       글자를 지워 false가 되면 즉시 원래 색상(#F5F5F5)으로 복구
+    */
+    background-color: ${props => props.isValid ? '#000000' : '#F5F5F5'};
+    color: ${props => props.isValid ? '#FFFFFF' : '#999999'};
+    border: 1px solid ${props => props.isValid ? '#000000' : '#dddddd'};
+    
+    cursor: ${props => props.isValid ? 'pointer' : 'default'};
 
-  &:hover {
-    opacity: 0.8;
-  }
-`,
+    /* 버튼 클릭 시 효과도 유효할 때만 적용 */
+    &:active {
+      opacity: ${props => props.isValid ? 0.7 : 1};
+    }
+  `,
 
   BottomButton: styled.button`
+    /* margin: 20px auto 0 auto; //동그란 버튼 기존스타일처럼
+    width: 150px;
+    height: 40px;
+    background-color: #999;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold; */
     bottom: 0;
     left: 0;
     width: 100%;
