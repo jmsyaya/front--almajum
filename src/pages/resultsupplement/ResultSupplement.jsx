@@ -48,9 +48,10 @@ const ResultSupplement = () => {
 
           <S.Tab className="m40">
             <button
-              className={currentPath.startsWith("/resultpill") ? "on" : ""}
+              type="button"
+              className={currentPath.startsWith("/search/pill") ? "on" : ""}
               onClick={() =>
-                navigate(`/resultpill?keyword=${encodeURIComponent(keyword)}`)
+                navigate(`/search/pill?keyword=${encodeURIComponent(keyword)}`)
               }
             >
               약
