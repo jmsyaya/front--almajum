@@ -2,7 +2,6 @@ import styled from "styled-components";
 
 const S = {};
 
-
 S.MainHero = styled.section`
   position: relative;
   height: 600px;
@@ -25,14 +24,18 @@ S.MainHero = styled.section`
     color: #fff;
   }
 `;
+/* Apple 스타일 투명(프로스트 글래스) 바 */
 S.SelfTest = styled.div`
   width: 100%;
   position: absolute;
   bottom: 0;
   left: 0;
-  background: #000;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: #fff;
-  padding: 10px;
+  padding: 14px 16px;
 
   .inner {
     max-width: 430px;
@@ -42,9 +45,12 @@ S.SelfTest = styled.div`
     justify-content: space-between;
     align-items: center;
     font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
   i {
     width: 100%;
+    opacity: 0.95;
   }
   a {
     display: flex;
@@ -54,18 +60,22 @@ S.SelfTest = styled.div`
   }
   span {
     width: fit-content;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.95);
     border-radius: 25px;
-    color: #000;
-    padding: 10px 25px;
-
-    transition: background-color 0.25s ease, color 0.25s ease,
-      font-weight 0.25s ease;
+    color: #1d1d1f;
+    padding: 10px 24px;
+    font-weight: 600;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    transition:
+      background-color 0.25s ease,
+      transform 0.2s ease,
+      box-shadow 0.25s ease;
   }
 
   span:hover {
-    background: rgba(244, 215, 213, 1);
-    font-weight: 500;
+    background: #fff;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    transform: translateY(-1px);
   }
 `;
 
@@ -93,11 +103,11 @@ S.IconGroup = styled.div`
   span {
     font-size: 20px;
   }
-span img{
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
+  span img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
 `;
 
 S.SearchInput = styled.div`
@@ -148,8 +158,5 @@ S.ExampleList = styled.div`
     cursor: pointer;
   }
 `;
-
-
-
 
 export default S;

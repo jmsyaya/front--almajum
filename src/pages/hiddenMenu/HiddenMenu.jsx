@@ -18,7 +18,7 @@ const HiddenMenu = ({ open, onClose }) => {
             </NavLink>
           </li>
           <li>
-            <NavLink to="/managepill/basket" onClick={onClose}>
+            <NavLink to="/mypage/basket" onClick={onClose}>
               장바구니
             </NavLink>
           </li>
