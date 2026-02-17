@@ -55,7 +55,7 @@ S.HeaderRight = styled.div`
     align-items: center;
   }
   .svg-inline--fa{
-    /* height: 1.3em; */
+    height: 1.3em;
     width: 1.5em;
   }
 `;
@@ -67,6 +67,7 @@ S.MainContent = styled.main`
 S.FooterWrap = styled.div`
   max-width: 500px;
   width: 100%;
+  padding-bottom: 100px;
 `;
 
 S.FooterInfoWrap = styled.div`
