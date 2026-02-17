@@ -53,8 +53,11 @@ const CustomerCenter = () => {
       </S.FormWrapper>
       
       <div><S.FileButton>첨부파일 추가</S.FileButton></div>
+
+      <S.ButtonWrapper>
       <S.BlkButton>등록하기</S.BlkButton>
       <S.BlkButton>뒤로가기</S.BlkButton>
+      </S.ButtonWrapper>
       </>
 
 

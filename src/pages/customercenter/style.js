@@ -2,7 +2,7 @@ import styled from 'styled-components';
 
 export const S = {
   Container: styled.div`
-    width: 500px;
+    width: 100%;
     margin: 0 auto;
     background-color: #f8f8f8;
     min-height: 100vh;
@@ -95,9 +95,8 @@ InputBox: styled.input`
   `,
 
   TextArea: styled.textarea`
-    flex: 1; 
     width: 100%;
-    height: 300px;
+    height: 200px;
     background-color: #ffffff;
     border: 1px solid #ddd;
     border-radius: 4px;
@@ -171,8 +170,15 @@ InputBox: styled.input`
     z-index: ${(props) => (props.active ? '1' : '0')};
   `,
 
+  ButtonWrapper: styled.div`
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 90px;
+  `,
+
   BlkButton: styled.button`
-    width: 100px;
+    width: 150px;
     height: 40px;
     background-color: #000000;
     color: #ffffff;
