@@ -13,19 +13,25 @@ S.Wrapper = styled.div`
 `;
 
 
-S.Header = styled.header`
-  max-width: 430px;
-  margin: 0 auto;
-  width: 100%;
+S.HeaderWrap = styled.div`
   height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  .container {
-    max-width: 430px;
-    width: 100%;
-    margin: 0 auto;
-  }
+  max-width: 430px;
+  width: 100%;
+  margin: 0 auto;
+`;
+
+S.Header = styled.header`
+  background: #fff;
+  width: 100%;
+  max-width: 500px;
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  margin: 0 auto;
+
 `;
 S.HeaderLeft = styled.div`
   display: flex;
@@ -48,6 +54,10 @@ S.HeaderRight = styled.div`
     display: flex;
     align-items: center;
   }
+  .svg-inline--fa{
+    height: 1.3em;
+    width: 1.5em;
+  }
 `;
 
 S.MainContent = styled.main`
@@ -57,6 +67,7 @@ S.MainContent = styled.main`
 S.FooterWrap = styled.div`
   max-width: 500px;
   width: 100%;
+  padding-bottom: 100px;
 `;
 
 S.FooterInfoWrap = styled.div`
@@ -118,11 +129,19 @@ S.TextRow = styled.div`
 `;
 
 
+S.FooterWrapBottom = styled.div`
+  max-width: 500px;
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  z-index: 9999;
+  background: #fff;
+`;
+
 S.Footer = styled.footer`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
   height: 100px;
 
   & path {
@@ -136,11 +155,21 @@ S.Footer = styled.footer`
     display: flex;
     align-items: center;
     justify-content: center;
+
   }
   button {
     font-family: 'paperlogy';
     font-size: 17px;
     background: transparent;
+  }
+`;
+
+S.TextRow = styled.div`
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  .hr {
+    border-bottom: 1px solid #fff;
   }
 `;
 
