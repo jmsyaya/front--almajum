@@ -25,9 +25,6 @@ a {
   color: inherit;
   width: 100%;
   height: 100%;
-  display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 ul,
@@ -215,6 +212,17 @@ body {
     text-decoration: none;
     color: #131313;
     line-height: 1.3;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+  
+  input::placeholder {
+    font-family: inherit;
   }
 
   button {

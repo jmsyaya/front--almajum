@@ -24,18 +24,17 @@ S.MainHero = styled.section`
     line-height: 1.2;
     color: #fff;
   }
+`;
+S.SelfTest = styled.div`
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 10px;
 
-  .self-test {
-    width: 100%;
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    background: #000;
-    color: #fff;
-
-    padding: 10px;
-  }
-  .self-test .inner {
+  .inner {
     max-width: 430px;
     width: 100%;
     margin: 0 auto;
@@ -44,16 +43,35 @@ S.MainHero = styled.section`
     align-items: center;
     font-size: 14px;
   }
-  .self-test span {
+  i {
+    width: 100%;
+  }
+  a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 270px;
+  }
+  span {
+    width: fit-content;
     background: #fff;
     border-radius: 25px;
     color: #000;
     padding: 10px 25px;
+
+    transition: background-color 0.25s ease, color 0.25s ease,
+      font-weight 0.25s ease;
+  }
+
+  span:hover {
+    background: rgba(244, 215, 213, 1);
+    font-weight: 500;
   }
 `;
 
 S.SearchBox = styled.div`
   width: 100%;
+  margin: 0;
   max-width: 430px;
   background: #fff;
   border-radius: 25px;
@@ -83,6 +101,7 @@ span img{
 `;
 
 S.SearchInput = styled.div`
+  width: 100%;
   display: flex;
   align-items: center;
   border-radius: 12px;
