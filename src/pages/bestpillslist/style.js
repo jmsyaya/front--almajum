@@ -132,6 +132,7 @@ S.CartIcon = styled.div`
   height: 22px;
   cursor: pointer;
   z-index: 9;
+  
 
   background: ${({ $added }) =>
       $added
