@@ -18,7 +18,7 @@ S.CartIcon = styled.div`
   width: 22px;
   height: 22px;
   cursor: pointer;
-  z-index: 20;
+  z-index: 8;
 
   background: ${({ $added }) =>
       $added
@@ -55,6 +55,23 @@ S.BgCircleMint = styled.div`
     rgba(184, 241, 229, 0) 70%
   );
   z-index: 0;
+`;
+
+S.BackButton = styled.button`
+  position: absolute;
+  top: 80px;
+  left: 50px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+
+  img {
+    width: auto;
+    height: 20px;
+    object-fit: contain;
+  }
 `;
 
 /* 카드 */
