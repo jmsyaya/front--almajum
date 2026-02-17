@@ -7,8 +7,25 @@ S.Wrap = styled.div`
 `;
 
 S.Section = styled.section`
+  position: relative;
   max-width: 430px;
   margin: 0 auto;
+`;
+
+S.BackButton = styled.button`
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  img {
+    width: auto;
+    height: 20px;
+    object-fit: contain;
+  }
 `;
 
 S.Title = styled.h2`

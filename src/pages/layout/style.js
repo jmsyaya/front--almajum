@@ -8,8 +8,11 @@ export const IconBox = styled.div`
 `;
 
 S.Wrapper = styled.div`
-  width: 500px;
+  max-width: 500px;
+  width: 100%;
   height: 100vh;
+  position: relative;
+  margin: 0 auto;
 `;
 
 
@@ -27,7 +30,7 @@ S.Header = styled.header`
   background: #fff;
   width: 100%;
   max-width: 500px;
-  position: fixed;
+  position: absolute;
   top: 0;
   z-index: 10;
   margin: 0 auto;
@@ -134,7 +137,7 @@ S.FooterWrapBottom = styled.div`
   width: 100%;
   position: fixed;
   bottom: 0;
-  z-index: 9999;
+  z-index: 9;
   background: #fff;
 `;
 

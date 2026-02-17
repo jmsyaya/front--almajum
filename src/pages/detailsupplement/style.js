@@ -57,6 +57,23 @@ S.BgCircleMint = styled.div`
   z-index: 0;
 `;
 
+S.BackButton = styled.button`
+  position: absolute;
+  top: 80px;
+  left: 50px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+
+  img {
+    width: auto;
+    height: 20px;
+    object-fit: contain;
+  }
+`;
+
 /* 카드 */
 S.Card = styled.div`
   position: relative;
