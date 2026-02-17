@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 import S from "./style";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const PAGE_SIZE = 8;
 
@@ -128,6 +128,7 @@ const PAGE_SIZE = 8;
 
 
 const BestSupplementsList = () => {
+  const navigate = useNavigate();
   const loaderRef = useRef(null);
 
   const [sort, setSort] = useState("best");
@@ -204,10 +205,13 @@ const BestSupplementsList = () => {
   /* =========================
      렌더
   ========================= */
-
   return (
     <S.Wrap className="innertop innerbottom">
       <S.Section>
+        <S.BackButton onClick={() => navigate(-1)}>
+          <img src="/assets/img/arrow-left.png" alt="뒤로가기" />
+        </S.BackButton>
+
         <S.Title>베스트 영양제</S.Title>
         <S.Desc>자주 이용하는 영양제를 모아봤어요.</S.Desc>
 

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import S from "./style";
 
 /* =========================
@@ -43,8 +43,8 @@ const SUPPLEMENT_DETAIL_DATA = {
 };
 
 const DetailSupplement = () => {
-  // ✅ 훅은 여기 안에서만
   const { id } = useParams();
+  const navigate = useNavigate();
   const supplementId = Number(id);
 
   // ✅ 리스트 데이터에서 기본 정보
@@ -74,6 +74,9 @@ const DetailSupplement = () => {
       <S.WrapInner className="container">
         <S.BgCirclePurple />
         <S.BgCircleMint />
+        <S.BackButton onClick={() => navigate(-1)}>
+          <img src="/assets/img/arrow-left.png" alt="뒤로가기" />
+        </S.BackButton>
 
         {/* 카드 */}
         <S.Card>
