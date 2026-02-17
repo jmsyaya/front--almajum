@@ -2,7 +2,6 @@ import styled from "styled-components";
 
 const S = {};
 
-
 S.MainHero = styled.section`
   position: relative;
   height: 600px;
@@ -67,7 +66,9 @@ S.SelfTest = styled.div`
     padding: 10px 24px;
     font-weight: 600;
     box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
-    transition: background-color 0.25s ease, transform 0.2s ease,
+    transition:
+      background-color 0.25s ease,
+      transform 0.2s ease,
       box-shadow 0.25s ease;
   }
 
@@ -102,11 +103,11 @@ S.IconGroup = styled.div`
   span {
     font-size: 20px;
   }
-span img{
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
+  span img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+  }
 `;
 
 S.SearchInput = styled.div`
@@ -157,8 +158,5 @@ S.ExampleList = styled.div`
     cursor: pointer;
   }
 `;
-
-
-
 
 export default S;

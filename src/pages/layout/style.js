@@ -146,6 +146,7 @@ S.Footer = styled.footer`
   align-items: center;
   justify-content: space-between;
   height: 100px;
+  margin: initial;
 
   & path {
     color: #e2e3e4;
@@ -158,10 +159,9 @@ S.Footer = styled.footer`
     display: flex;
     align-items: center;
     justify-content: center;
-
   }
   button {
-    font-family: 'paperlogy';
+    font-family: "paperlogy";
     font-size: 17px;
     background: transparent;
   }
