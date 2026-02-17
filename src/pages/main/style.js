@@ -5,6 +5,7 @@ const S = {};
 S.MainHero = styled.section`
   position: relative;
   height: 600px;
+  width: 500px;
   width: 100%;
   background: url("/assets/img/main-intro-bg1.png") no-repeat center / cover;
   display: flex;
