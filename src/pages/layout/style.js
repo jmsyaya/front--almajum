@@ -128,11 +128,19 @@ S.TextRow = styled.div`
 `;
 
 
+S.FooterWrapBottom = styled.div`
+  max-width: 500px;
+  width: 100%;
+  position: fixed;
+  bottom: 0;
+  z-index: 9999;
+  background: #fff;
+`;
+
 S.Footer = styled.footer`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
   height: 100px;
 
   & path {
@@ -146,11 +154,21 @@ S.Footer = styled.footer`
     display: flex;
     align-items: center;
     justify-content: center;
+
   }
   button {
     font-family: 'paperlogy';
     font-size: 17px;
     background: transparent;
+  }
+`;
+
+S.TextRow = styled.div`
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  .hr {
+    border-bottom: 1px solid #fff;
   }
 `;
 
