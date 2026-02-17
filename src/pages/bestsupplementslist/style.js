@@ -7,8 +7,25 @@ S.Wrap = styled.div`
 `;
 
 S.Section = styled.section`
+  position: relative;
   max-width: 430px;
   margin: 0 auto;
+`;
+
+S.BackButton = styled.button`
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+
+  img {
+    width: auto;
+    height: 20px;
+    object-fit: contain;
+  }
 `;
 
 S.Title = styled.h2`
@@ -130,7 +147,7 @@ S.CartIcon = styled.div`
   width: 22px;
   height: 22px;
   cursor: pointer;
-  z-index: 20;
+  z-index: 8;
 
   background: ${({ $added }) =>
       $added

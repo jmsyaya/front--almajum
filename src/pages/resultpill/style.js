@@ -3,11 +3,7 @@ import styled from "styled-components";
 const S = {};
 
 S.Wrap = styled.div`
-  width: 100%;
-  position: relative;
-  min-height: 100vh;
-  background: #fff;
-  overflow: hidden;
+  background: url("/assets/img/list_bg.png") no-repeat center / cover;
 `;
 S.WrapInner = styled.div`
   width: 100%;
@@ -63,23 +59,22 @@ S.Header = styled.div`
 S.Tab = styled.div`
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 10px;
+  margin-top: 24px;
 
   button {
-    padding: 8px 16px;
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    padding: 10px 16px;
+    border-radius: 20px;
+    border: none;
+    background: #f2f2f2;
     font-size: 13px;
-    transition: all 0.2s ease;
-    &.on {
-      background: #000;
-      color: #fff;
-      border-color: #fff;
-      font-weight: 600;
-    }
+    color: #777;
+    cursor: pointer;
+  }
+
+  .on {
+    background: #000;
+    color: #fff;
   }
 `;
 
@@ -171,11 +166,13 @@ S.BottomButton = styled.button`
   color: #fff;
   font-size: 16px;
   font-weight: 600;
-
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  img{
+    width: 16px;
+  }
 `;
 
 S.CartIcon = styled.div`
@@ -194,7 +191,6 @@ S.CartIcon = styled.div`
         : `url("/assets/img/cart-list.png")`}
     no-repeat center / contain;
 
-  /* ✨ UX 보정 (선택이지만 추천) */
   transition: transform 0.15s ease, opacity 0.15s ease;
 
   &:hover {

@@ -26,8 +26,9 @@ import CommonQ from "../pages/customercenter/commonq/CommonQ";
 // 인증(로그인/회원가입)
 import Login from "../pages/login/sociallogin/Login";
 import Join from "../pages/join/Join";
-import FindID from "../pages/findid/FindID";
-import FindPassword from "../pages/findpassword/FindPassword";
+import FindAccount from "../pages/findaccount/FindAccount";
+// import FindID from "../pages/findid/FindID2";
+// import FindPassword from "../pages/findpassword/FindPassword";
 import MyPageLayout from "../pages/mypagelayout/MyPageLayout";
 import ManagePillLayout from "../pages/managepill/ManagePillLayout";
 import BestPillsList01 from "../pages/bestpillslist/BestPillsList01";
@@ -76,15 +77,15 @@ const router = createBrowserRouter([
             element: <DetailPill />,
           }, // 약 상세
           {
-            path: "search/supplement",
+            path: "/resultsupplement",
             element: <ResultSupplement />,
           }, // 검색 결과: 영양제
           {
-            path: "search/supplement/:id",
+            path: "/resultsupplement/:id",
             element: <DetailSupplement />,
           }, // 영양제 상세
           {
-            path: "search/none",
+            path: "/ifnopill",
             element: <IfNoPill />,
           }, // 검색 결과 없음
         ],
@@ -116,9 +117,9 @@ const router = createBrowserRouter([
             children: [
               {
                 path: "",
-                element: <Timer/>
-              }
-            ]
+                element: <Timer />,
+              },
+            ],
             // children: [
             //   {
             //     path: "analysis",
@@ -132,8 +133,8 @@ const router = createBrowserRouter([
           },
           {
             path: "withdrawal",
-            element: <Withdrawal/>
-          }
+            element: <Withdrawal />,
+          },
         ],
       },
 
@@ -153,25 +154,35 @@ const router = createBrowserRouter([
         element: <Login />,
       }, // 로그인
       {
-        path:"email",
-        element:<EmailLogin/>
+        path: "email",
+        element: <EmailLogin />,
       },
       {
         path: "join",
         element: <Join />,
       }, // 회원가입
       {
-        path: "find-id",
-        element: <FindID />,
-      }, // 아이디 찾기
-      {
-        path: "find-password",
-        element: <FindPassword />,
-      }, // 비밀번호 찾기
-      {
-        path: "timer",
-        element: <Timer />,
-      }, // 테스트용
+        path: "find-account",
+        element: <FindAccount />
+      },
+      // {
+      //   path: "find-id",
+      //   element: <FindID />,
+      // }, // 아이디 찾기
+      // {
+      //   path: "find-password",
+      //   element: <FindPassword />,
+      // }, // 비밀번호 찾기
+
+            {
+        path: "customercenter",
+        element: <CustomerCenter />
+      },
+
+                  {
+        path: "commonq",
+        element: <CommonQ />
+      },
     ],
   },
 ]);

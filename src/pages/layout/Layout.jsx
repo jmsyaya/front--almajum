@@ -29,40 +29,42 @@ const Layout = () => {
     <div>
       <S.Wrapper>
         {/* router에 등록된 자식 요소를 보여주는 태그 */}
-        <S.Header className="container">
-          <S.HeaderLeft>
-            <NavLink
-              to="/"
-              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            >
-              <img src="/assets/img/h_logo.png" alt="헤더 로고" />
-            </NavLink>
-          </S.HeaderLeft>
+        <S.Header>
+          <S.HeaderWrap>
+            <S.HeaderLeft>
+              <NavLink
+                to="/"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              >
+                <img src="/assets/img/h_logo.png" alt="헤더 로고" />
+              </NavLink>
+            </S.HeaderLeft>
 
-          <S.HeaderRight>
-            <NavLink to={"/mypage"}>
-              <button type="button" aria-label="마이페이지">
-                <FontAwesomeIcon icon={faUser} />
+            <S.HeaderRight>
+              <NavLink to={"/mypage"}>
+                <button type="button" aria-label="마이페이지">
+                  <FontAwesomeIcon icon={faUser} />
+                </button>
+              </NavLink>
+
+              <NavLink to={"/mypage/basket"}>
+                <button type="button" aria-label="장바구니">
+                  <FontAwesomeIcon icon={faCartArrowDown} />
+                </button>
+              </NavLink>
+
+              <button
+                type="button"
+                aria-label="메뉴"
+                onClick={() => setMenuOpen(true)}
+              >
+                <FontAwesomeIcon icon={faBars} />
               </button>
-            </NavLink>
+            </S.HeaderRight>
 
-            <NavLink to={"/mypage/basket"}>
-              <button type="button" aria-label="장바구니">
-                <FontAwesomeIcon icon={faCartArrowDown} />
-              </button>
-            </NavLink>
-
-            <button
-              type="button"
-              aria-label="메뉴"
-              onClick={() => setMenuOpen(true)}
-            >
-              <FontAwesomeIcon icon={faBars} />
-            </button>
-          </S.HeaderRight>
-
-          {/* 히든 메뉴 */}
-          <HiddenMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+            {/* 히든 메뉴 */}
+            <HiddenMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+          </S.HeaderWrap>
         </S.Header>
 
         <S.MainContent>
@@ -127,51 +129,53 @@ const Layout = () => {
           </S.FooterInfoWrap>
         </S.FooterWrap>
 
-        <S.Footer className="container">
-          <a>
-            <button
-              type="button"
-              aria-label="전체보기"
-              onClick={() => setMenuOpen(true)}
+        <S.FooterWrapBottom>
+          <S.Footer className="container">
+            <a>
+              <button
+                type="button"
+                aria-label="전체보기"
+                onClick={() => setMenuOpen(true)}
+              >
+                <IconBox>
+                  <FontAwesomeIcon icon={faBars} />
+                  <span>전체보기</span>
+                </IconBox>
+              </button>
+            </a>
+
+            <NavLink to={"/managepill/basket"}>
+              <IconBox>
+                <FontAwesomeIcon icon={faCartArrowDown} />
+                <span>장바구니</span>
+              </IconBox>
+            </NavLink>
+            <NavLink
+              to="/"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             >
               <IconBox>
-                <FontAwesomeIcon icon={faBars} />
-                <span>전체보기</span>
+                <FontAwesomeIcon icon={faHome} />
+                <span>홈</span>
               </IconBox>
-            </button>
-          </a>
-
-          <NavLink to={"/managepill/basket"}>
-            <IconBox>
-              <FontAwesomeIcon icon={faCartArrowDown} />
-              <span>장바구니</span>
-            </IconBox>
-          </NavLink>
-          <NavLink
-            to="/"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          >
-            <IconBox>
-              <FontAwesomeIcon icon={faHome} />
-              <span>홈</span>
-            </IconBox>
-          </NavLink>
-          <NavLink
-            to="/"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          >
-            <IconBox>
-              <FontAwesomeIcon icon={faMagnifyingGlass} />
-              <span>검색</span>
-            </IconBox>
-          </NavLink>
-          <NavLink to={"/mypage"}>
-            <IconBox>
-              <FontAwesomeIcon icon={faUser} />
-              <span>마이페이지</span>
-            </IconBox>
-          </NavLink>
-        </S.Footer>
+            </NavLink>
+            <NavLink
+              to="/"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            >
+              <IconBox>
+                <FontAwesomeIcon icon={faMagnifyingGlass} />
+                <span>검색</span>
+              </IconBox>
+            </NavLink>
+            <NavLink to={"/mypage"}>
+              <IconBox>
+                <FontAwesomeIcon icon={faUser} />
+                <span>마이페이지</span>
+              </IconBox>
+            </NavLink>
+          </S.Footer>
+        </S.FooterWrapBottom>
       </S.Wrapper>
     </div>
   );
