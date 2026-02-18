@@ -30,7 +30,7 @@ S.Header = styled.header`
   background: #fff;
   width: 100%;
   max-width: 500px;
-  position: absolute;
+  position: fixed;
   top: 0;
   z-index: 10;
   margin: 0 auto;

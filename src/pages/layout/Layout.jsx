@@ -144,7 +144,7 @@ const Layout = () => {
               </button>
             </a>
 
-            <NavLink to={"/managepill/basket"}>
+            <NavLink to={"/mypage/basket"}>
               <IconBox>
                 <FontAwesomeIcon icon={faCartArrowDown} />
                 <span>장바구니</span>

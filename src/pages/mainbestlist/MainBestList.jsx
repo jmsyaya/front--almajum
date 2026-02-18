@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import S from "./style";
 import { Swiper, SwiperSlide } from "swiper/react";
+import { Grid } from "swiper/modules";
 import "swiper/css";
+import "swiper/css/grid";
 import { Link } from "react-router-dom";
 
 /* =========================
@@ -254,63 +256,72 @@ const MainBestList = () => {
   };
 
   const renderSlider = (list, type) => (
-    <Swiper spaceBetween={16} slidesPerView={1.8}>
-      {list.map((item) => {
-        const linkTo =
-          type === "medicine"
-            ? `/bestpillslist/${item.id}`
-            : `/bestsupplementslist/${item.id}`;
-        
-        const isAdded = addedIds.includes(item.id);
+  <Swiper
+    modules={[Grid]}
+    spaceBetween={16}
+    slidesPerView={2}   // 가로 2개
+    grid={{
+      rows: 2,          // 세로 2줄
+      fill: "row",      // row 기준 채우기
+    }}
+  >
+    {list.map((item) => {
+      const linkTo =
+        type === "medicine"
+          ? `/bestpillslist/${item.id}`
+          : `/bestsupplementslist/${item.id}`;
 
-        return (
-          <SwiperSlide key={item.id}>
-            <S.Card $added={addedIds.includes(item.id)}>
-              <S.BestBadge />
+      const isAdded = addedIds.includes(item.id);
 
-              {/*  장바구니 아이콘 */}
-              <S.CartIcon
-                $added={isAdded}
-                onClick={(e) => {
-                  e.stopPropagation();
+      return (
+        <SwiperSlide key={item.id}>
+          <S.Card $added={isAdded}>
+            <S.BestBadge />
 
-                  if (isAdded) {
-                    removeFromCart(item.id);
-                    alert("🗑 장바구니에서 삭제되었습니다");
-                  } else {
-                    addToCart(item.id);
-                    alert("🛒 장바구니에 추가되었습니다!");
-                  }
-                }}
-              />
+            <S.CartIcon
+              $added={isAdded}
+              onClick={(e) => {
+                e.stopPropagation();
 
-              <S.ImageWrap as={Link} to={linkTo}>
-                <img src={item.image} alt={item.name} />
-              </S.ImageWrap>
+                if (isAdded) {
+                  removeFromCart(item.id);
+                  alert("🗑 장바구니에서 삭제되었습니다");
+                } else {
+                  addToCart(item.id);
+                  alert("🛒 장바구니에 추가되었습니다!");
+                }
+              }}
+            />
 
-              <S.Brand>{item.brand}</S.Brand>
-              <S.Name as={Link} to={linkTo}>
-                {item.name}
-              </S.Name>
+            <S.ImageWrap as={Link} to={linkTo}>
+              <img src={item.image} alt={item.name} />
+            </S.ImageWrap>
 
-              <S.Count>
-                <img src="/assets/img/cart-yellow.png" alt="" />
-                {item.count.toLocaleString()}개
-              </S.Count>
+            <S.Brand>{item.brand}</S.Brand>
 
-              <S.BadgeWrap>
-                {item.benefits.map((b, idx) => (
-                  <S.Badge key={idx} $pink={item.id % 2 === 0}>
-                    {b.text}
-                  </S.Badge>
-                ))}
-              </S.BadgeWrap>
-            </S.Card>
-          </SwiperSlide>
-        );
-      })}
-    </Swiper>
-  );
+            <S.Name as={Link} to={linkTo}>
+              {item.name}
+            </S.Name>
+
+            <S.Count>
+              <img src="/assets/img/cart-yellow.png" alt="" />
+              {item.count.toLocaleString()}개
+            </S.Count>
+
+            <S.BadgeWrap>
+              {item.benefits.map((b, idx) => (
+                <S.Badge key={idx} $pink={item.id % 2 === 0}>
+                  {b.text}
+                </S.Badge>
+              ))}
+            </S.BadgeWrap>
+          </S.Card>
+        </SwiperSlide>
+      );
+    })}
+  </Swiper>
+);
+
 
   return (
     <S.Wrap className="innertop innerbottom">
