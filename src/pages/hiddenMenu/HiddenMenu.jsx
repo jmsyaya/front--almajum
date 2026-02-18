@@ -23,7 +23,7 @@ const HiddenMenu = ({ open, onClose }) => {
             </NavLink>
           </li>
           <li>
-            <NavLink to="/find" onClick={onClose}>
+            <NavLink to="/" onClick={onClose}>
               검색
             </NavLink>
           </li>
