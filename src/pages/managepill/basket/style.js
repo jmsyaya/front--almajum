@@ -129,19 +129,17 @@ export const S = {
     border-radius: 15px;
     overflow: hidden;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); /* 부드러운 가속도 효과 */
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 
-    /* 마우스를 올렸을 때 (Hover) */
     &:hover {
       border-color: #d1d5db;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
     }
 
-    /* 클릭하는 순간 (Active) - 아래로 쑥 눌리는 효과 */
     &:active {
-      transform: scale(0.95); /* 조금 더 과감하게 작아짐 */
-      background-color: #f3f4f6; /* 살짝 어두워지면서 눌리는 느낌 극대화 */
-      filter: brightness(0.95); /* 살짝 어둡게 */
+      transform: scale(0.95); 
+      background-color: #f3f4f6;
+      filter: brightness(0.95); 
     }
   `,
   ImageBox: styled.div`

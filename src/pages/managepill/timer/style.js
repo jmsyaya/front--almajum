@@ -20,9 +20,9 @@ export const S = {
   FilterGroup: styled.div`
     display: flex;
     align-items: center;
-    background-color: #f5f5f5; /* 전체 연한 회색 배경 */
+    background-color: #f5f5f5; 
     padding: 4px;
-    border-radius: 12px; /* 전체 둥근 테두리 */
+    border-radius: 12px; 
   `,
 
   ControlRow: styled.div`
@@ -69,13 +69,13 @@ export const S = {
     display: flex;
     justify-content: center;
     align-items: center;
-    color: #888; /* 기호 색상도 살짝 연하게 */
+    color: #888;
     transition: all 0.2s ease-in-out;
 
     &:hover {
       background-color: #f3f3f3; 
-      border-color: #ddd; /* 테두리만 살짝 진해지도록 */
-      color: #333; /* 마우스 올렸을 때 기호만 또렷하게 */
+      border-color: #ddd;
+      color: #333;
     }
     
     &:active {
