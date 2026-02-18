@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { S } from '../findaccount/style';
 import FindID from '../findaccount/FindID';
 import FindPassword from '../findaccount/FindPassword';
