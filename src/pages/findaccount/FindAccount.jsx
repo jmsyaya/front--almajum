@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { S } from '../findaccount/style';
+import FindID from '../findaccount/FindID';
+import FindPassword from '../findaccount/FindPassword';
 
 const FindAccount = () => {
   const [activeTab, setActiveTab] = useState('id'); // 아이디 비밀번호 탭 전환용
@@ -69,70 +71,24 @@ const handleVerifyClick = () => {
 
   return (
     <S.Container>
-      <S.BackButton>←</S.BackButton>
-        <S.TabContainer>
-          <S.ActiveIndicator activeTab={activeTab} />
-          <S.TabItem active={activeTab === 'id'} onClick={() => setActiveTab('id')}>
-            아이디 찾기
-          </S.TabItem>
-          <S.TabItem active={activeTab === 'password'} onClick={() => setActiveTab('password')}>
-            비밀번호 찾기
-          </S.TabItem>
-        </S.TabContainer>
+      <S.BackButton onClick={() => window.history.back()}>←</S.BackButton>
+      
+      <S.TabContainer>
+        <S.ActiveIndicator activeTab={activeTab} />
+        <S.TabItem active={activeTab === 'id'} onClick={() => setActiveTab('id')}>
+          아이디 찾기
+        </S.TabItem>
+        <S.TabItem active={activeTab === 'pw'} onClick={() => setActiveTab('pw')}>
+          비밀번호 찾기
+        </S.TabItem>
+      </S.TabContainer>
 
-      {/* 비밀번호 찾기 탭일 때만 이메일 입력창 렌더링 */}
-      {activeTab === 'password' && (
-        <S.InputGroup>
-          <S.Label>가입한 이메일 주소 <span>*</span></S.Label>
-          <S.InputBox>
-            <S.Input 
-              type="email"
-              placeholder="abc@email.com" 
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </S.InputBox>
-        </S.InputGroup>
+      {/* ✅ key={activeTab}을 추가하여 탭 전환 시 컴포넌트 강제 리렌더링(초기화) */}
+      {activeTab === 'id' ? (
+        <FindID key="id" />
+      ) : (
+        <FindPassword key="pw" />
       )}
-
-      <S.InputGroup>
-        <S.Label>휴대전화번호 <span>*</span></S.Label>
-        <S.InputBox>
-          <S.Input 
-            placeholder="휴대전화 번호를 입력해주세요." 
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
-          <S.VerifyButton onClick={handleVerifyClick} isSent={isSent}>
-            {isSent ? '다시 받기' : '인증 번호 받기'}
-          </S.VerifyButton>
-        </S.InputBox>
-      </S.InputGroup>
-
-      <S.InputGroup>
-        <S.Label>인증 번호 <span>*</span></S.Label>
-        <S.InputBox>
-          <S.Input 
-            placeholder="인증 번호를 입력해주세요." 
-            value={authCode} // value 연결
-            onChange={(e) => setAuthCode(e.target.value)} // 입력 시 state 업데이트
-          />
-
-          {/* 타이머 표시 영역 */}
-          {isSent && timeLeft > 0 && (
-            <S.TimerText>{formatTime(timeLeft)}</S.TimerText>
-          )}
-        </S.InputBox>
-
-      </S.InputGroup>
-
-       {showToast && <S.ToastMessage>인증 번호가 전송되었습니다.</S.ToastMessage>}
-
-      {/* 최종 아이디 찾기 버튼 */}
-      <S.BottomButton onClick={handleFindIdClick}>
-        아이디 찾기
-      </S.BottomButton>
-
     </S.Container>
   );
 };

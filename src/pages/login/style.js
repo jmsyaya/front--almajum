@@ -302,7 +302,7 @@ S.Checkbox = styled.input`
 S.Div = styled.div`
   ${flexCenterColumn};
   width: 100%;
-  height: 1000px;
+  height: 1100px;
 `;
 
 S.BackButton = styled(Link)`
