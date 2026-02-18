@@ -2,6 +2,12 @@ import styled from 'styled-components';
 
 export const S = {
   Container: styled.div`
+    width: 100%;           
+    max-width: 430px;      /* 최대 너비 제한 */
+    margin: 0 auto;        /* 중앙 정렬 */
+    box-sizing: border-box; /* 패딩이 너비에 포함되도록 */
+    display: flex;
+    flex-direction: column;
     padding: 20px;
     background-color: #f8f8f8;
     min-height: 100vh;
@@ -117,6 +123,8 @@ export const S = {
     line-height: 1.4;
   `,
 EmptyWrapper: styled.div`
+    width: 100%
+    height: 200px;
     display: flex;
     justify-content: center;
     align-items: center;
