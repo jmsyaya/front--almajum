@@ -92,6 +92,11 @@ const [addedIds, setAddedIds] = useState([]);
               className={
                 currentPath.startsWith("/resultsupplement") ? "on" : ""
               }
+              onClick={() =>
+                navigate(
+                  `/resultsupplement?keyword=${encodeURIComponent(keyword)}`,
+                )
+              }
             >
               영양제
             </button>
