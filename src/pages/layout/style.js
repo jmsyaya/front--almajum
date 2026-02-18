@@ -30,7 +30,7 @@ S.Header = styled.header`
   background: #fff;
   width: 100%;
   max-width: 500px;
-  position: absolute;
+  position: fixed;
   top: 0;
   z-index: 10;
   margin: 0 auto;
@@ -68,8 +68,7 @@ S.MainContent = styled.main`
 `;
 
 S.FooterWrap = styled.div`
-  max-width: 500px;
-  width: 100%;
+  width: 500px;
   padding-bottom: 100px;
 `;
 
@@ -146,7 +145,6 @@ S.Footer = styled.footer`
   align-items: center;
   justify-content: space-between;
   height: 100px;
-  margin: initial;
 
   & path {
     color: #e2e3e4;

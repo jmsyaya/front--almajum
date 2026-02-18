@@ -1,6 +1,4 @@
 import { useState } from "react";
-
-
 import { Outlet } from "react-router-dom";
 import S from "./style";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
