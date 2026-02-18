@@ -260,34 +260,39 @@ S.Button = styled.button`
 `;
 
 S.Checkbox = styled.input`
-  appearance: none; /* 브라우저 기본 체크박스 제거 */
+  appearance: none;
   width: 20px;
   height: 20px;
-  border: 1px solid ${({ theme }) => theme.PALLETE.gray["200"]}; /* 테두리 스타일 */
-  border-radius: 4px; 
+  border: 1.5px solid ${({ theme }) => theme.PALLETE.gray["200"]};
+  border-radius: 4px;
   background-color: #fff;
   cursor: pointer;
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-right: 5px;
+  transition: background 0.2s;
+  margin-right: 6px;
+
+  &:checked {
+    background-color: ${({ theme }) => theme.PALLETE.secondary};
+    border-color: ${({ theme }) => theme.PALLETE.secondary};
+    &:hover{
+      background-color: ${({ theme }) => theme.PALLETE.secondary};
+    }
+  }
 
   &:checked::after {
     content: "";
-    width: 8px;
-    height: 14px;
-    border: solid black;
-    border-width: 0 2.3px 2.3px 0;
-    border-radius: 1px;
-    transform: rotate(45deg);
+    width: 6px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
     position: absolute;
-    top: 0px;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -60%) rotate(48deg);
   }
 
   &:hover {
-    border-color: ${({ theme }) =>
-    theme.PALLETE.secondary}; /* 마우스 올리면 테두리 색 변경 */
+    background-color: #acacac
   }
 `;
 
