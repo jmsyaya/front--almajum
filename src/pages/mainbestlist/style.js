@@ -3,6 +3,8 @@ import styled from "styled-components";
 const S = {};
 
 S.Wrap = styled.div`
+  width: 500px;
+  overflow: hidden;
   background: url("/assets/img/list_bg.png") no-repeat center / cover;
 `;
 
