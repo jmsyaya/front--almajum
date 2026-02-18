@@ -42,6 +42,18 @@ export const S = {
     display: flex;
     justify-content: center;
     align-items: center;
+    color: #888;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #f3f3f3; 
+      border-color: #ddd;
+      color: #333;
+    }
+    
+    &:active {
+      background-color: #ebebeb;
+    }
   `,
   AddTimeBtn: styled.button`
     position: absolute;
@@ -57,8 +69,17 @@ export const S = {
     display: flex;
     justify-content: center;
     align-items: center;
-    :hover {
-      background-color: #767676;
+    color: #888; /* 기호 색상도 살짝 연하게 */
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #f3f3f3; 
+      border-color: #ddd; /* 테두리만 살짝 진해지도록 */
+      color: #333; /* 마우스 올렸을 때 기호만 또렷하게 */
+    }
+    
+    &:active {
+      background-color: #ebebeb;
     }
   `,
 
