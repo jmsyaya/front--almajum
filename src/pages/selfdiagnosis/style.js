@@ -4,6 +4,7 @@ import { flexCenter } from "../../styles/common";
 const S = [];
 
 S.Div = styled.div`
+padding-top: 50px;
   height: 1200px;
   background-color: ${({ theme }) => theme.PALLETE.background["main"]};
   overflow: hidden;

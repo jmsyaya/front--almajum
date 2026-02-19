@@ -3,9 +3,11 @@ import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
 import S from './style';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeftLong, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
 const Join = () => {
+   const eye = <FontAwesomeIcon icon={faEye} size='sm' />
+   const eyeSlash = <FontAwesomeIcon icon={faEyeSlash} size='sm'/>
    const navigate = useNavigate();
    // react-hook-form 실무에서 많이 사용되는 form태그 관리 함수
    const { register, handleSubmit, getValues, watch, setValue, formState: { errors, isSubmitted, isSubmitting, isValid } } = useForm({ 
@@ -122,7 +124,7 @@ const Join = () => {
                         type="button"
                         onClick={() => togglePasswordVisibility("memberPassword")}
                      >
-                        {showPassword.memberPassword ? '👁️' : '🙈'} {/* 아이콘을 상황에 맞게 변경 */}
+                        {showPassword.memberPassword ? eye: eyeSlash} {/* 아이콘을 상황에 맞게 변경 */}
                      </S.VisibilityButton>
                   </S.InputWrapper>
                   {errors && errors?.memberPassword?.type === 'required' && (
@@ -154,7 +156,7 @@ const Join = () => {
                         type="button"
                         onClick={() => togglePasswordVisibility("memberPasswordConfirm")}
                      >
-                        {showPassword.memberPasswordConfirm ? '👁️' : '🙈'} {/* 아이콘을 상황에 맞게 변경 */}
+                        {showPassword.memberPasswordConfirm ? eye: eyeSlash} {/* 아이콘을 상황에 맞게 변경 */}
                      </S.VisibilityButton>
                   </S.InputWrapper>
                   {errors && errors?.memberPasswordConfirm && (

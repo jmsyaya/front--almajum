@@ -4,14 +4,16 @@ import { useForm } from 'react-hook-form';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import LoginButton from '../sociallogin/LoginButton';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeftLong } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeftLong, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
 
 const EmailLogin = () => {
+   const eye = <FontAwesomeIcon icon={faEye} size='sm' />
+   const eyeSlash = <FontAwesomeIcon icon={faEyeSlash} size='sm' />
    const navigate = useNavigate();
    // react-hook-form 실무에서 많이 사용되는 form태그 관리 함수
    const { register, handleSubmit, getValues, formState: { errors, isSubmitted, isSubmitting, isValid } } = useForm({ mode: "onChange" })//onChange 변경될 때마다 상태를 체크해라
    const Login = handleSubmit(async (data) => {
-      const {memberEmail, memberPassword} = data;
+      const { memberEmail, memberPassword } = data;
       const member = {
          memberEmail: memberEmail,
          memberPassword: memberPassword
@@ -39,12 +41,12 @@ const EmailLogin = () => {
 
    return (
       <S.Wrapper>
-         <div>
+         <S.PlzDiv>
             <S.BackButton to={"/login"} >
                <FontAwesomeIcon icon={faArrowLeftLong} />
             </S.BackButton>
             <S.H1 weight={"bold"}>로그인</S.H1>
-            <form onSubmit={Login}>
+            <S.Form onSubmit={Login}>
                <S.Label>
                   <S.PEmail>이메일 *</S.PEmail>
                   <S.InputWrapper>
@@ -83,7 +85,7 @@ const EmailLogin = () => {
                         type="button"
                         onClick={togglePasswordVisibility}
                      >
-                        {showPassword ? '👁️' : '🙈'} {/* 아이콘을 상황에 맞게 변경 */}
+                        {showPassword ? eye : eyeSlash} {/* 아이콘을 상황에 맞게 변경 */}
                      </S.VisibilityButton>
                   </S.InputWrapper>
                   {errors && errors?.memberPassword?.type === 'required' && (
@@ -95,16 +97,11 @@ const EmailLogin = () => {
                   { }
                </S.Label>
                <S.SaveNFindWrapper>
-                  <S.Label>
                      <S.SaveId>
-                        <S.Checkbox type="checkbox" /><S.H6 color={"black"}>아이디 저장</S.H6>
+                        <S.Checkbox type="checkbox" />
+                        <S.H6 color={"black"}>아이디 저장</S.H6>
                      </S.SaveId>
-                  </S.Label>
-                  <S.FindWrapper>
-                     <S.Link to={"find-id"}>아이디 찾기</S.Link>
-                     <S.Stick>|</S.Stick>
-                     <S.Link to={"find-password"}>비밀번호 찾기</S.Link>
-                  </S.FindWrapper>
+                  <S.Link to={"/find-account"}>아이디 / 비밀번호 찾기</S.Link>
                </S.SaveNFindWrapper>
 
                <LoginButton
@@ -126,8 +123,8 @@ const EmailLogin = () => {
                      회원가입
                   </ LoginButton>
                </S.JoinWrapper>
-            </form>
-         </div>
+            </S.Form>
+         </S.PlzDiv>
       </S.Wrapper>
    );
 };

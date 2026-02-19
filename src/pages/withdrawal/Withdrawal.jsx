@@ -42,7 +42,7 @@ const Withdrawal = () => {
             <div>
                <S.StyledH2>
                   {warning}
-                  알마줌을 떠나시나요?
+                  알맞음을 떠나시나요?
                </S.StyledH2>
             
                <S.StyledH4>
