@@ -257,7 +257,7 @@ S.VisibilityButton = styled.button`
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 30px;
+  font-size: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
