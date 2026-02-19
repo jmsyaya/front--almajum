@@ -20,9 +20,9 @@ export const S = {
   FilterGroup: styled.div`
     display: flex;
     align-items: center;
-    background-color: #f5f5f5; /* 전체 연한 회색 배경 */
+    background-color: #f5f5f5; 
     padding: 4px;
-    border-radius: 12px; /* 전체 둥근 테두리 */
+    border-radius: 12px; 
   `,
 
   ControlRow: styled.div`
@@ -42,6 +42,18 @@ export const S = {
     display: flex;
     justify-content: center;
     align-items: center;
+    color: #888;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #f3f3f3; 
+      border-color: #ddd;
+      color: #333;
+    }
+    
+    &:active {
+      background-color: #ebebeb;
+    }
   `,
   AddTimeBtn: styled.button`
     position: absolute;
@@ -57,8 +69,17 @@ export const S = {
     display: flex;
     justify-content: center;
     align-items: center;
-    :hover {
-      background-color: #767676;
+    color: #888;
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #f3f3f3; 
+      border-color: #ddd;
+      color: #333;
+    }
+    
+    &:active {
+      background-color: #ebebeb;
     }
   `,
 
