@@ -79,13 +79,13 @@ export const S = {
   ImageBox: styled.div`
     width: 100%;
     min-height: 60px;
-    height: 67%;
     background-color: #e5e7eb;
     display: flex;
     justify-content: center;
     align-items: center;
     font-size: 12px;
     color: #4b5563;
+    margin-bottom: 2px;
   `,
   ItemInfo: styled.div`
     margin-left: 3px;
