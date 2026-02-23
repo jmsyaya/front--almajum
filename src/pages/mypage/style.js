@@ -11,10 +11,13 @@ import {
 
 /** page frame */
 export const Page = styled.div`
-  width: 100%;
+  width: 100%;/* 260224 추가 */
   max-width: 480px; /* 모바일 프레임 대응 */
   margin: 0 auto;
-  padding: 18px 16px 40px;
+  /* padding: 18px 16px 40px; */ /* 260224 제거 */
+
+  padding-top: 80px;    /* 헤더 높이 */ /* 260224 추가 */
+  padding-bottom: 40px; /* 하단 고정 푸터 높이 */ /* 260224 추가 */
 `;
 
 /** greeting */
@@ -22,7 +25,7 @@ export const Greeting = styled.div`
   ${flexBeetweenRow};
   gap: 12px;
   align-items: center;
-  margin: 10px 0 18px;
+  margin: 10px 0 24px; /* 260224 */
 `;
 
 export const GreetingLeft = styled.div`
@@ -84,10 +87,13 @@ export const MenuItem = styled.button`
   /* divider */
   position: relative;
 
+/*
   &:nth-child(1),
   &:nth-child(2) {
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
+*/ /* 260224 제거 */
+
   &:nth-child(1),
   &:nth-child(3) {
     border-right: 1px solid rgba(0, 0, 0, 0.08);
@@ -120,7 +126,8 @@ export const SectionTitle = styled.div`
 
 /** help list */
 export const HelpList = styled.div`
-  border-top: 1px solid ${({ theme }) => theme.PALLETE.gray["100"]};
+  margin-top: 20px; /* 공지사항 위 여백 추가 260224 */
+  // margin-top: 20px; /* ✅ 공지사항 위 여백 추가 */border-top: 1px solid ${({ theme }) => theme.PALLETE.gray["100"]};
 `;
 
 export const HelpItem = styled.button`
@@ -163,7 +170,7 @@ export const HelpItem = styled.button`
 
 /** small action row */
 export const ActionRow = styled.div`
-  margin-top: 12px;
+  margin-top: 32px;
   ${flexBeetweenRow};
   gap: 10px;
 `;
