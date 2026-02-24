@@ -1,5 +1,5 @@
-
 import React, { useEffect, useMemo, useState } from 'react';
+import capsuleImg from '../basket/capsule.jpg';
 import { S } from './style';
 
 const Timer = () => {
@@ -126,7 +126,7 @@ const Timer = () => {
                   {visibleItems.map(item => (
                      <S.TimerItemCard key={item.id}>
                         <S.LeftWrapper>
-                           <S.ImageBox><img src={"../basket/capsule.jpg"} alt="pill" /></S.ImageBox>
+                           <S.ImageBox><img src={capsuleImg} alt="pill" /></S.ImageBox>
                            <S.ItemInfo>
                               {item.name}
                               <br />

@@ -128,7 +128,7 @@ S.ResultButton = styled.button`
   margin-top: 30px;
   width: 100px;
   height: 42px;
-  background-color: #000000b7;
+  background-color: #2e3754;
   color: #fff;
   border: none;
   border-radius: 20px;

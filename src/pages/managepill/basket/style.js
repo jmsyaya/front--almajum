@@ -5,6 +5,8 @@ export const S = {
     padding: 20px;
     background-color: #f8f8f8;
     min-height: 100vh;
+
+    padding-top: 80px;
   `,
   HeaderRow: styled.div`
     display: flex;
@@ -20,9 +22,9 @@ export const S = {
   FilterGroup: styled.div`
     display: flex;
     align-items: center;
-    background-color: #f5f5f5; /* 전체 연한 회색 배경 */
+    background-color: #f5f5f5;
     padding: 4px;
-    border-radius: 12px; /* 전체 둥근 테두리 */
+    border-radius: 12px;
   `,
   FilterBtn: styled.button`
     position: relative;
@@ -60,7 +62,7 @@ export const S = {
   CircleBtn: styled.button`
     width: 46px;
     height: 36px;
-    border: 2px solid #ddd;
+    border: 1px solid #ddd;
     border-radius: 10px;
     background-color: #f8f8f8;
     cursor: pointer;
@@ -68,6 +70,18 @@ export const S = {
     display: flex;
     justify-content: center;
     align-items: center;
+    color: #888; 
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background-color: #f3f3f3; 
+      border-color: #ddd;
+      color: #333;
+    }
+    
+    &:active {
+      background-color: #ebebeb;
+    }
   `,
   AnalysisBtn: styled.button`
     background-color: #e0f2fe;
@@ -79,6 +93,13 @@ export const S = {
     font-size: 12px;
     font-weight: bold;
     cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #d0eaff;
+      border-color: #7dd3fc;
+      color: #02507d;
+    }
   `,
   RecommendBtn: styled.button`
     background-color: #fef9c3;
@@ -90,6 +111,13 @@ export const S = {
     font-weight: bold;
     margin-left: auto;
     cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background-color: #fef08a;
+      border-color: #fde047; 
+      color: #854d0e;  
+    }
   `,
   Grid: styled.div`
     display: grid;
@@ -100,6 +128,19 @@ export const S = {
     border: 1px solid #eee;
     border-radius: 15px;
     overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    &:hover {
+      border-color: #d1d5db;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    &:active {
+      transform: scale(0.95); 
+      background-color: #f3f4f6;
+      filter: brightness(0.95); 
+    }
   `,
   ImageBox: styled.div`
     height: 90px;
