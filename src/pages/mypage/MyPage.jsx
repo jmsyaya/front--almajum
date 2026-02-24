@@ -64,12 +64,13 @@ const MyPage = () => {
             <div className="title">약 바구니</div>
             <div className="desc">성분 조합 검사 / 베스트 타이머</div>
           </S.MenuItem>
-
+{/*
           <S.MenuItem type="button" onClick={() => openSoon("리뷰")}>
             <FontAwesomeIcon icon={faClipboardList} size="2x" />
             <div className="title">리뷰(삭제예정)</div>
             <div className="desc">제품 리뷰 작성</div>
           </S.MenuItem>
+*/}
 {/* 
    path: "customer-center" 
    element: <CustomerCenter />
@@ -80,17 +81,20 @@ const MyPage = () => {
             <div className="desc">자주 묻는 질문 / 문의</div>
           </S.MenuItem>
 
-{/* *** 회원 탈퇴 메뉴는 좀 더 숨겨 두어야 하는 것 아닌지 논의 필요 */}
+{/*
           <S.MenuItem type="button" onClick={() => go("/mypage/withdrawal")}>
             <FontAwesomeIcon icon={faRightFromBracket} size="2x" />
             <div className="title">회원 탈퇴</div>
             <div className="desc">회원 탈퇴</div>
           </S.MenuItem>
+*/}
         </S.MenuGrid>
       </S.MenuCard>
 
       {/* 도움말 */}
+{/*      
       <S.SectionTitle>도움말</S.SectionTitle>
+*/}
       <S.HelpList>
         <S.HelpItem type="button" onClick={() => openSoon("공지사항")}>
           <div className="left">
@@ -122,7 +126,9 @@ const MyPage = () => {
           </div>
         </S.HelpItem>
 
-        <S.HelpItem type="button" onClick={() => openSoon("위치기반서비스 이용 약관")}>
+        <S.HelpItem
+          type="button"
+          onClick={() => openSoon("위치기반서비스 이용 약관")}>
           <div className="left">
             <FontAwesomeIcon icon={faLocationDot} />
             <div className="label">위치기반서비스 이용 약관</div>
@@ -151,6 +157,16 @@ const MyPage = () => {
             <FontAwesomeIcon icon={faChevronRight} className="chev" />
           </div>
         </S.HelpItem>
+
+        <S.HelpItem type="button" onClick={() => go("/mypage/withdrawal")}>
+          <div className="left">
+            <FontAwesomeIcon icon={faRightFromBracket} />
+            <div className="label">회원 탈퇴</div>
+          </div>
+          <div className="right">
+            <FontAwesomeIcon icon={faChevronRight} className="chev" />
+          </div>
+        </S.HelpItem>
       </S.HelpList>
 
       {/* 하단 액션(선택) */}
@@ -162,7 +178,6 @@ const MyPage = () => {
           FAQ
         </S.ActionButton>
       </S.ActionRow>
-
     </S.Page>
   );
 };
