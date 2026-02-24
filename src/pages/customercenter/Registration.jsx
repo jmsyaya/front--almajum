@@ -1,24 +1,34 @@
 import React, { useState } from 'react';
 import { S } from '../customercenter/style';
 
-// 1. 함수 컴포넌트 선언 시작!
 const Registration = () => {
-  // 2. Hook은 반드시 함수 안에 있어야 합니다.
-  const [fileName, setFileName] = useState('');
+  // 파일 객체 자체를 저장 (파일명뿐만 아니라 데이터 전송을 위해 필요)
+  const [selectedFile, setSelectedFile] = useState(null);
 
-  // 3. 파일 변경 핸들러
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
-      setFileName(file.name);
-    } else {
-      setFileName('');
+      // 이미지 파일 확장자 체크 (보안 및 유효성 검사)
+      const allowedExtensions = ['jpg', 'jpeg', 'png'];
+      const fileExtension = file.name.split('.').pop().toLowerCase();
+
+      if (!allowedExtensions.includes(fileExtension)) {
+        alert('jpg, png 파일만 업로드 가능합니다.');
+        e.target.value = ''; // input 초기화
+        return;
+      }
+
+      setSelectedFile(file);
     }
   };
 
-  // 4. 화면을 그리는 return 문
+  const handleRemoveFile = () => {
+    setSelectedFile(null);
+  };
+
   return (
     <>
+
       <S.FormWrapper>
         {/* 문의 유형 */}
         <S.InputBox placeholder="* 문의 유형을 선택해 주세요." />
@@ -43,25 +53,34 @@ const Registration = () => {
         <S.TextArea placeholder="* 내용" />
       </S.FormWrapper>
       
+{/* 파일 첨부 섹션 */}
       <S.FileSection>
-        <S.FileButton htmlFor="file-upload">
+        <S.FileButton>
           첨부파일 추가
         </S.FileButton>
-        <S.HiddenFileInput 
+        <input 
           id="file-upload" 
           type="file" 
-          accept="image/jpg, image/png"
+          accept="image/jpeg, image/png" // jpg와 jpeg 모두 허용
           onChange={handleFileChange}
+          style={{ display: 'none' }} // S.HiddenFileInput 대신 인라인 예시
         />
         
-        {/* 파일이 있으면 파일명을 보여주고, 없으면 안내 문구를 보여줌 */}
-        {fileName ? (
-          <S.FileNameDisplay>선택된 파일: {fileName}</S.FileNameDisplay>
-        ) : (
-          <S.FileInfoText>
-            파일 첨부는 jpg, png 등 이미지 파일만 가능합니다.
-          </S.FileInfoText>
-        )}
+        <S.FileNameContainer>
+          {selectedFile ? (
+            <S.FileNameDisplay>
+              <span>{selectedFile.name}</span>
+              {/* 파일 삭제 버튼 추가 */}
+              <button type="button" onClick={handleRemoveFile} style={{ marginLeft: '10px', cursor: 'pointer' }}>
+                ✕
+              </button>
+            </S.FileNameDisplay>
+          ) : (
+            <S.FileInfoText>
+              파일 첨부는 jpg, png 등 이미지 파일만 가능합니다.
+            </S.FileInfoText>
+          )}
+        </S.FileNameContainer>
       </S.FileSection>
 
       <S.ButtonWrapper>
