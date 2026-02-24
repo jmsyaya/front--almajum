@@ -9,6 +9,17 @@ const CustomerCenter = () => {
   return (
     <S.Container>
     <S.BackButton>←</S.BackButton>
+        {activeTab === 'registration' && (
+      <S.InquiryNoticeWrapper>
+        <S.InquiryNoticeText>
+          문의하기 전에 잠깐!<br />
+          이미 답변이 되었을 수 있어요.
+        </S.InquiryNoticeText>
+        <S.FAQButton onClick={() => {/* 자주 묻는 질문으로 */}}>
+          자주 묻는 질문
+        </S.FAQButton>
+      </S.InquiryNoticeWrapper>
+    )}
         <S.TabContainer>
           <S.ActiveIndicator activeTab={activeTab} />
           <S.TabItem active={activeTab === 'registration'} onClick={() => setActiveTab('registration')}>

@@ -52,12 +52,46 @@ TabItem: styled.div`
   justify-content: center;
   cursor: pointer;
   font-size: 16px;
-  z-index: 2; /* 회색 Indicator보다 높게 설정하여 글자가 위로 */
+  z-index: 2; 
   
   color: ${props => (props.active ? '#fff' : '#000')};
   transition: color 0.3s ease;
 `,
 
+/* 자주 묻는 질문 안내 문구와 버튼을 감쌈 */
+InquiryNoticeWrapper: styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; 
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-right: 5px;
+`,
+
+/* "문의하기 전에 잠깐!" 문구 */
+InquiryNoticeText: styled.p`
+  font-size: 12px;
+  color: #999;
+  text-align: right;
+  line-height: 1.4;
+  margin: 0;
+`,
+
+//자주묻는질문 버튼
+FAQButton: styled.button`
+  background-color: #2c334d; 
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: #2c334d;
+  }`,
 
   FormWrapper: styled.div`
     display: flex;
@@ -167,13 +201,26 @@ HiddenFileInput: styled.input`
     margin-bottom: 20px;
   `,
 
+  FileNameContainer: styled.div`
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #333;`,
+
   FileNameDisplay: styled.span`
     font-size: 13px;
     color: #333;
     font-weight: 500;
     /* 파일명이 길어질 경우를 대비해 살짝 밑줄 추가 가능 */
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 3px`,
+
+    //파일 삭제 버튼 임시
+    button: styled.button`
+    background-color: none;
+    border: none;
+    color: #000;
+    font-weight: bold;
   `,
 
   FileInfoText: styled.span`
@@ -256,13 +303,18 @@ HiddenFileInput: styled.input`
   SearchButton: styled.button`
     width: 80px;
     height: 40px;
-    background-color: #000;
+    background-color: #999;
     color: #fff;
     border: none;
     border-radius: 20px;
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
+    transition: all 0.2s ease;
+
+        &:hover {
+      background-color: #000000;
+    }
   `,
 
   /* 내역 테이블 컨테이너 */
@@ -411,44 +463,6 @@ HiddenFileInput: styled.input`
     }
   `,
 
-  // 검색 버튼이 기간 선택창 옆으로 올 때를 위해 가변 너비 설정
-  SearchButton: styled.button`
-    width: 80px;
-    height: 45px;
-    background-color: #000;
-    color: #fff;
-    border: none;
-    border-radius: 25px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-  `,
-
-  /* 달력 입력창 (날짜 선택 시 부드러운 효과를 위함) */
-  DateInputBox: styled.div`
-    flex: 1;
-    height: 45px;
-    border: 1px solid #ddd;
-    border-radius: 25px;
-    background-color: #fff;
-    display: flex;
-    align-items: center;
-    padding: 0 15px;
-    cursor: pointer;
-
-    input {
-      border: none;
-      outline: none;
-      width: 100%;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .calendar-icon {
-      margin-right: 8px;
-      font-size: 18px;
-    }
-  `,
 
   /* 하단 재문의하기 버튼 */
   ReInquiryButton: styled.button`
