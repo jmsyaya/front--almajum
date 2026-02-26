@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -15,6 +15,7 @@ import {
   faCode,
 } from "@fortawesome/free-solid-svg-icons";
 import * as S from "./style";
+import Withdrawal from "../withdrawal/Withdrawal";
 
 /**
  * 마이페이지(silver1229)
@@ -40,6 +41,9 @@ const MyPage = () => {
     alert("로그아웃 처리 필요 !!! ");
     go("/login");
   };
+
+  // 회원탈퇴
+ const [isOpen, setIsOpen] = useState(false)
 
   return (
     <S.Page>
@@ -158,7 +162,7 @@ const MyPage = () => {
           </div>
         </S.HelpItem>
 
-        <S.HelpItem type="button" onClick={() => go("/mypage/withdrawal")}>
+        <S.HelpItem type="button" onClick={() => setIsOpen(true)}>
           <div className="left">
             <FontAwesomeIcon icon={faRightFromBracket} />
             <div className="label">회원 탈퇴</div>
@@ -178,6 +182,7 @@ const MyPage = () => {
           FAQ
         </S.ActionButton>
       </S.ActionRow>
+      {isOpen && <Withdrawal isOpen={isOpen} onClose={() => setIsOpen(false)} />}
     </S.Page>
   );
 };

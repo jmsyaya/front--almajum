@@ -1,32 +1,12 @@
-import styled, { css } from "styled-components";
+import styled, { css, keyframes } from "styled-components";
 import {
    flexCenter,
   flexCenterColumn,
-  flexCenterRow,
   h2Medium,
-  h3Medium,
-  h4Medium,
   h4Regular,
-  h5Medium,
-  h6Medium,
 } from "../../styles/common";
 
 const S = [];
-
-const variantCSS = {
-  primary: css`
-    background-color: ${({ theme }) => theme.PALLETE.background["main"]};
-  `,
-  secondary: css`
-    background-color: ${({ theme }) => theme.PALLETE["secondary"]};
-  `,
-  white: css`
-    background-color: ${({ theme }) => theme.PALLETE.background["white"]};
-  `,
-  gray: css`
-    background-color: ${({ theme }) => theme.PALLETE.background["gray"]};
-  `,
-};
 
 const borderCSS = {
   gray100: css`
@@ -87,23 +67,6 @@ const shapeCSS = {
   `,
 };
 
-const sizeCSS = {
-  login: css`
-    width: 340px;
-    height: 80px;
-  `,
-  join: css`
-    width: 80px;
-    height: 30px;
-  `,
-
-  full: css`
-    width: 100%;
-    aspect-ratio: 8 / 1;
-    padding: 16px 0;
-  `,
-};
-
 const fontCSS = {
   main: css`
     font-size: ${({ theme }) => theme.FONT_SIZE["main"]};
@@ -154,9 +117,23 @@ const fontCSS = {
     line-height: ${({ theme }) => theme.FONT_LINE["p"]};
   `,
 };
-
+const fadeIn = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
+`;
+S.Overlay = styled.div`
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    animation: ${fadeIn} 0.3s ease-out;
+  `;
 
 S.Withdrawal = styled.div`
+background-color: #fff;
 display: flex;
 flex-direction: column;
 justify-content: space-between;
@@ -226,7 +203,8 @@ S.Label = styled.label`
 
 S.Wrapper = styled.div`
    ${flexCenter}
-   height: 700px;
+
+   
 `;
 
 S.AgreeAndBtnWrapper = styled.div`
