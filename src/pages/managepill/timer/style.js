@@ -20,9 +20,9 @@ export const S = {
   FilterGroup: styled.div`
     display: flex;
     align-items: center;
-    background-color: #f5f5f5; 
+    background-color: #f5f5f5;
     padding: 4px;
-    border-radius: 12px; 
+    border-radius: 12px;
   `,
 
   ControlRow: styled.div`
@@ -46,11 +46,11 @@ export const S = {
     transition: all 0.2s ease-in-out;
 
     &:hover {
-      background-color: #f3f3f3; 
+      background-color: #f3f3f3;
       border-color: #ddd;
       color: #333;
     }
-    
+
     &:active {
       background-color: #ebebeb;
     }
@@ -73,11 +73,11 @@ export const S = {
     transition: all 0.2s ease-in-out;
 
     &:hover {
-      background-color: #f3f3f3; 
+      background-color: #f3f3f3;
       border-color: #ddd;
       color: #333;
     }
-    
+
     &:active {
       background-color: #ebebeb;
     }
@@ -163,11 +163,11 @@ export const S = {
   `,
 
   TimeInput: styled.input`
-    width: 100%;
-    font-size: 11px;
-    padding: 3px;
-    border-radius: 6px;
-    border: solid 1px #ddd;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    color: #333;
   `,
 
   TimeGrid: styled.div`
